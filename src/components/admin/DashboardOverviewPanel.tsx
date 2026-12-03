@@ -48,7 +48,7 @@ export function DashboardOverviewPanel({
     language === 'fr'
       ? {
           title: 'Vue d’ensemble',
-          subtitle: 'Statistiques en direct de la base de données STE SAM GOLD',
+          subtitle: 'Statistiques en direct de la base de données STE SAM RISE',
           totalProducts: 'Total produits',
           totalCategories: 'Total catégories',
           totalBrands: 'Total marques',
@@ -69,7 +69,7 @@ export function DashboardOverviewPanel({
         }
       : {
           title: 'نظرة عامة على النظام',
-          subtitle: 'إحصائيات فورية من قاعدة بيانات STE SAM GOLD',
+          subtitle: 'إحصائيات فورية من قاعدة بيانات STE SAM RISE',
           totalProducts: 'إجمالي المنتجات',
           totalCategories: 'إجمالي الفئات',
           totalBrands: 'إجمالي العلامات',

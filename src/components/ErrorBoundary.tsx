@@ -26,7 +26,7 @@ export class ErrorBoundary extends React.Component<
       return (
         <div className="min-h-screen bg-[#F4F6F8] flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-white border border-slate-200 rounded-xl p-6 space-y-4 text-center">
-            <h1 className="text-lg font-bold text-[#10243A]">STE SAM GOLD</h1>
+            <h1 className="text-lg font-bold text-[#10243A]">STE SAM RISE</h1>
             <p className="text-sm text-slate-600 break-words">{this.state.message}</p>
             <button
               type="button"

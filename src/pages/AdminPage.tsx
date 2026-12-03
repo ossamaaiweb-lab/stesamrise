@@ -175,14 +175,14 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
             <img
               src={
                 adminData?.companySettings.logoUrl ||
-                '/assets/aistudio/Navy_Gold_Industrial_Power_Logo_a51d80a0.png'
+                '/assets/ste-sam-rise-logo.jpg'
               }
-              alt="STE SAM GOLD"
+              alt="STE SAM RISE"
               className="h-6 w-auto object-contain"
             />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-bold truncate">STE SAM GOLD</p>
+            <p className="text-xs font-bold truncate">STE SAM RISE</p>
             <p className="text-[10px] text-[#F28C28] font-semibold">Back Office</p>
           </div>
         </div>
@@ -271,7 +271,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-[#1769AA]">STE SAM GOLD Admin</p>
+              <p className="text-[11px] font-semibold text-[#1769AA]">STE SAM RISE Admin</p>
               <h1 className="text-sm sm:text-base font-bold text-[#10243A] truncate">
                 {activeItem[language]}
               </h1>

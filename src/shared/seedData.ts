@@ -11,7 +11,7 @@ import {
 
 export const HERO_IMAGE = '/src/assets/images/hero_industrial_supplies_1796311422317.jpg';
 export const ABOUT_WAREHOUSE_IMAGE = '/src/assets/images/about_industrial_warehouse_1796311423394.jpg';
-export const DEFAULT_LOGO_URL = '/assets/aistudio/Navy_Gold_Industrial_Power_Logo_a51d80a0.png';
+export const DEFAULT_LOGO_URL = '/assets/ste-sam-rise-logo.jpg';
 
 const IMG_PENDANT_LAMP = '/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg';
 const IMG_WALL_LAMP = '/src/assets/images/product_modern_wall_lamp_1796317949237.jpg';
@@ -1135,16 +1135,16 @@ export const SEED_WEBSITE_CONTENT: WebsiteContentRecord[] = [
   {
     id: 'about_us',
     contentKey: 'about_us',
-    titleFr: 'À propos de STE SAM GOLD',
-    titleAr: 'من نحن — شركة STE SAM GOLD',
+    titleFr: 'À propos de STE SAM RISE',
+    titleAr: 'من نحن — شركة STE SAM RISE',
     subtitleFr:
       'Votre distributeur dédié aux solutions de fixation mécanique, quincaillerie technique et équipements électriques au Maroc.',
     subtitleAr:
       'شريككم المتخصص في توزيع مستلزمات التثبيت الصناعي والخردوات والمعدات الكهربائية في المغرب.',
     bodyFr:
-      'STE SAM GOLD est structurée pour répondre aux besoins quotidiens d’approvisionnement en boulonnerie, visserie, fixations industrielles, câblage et appareillage électrique. Que vous gériez un chantier de construction, un atelier de maintenance ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
+      'STE SAM RISE est structurée pour répondre aux besoins quotidiens d’approvisionnement en boulonnerie, visserie, fixations industrielles, câblage et appareillage électrique. Que vous gériez un chantier de construction, un atelier de maintenance ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
     bodyAr:
-      'تأسست شركة STE SAM GOLD لتلبية متطلبات التزود اليومي بالبراغي ومسامير التثبيت والخردوات المهنية والكابلات والأجهزة الكهربائية. سواء كنتم تديرون ورش بناء أو مصنعاً أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
+      'تأسست شركة STE SAM RISE لتلبية متطلبات التزود اليومي بالبراغي ومسامير التثبيت والخردوات المهنية والكابلات والأجهزة الكهربائية. سواء كنتم تديرون ورش بناء أو مصنعاً أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
     missionTitleFr: 'Notre mission',
     missionTitleAr: 'رسالتنا',
     missionBodyFr:
@@ -1272,8 +1272,8 @@ export const SEED_WEBSITE_CONTENT: WebsiteContentRecord[] = [
 
 export const SEED_COMPANY_SETTINGS: CompanySettingsRecord = {
   id: 'main',
-  companyNameFr: 'STE SAM GOLD',
-  companyNameAr: 'شركة STE SAM GOLD',
+  companyNameFr: 'STE SAM RISE',
+  companyNameAr: 'شركة STE SAM RISE',
   logoUrl: DEFAULT_LOGO_URL,
   shortDescriptorFr:
     'Distribution industrielle de boulonnerie, visserie, quincaillerie et matériel électrique au Maroc.',
@@ -1307,14 +1307,14 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'home',
     pageKey: 'home',
-    titleFr: 'STE SAM GOLD – Boulonnerie, Visserie & Matériel Électrique Maroc',
-    titleAr: 'شركة STE SAM GOLD – بيع البراغي والمعدات الكهربائية في المغرب',
+    titleFr: 'STE SAM RISE – Boulonnerie, Visserie & Matériel Électrique Maroc',
+    titleAr: 'شركة STE SAM RISE – بيع البراغي والمعدات الكهربائية في المغرب',
     descriptionFr:
       'Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et matériel électrique domestique au Maroc. Demandez votre devis.',
     descriptionAr:
       'مورد مهني للبراغي وأدوات التثبيت والمعدات الكهربائية المنزلية والصناعية والكابلات وإضاءة LED في المغرب.',
-    ogTitleFr: 'STE SAM GOLD – Distribution Industrielle & Électrique Maroc',
-    ogTitleAr: 'شركة STE SAM GOLD – التوزيع الصناعي والكهربائي في المغرب',
+    ogTitleFr: 'STE SAM RISE – Distribution Industrielle & Électrique Maroc',
+    ogTitleAr: 'شركة STE SAM RISE – التوزيع الصناعي والكهربائي في المغرب',
     ogDescriptionFr: 'Boulonnerie, visserie, quincaillerie, matériel électrique et éclairage LED.',
     ogDescriptionAr: 'براغي، خردوات، معدات كهربائية وإضاءة LED في المغرب.',
     ogImage: HERO_IMAGE,
@@ -1322,13 +1322,13 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'about',
     pageKey: 'about',
-    titleFr: 'À propos – STE SAM GOLD | Quincaillerie & Électricité Maroc',
-    titleAr: 'من نحن – شركة STE SAM GOLD | مستلزمات البناء والكهرباء',
+    titleFr: 'À propos – STE SAM RISE | Quincaillerie & Électricité Maroc',
+    titleAr: 'من نحن – شركة STE SAM RISE | مستلزمات البناء والكهرباء',
     descriptionFr:
       'Découvrez notre entreprise, notre mission, nos valeurs et notre engagement envers les professionnels et particuliers au Maroc.',
     descriptionAr: 'تعرفوا على رسالتنا ورؤيتنا وقيمنا والتزامنا تجاه المهنيين والأفراد في المغرب.',
-    ogTitleFr: 'À propos de STE SAM GOLD',
-    ogTitleAr: 'من نحن — شركة STE SAM GOLD',
+    ogTitleFr: 'À propos de STE SAM RISE',
+    ogTitleAr: 'من نحن — شركة STE SAM RISE',
     ogDescriptionFr: 'Distributeur industriel et électrique au Maroc.',
     ogDescriptionAr: 'موزع معتمد لمستلزمات التثبيت والمعدات الكهربائية بالمغرب.',
     ogImage: ABOUT_WAREHOUSE_IMAGE,
@@ -1336,13 +1336,13 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'products',
     pageKey: 'products',
-    titleFr: 'Catalogue Produits – STE SAM GOLD | Boulonnerie & Électricité',
-    titleAr: 'كتالوج المنتجات – شركة STE SAM GOLD | البراغي والمعدات الكهربائية',
+    titleFr: 'Catalogue Produits – STE SAM RISE | Boulonnerie & Électricité',
+    titleAr: 'كتالوج المنتجات – شركة STE SAM RISE | البراغي والمعدات الكهربائية',
     descriptionFr:
       'Parcourez notre catalogue de boulons, vis, écrous, rondelles, câbles, disjoncteurs, prises et éclairage LED au Maroc.',
     descriptionAr: 'تصفحوا كتالوج البراغي والمسامير والكابلات والقواطع والمفاتيح وإضاءة LED في المغرب واطلبوا عرض سعر.',
-    ogTitleFr: 'Catalogue Produits STE SAM GOLD',
-    ogTitleAr: 'كتالوج منتجات STE SAM GOLD',
+    ogTitleFr: 'Catalogue Produits STE SAM RISE',
+    ogTitleAr: 'كتالوج منتجات STE SAM RISE',
     ogDescriptionFr: 'Catalogue complet avec prix en MAD et demande de devis en ligne.',
     ogDescriptionAr: 'كتالوج متكامل بالأسعار بالدرهم المغربي وطلب عروض الأسعار.',
     ogImage: IMG_PENDANT_LAMP,
@@ -1350,13 +1350,13 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'categories',
     pageKey: 'categories',
-    titleFr: 'Catégories – STE SAM GOLD | Fixations & Équipement Électrique',
-    titleAr: 'فئات المنتجات – شركة STE SAM GOLD | أدوات التثبيت والكهرباء',
+    titleFr: 'Catégories – STE SAM RISE | Fixations & Équipement Électrique',
+    titleAr: 'فئات المنتجات – شركة STE SAM RISE | أدوات التثبيت والكهرباء',
     descriptionFr:
       'Toutes nos gammes : boulonnerie, visserie, écrous, rondelles, fixations, câbles, interrupteurs, disjoncteurs et LED.',
     descriptionAr: 'جميع الفئات: البراغي، الصواميل، الحلقات، مستلزمات التثبيت، الكابلات، القواطع، المفاتيح وإضاءة LED.',
-    ogTitleFr: 'Catégories STE SAM GOLD',
-    ogTitleAr: 'فئات STE SAM GOLD',
+    ogTitleFr: 'Catégories STE SAM RISE',
+    ogTitleAr: 'فئات STE SAM RISE',
     ogDescriptionFr: 'Explorez nos familles de produits techniques.',
     ogDescriptionAr: 'اكتشفوا جميع فئات منتجاتنا التقنية.',
     ogImage: IMG_CABLES_BREAKERS,
@@ -1364,13 +1364,13 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'brands',
     pageKey: 'brands',
-    titleFr: 'Marques Partenaires – STE SAM GOLD Maroc',
-    titleAr: 'العلامات التجارية والشركاء – شركة STE SAM GOLD',
+    titleFr: 'Marques Partenaires – STE SAM RISE Maroc',
+    titleAr: 'العلامات التجارية والشركاء – شركة STE SAM RISE',
     descriptionFr:
       'Découvrez nos espaces partenaires dédiés aux fabricants de fixations industrielles et matériel électrique.',
     descriptionAr: 'مساحة مخصصة للعلامات التجارية الشريكة في مجال البراغي والمعدات الكهربائية.',
-    ogTitleFr: 'Marques & Partenaires STE SAM GOLD',
-    ogTitleAr: 'العلامات التجارية STE SAM GOLD',
+    ogTitleFr: 'Marques & Partenaires STE SAM RISE',
+    ogTitleAr: 'العلامات التجارية STE SAM RISE',
     ogDescriptionFr: 'Réseau de fabricants et partenaires industriels.',
     ogDescriptionAr: 'شبكة الموردين والشركاء الصناعيين.',
     ogImage: DEFAULT_LOGO_URL,
@@ -1378,13 +1378,13 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'contact',
     pageKey: 'contact',
-    titleFr: 'Contact & Devis – STE SAM GOLD Maroc',
-    titleAr: 'اتصل بنا – طلب عرض سعر في المغرب | شركة STE SAM GOLD',
+    titleFr: 'Contact & Devis – STE SAM RISE Maroc',
+    titleAr: 'اتصل بنا – طلب عرض سعر في المغرب | شركة STE SAM RISE',
     descriptionFr:
       'Contactez notre équipe commerciale par formulaire, téléphone ou WhatsApp pour tout devis en boulonnerie et matériel électrique.',
     descriptionAr: 'تواصلوا معنا عبر الهاتف أو واتساب أو نموذج الاتصال للحصول على عرض سعر في البراغي والمعدات الكهربائية.',
-    ogTitleFr: 'Contact STE SAM GOLD',
-    ogTitleAr: 'تواصل مع شركة STE SAM GOLD',
+    ogTitleFr: 'Contact STE SAM RISE',
+    ogTitleAr: 'تواصل مع شركة STE SAM RISE',
     ogDescriptionFr: 'Service commercial et technique au Maroc.',
     ogDescriptionAr: 'خدمة المبيعات والاستشارات التقنية بالمغرب.',
     ogImage: DEFAULT_LOGO_URL,

@@ -6,10 +6,10 @@ import { BilingualText } from './catalogTypes';
  * phone numbers, WhatsApp number, physical address, and social media URLs.
  */
 export const BRAND_CONFIG = {
-  logoUrl: '/assets/aistudio/Navy_Gold_Industrial_Power_Logo_a51d80a0.png',
+  logoUrl: '/assets/ste-sam-rise-logo.jpg',
   companyName: {
-    fr: 'STE SAM GOLD',
-    ar: 'شركة STE SAM GOLD',
+    fr: 'STE SAM RISE',
+    ar: 'شركة STE SAM RISE',
   } satisfies BilingualText,
   shortDescriptor: {
     fr: 'Distribution industrielle de boulonnerie, visserie, quincaillerie et matériel électrique au Maroc.',

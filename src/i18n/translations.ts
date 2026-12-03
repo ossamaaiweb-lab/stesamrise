@@ -119,14 +119,14 @@ export const TRANSLATIONS = {
     },
     aboutPage: {
       eyebrow: 'Présentation corporative',
-      title: 'À propos de STE SAM GOLD',
+      title: 'À propos de STE SAM RISE',
       subtitle:
         'Votre distributeur dédié aux solutions de fixation mécanique, quincaillerie technique et équipements électriques au Maroc.',
       sections: [
         {
           index: '01',
           title: 'Présentation de l’entreprise',
-          body: 'STE SAM GOLD est structurée pour répondre aux besoins quotidiens d’approvisionnement en boulonnerie, visserie, fixations industrielles, câblage et appareillage électrique. Que vous gériez un chantier de construction, un atelier de maintenance ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
+          body: 'STE SAM RISE est structurée pour répondre aux besoins quotidiens d’approvisionnement en boulonnerie, visserie, fixations industrielles, câblage et appareillage électrique. Que vous gériez un chantier de construction, un atelier de maintenance ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
         },
         {
           index: '02',
@@ -242,7 +242,7 @@ export const TRANSLATIONS = {
     },
     admin: {
       eyebrow: 'Espace Gestion & Backend',
-      title: 'Administration STE SAM GOLD',
+      title: 'Administration STE SAM RISE',
       subtitle: 'Gérez vos produits, tarifs en MAD, demandes de devis et messages clients enregistrés sur le serveur.',
       setupTitle: 'Configuration initiale de l’administrateur',
       setupHint: 'Définissez le mot de passe administrateur pour sécuriser l’accès au backend (6 caractères minimum).',
@@ -290,37 +290,37 @@ export const TRANSLATIONS = {
     },
     seo: {
       home: {
-        title: 'STE SAM GOLD – Boulonnerie, Visserie & Matériel Électrique Maroc',
+        title: 'STE SAM RISE – Boulonnerie, Visserie & Matériel Électrique Maroc',
         description:
           'Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et matériel électrique domestique au Maroc. Demandez votre devis.',
       },
       about: {
-        title: 'À propos – STE SAM GOLD | Quincaillerie & Électricité Maroc',
+        title: 'À propos – STE SAM RISE | Quincaillerie & Électricité Maroc',
         description:
           'Découvrez notre entreprise, notre mission, nos valeurs et notre engagement envers les professionnels et particuliers au Maroc.',
       },
       products: {
-        title: 'Catalogue Produits – STE SAM GOLD | Boulonnerie & Électricité',
+        title: 'Catalogue Produits – STE SAM RISE | Boulonnerie & Électricité',
         description:
           'Parcourez notre catalogue de boulons, vis, écrous, rondelles, câbles, disjoncteurs, prises et éclairage LED au Maroc.',
       },
       categories: {
-        title: 'Catégories – STE SAM GOLD | Fixations & Équipement Électrique',
+        title: 'Catégories – STE SAM RISE | Fixations & Équipement Électrique',
         description:
           'Toutes nos gammes : boulonnerie, visserie, écrous, rondelles, fixations, câbles, interrupteurs, disjoncteurs et LED.',
       },
       brands: {
-        title: 'Marques Partenaires – STE SAM GOLD Maroc',
+        title: 'Marques Partenaires – STE SAM RISE Maroc',
         description:
           'Découvrez nos espaces partenaires dédiés aux fabricants de fixations industrielles et matériel électrique.',
       },
       contact: {
-        title: 'Contact & Devis – STE SAM GOLD Maroc',
+        title: 'Contact & Devis – STE SAM RISE Maroc',
         description:
           'Contactez notre équipe commerciale par formulaire, téléphone ou WhatsApp pour tout devis en boulonnerie et matériel électrique.',
       },
       admin: {
-        title: 'Administration Backend – STE SAM GOLD',
+        title: 'Administration Backend – STE SAM RISE',
         description: 'Gestion du catalogue, des prix en MAD, des devis et des messages clients.',
       },
     },
@@ -444,14 +444,14 @@ export const TRANSLATIONS = {
     },
     aboutPage: {
       eyebrow: 'التعريف بالشركة',
-      title: 'من نحن — شركة STE SAM GOLD',
+      title: 'من نحن — شركة STE SAM RISE',
       subtitle:
         'شريككم المتخصص في توزيع مستلزمات التثبيت الصناعي والخردوات والمعدات الكهربائية في المغرب.',
       sections: [
         {
           index: '01',
           title: 'من نحن',
-          body: 'تأسست شركة STE SAM GOLD لتلبية متطلبات التزود اليومي بالبراغي ومسامير التثبيت والخردوات المهنية والكابلات والأجهزة الكهربائية. سواء كنتم تديرون ورش بناء أو مصنعاً أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
+          body: 'تأسست شركة STE SAM RISE لتلبية متطلبات التزود اليومي بالبراغي ومسامير التثبيت والخردوات المهنية والكابلات والأجهزة الكهربائية. سواء كنتم تديرون ورش بناء أو مصنعاً أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
         },
         {
           index: '02',
@@ -567,7 +567,7 @@ export const TRANSLATIONS = {
     },
     admin: {
       eyebrow: 'إدارة الخادم والبيانات',
-      title: 'لوحة إدارة شركة STE SAM GOLD',
+      title: 'لوحة إدارة شركة STE SAM RISE',
       subtitle: 'إدارة المنتجات والأسعار بالدرهم المغربي (MAD) وطلبات عروض الأسعار ورسائل العملاء.',
       setupTitle: 'الإعداد الأولي لحساب الإدارة',
       setupHint: 'أنشئوا كلمة مرور الإدارة لتأمين الوصول إلى قاعدة بيانات الخادم (6 أحرف على الأقل).',
@@ -615,37 +615,37 @@ export const TRANSLATIONS = {
     },
     seo: {
       home: {
-        title: 'شركة STE SAM GOLD – بيع البراغي والمعدات الكهربائية في المغرب',
+        title: 'شركة STE SAM RISE – بيع البراغي والمعدات الكهربائية في المغرب',
         description:
           'مورد مهني للبراغي وأدوات التثبيت والمعدات الكهربائية المنزلية والصناعية والكابلات وإضاءة LED في المغرب.',
       },
       about: {
-        title: 'من نحن – شركة STE SAM GOLD | مستلزمات البناء والكهرباء',
+        title: 'من نحن – شركة STE SAM RISE | مستلزمات البناء والكهرباء',
         description:
           'تعرفوا على رسالتنا ورؤيتنا وقيمنا والتزامنا تجاه المهنيين والأفراد في المغرب.',
       },
       products: {
-        title: 'كتالوج المنتجات – شركة STE SAM GOLD | البراغي والمعدات الكهربائية',
+        title: 'كتالوج المنتجات – شركة STE SAM RISE | البراغي والمعدات الكهربائية',
         description:
           'تصفحوا كتالوج البراغي والمسامير والكابلات والقواطع والمفاتيح وإضاءة LED في المغرب واطلبوا عرض سعر.',
       },
       categories: {
-        title: 'فئات المنتجات – شركة STE SAM GOLD | أدوات التثبيت والكهرباء',
+        title: 'فئات المنتجات – شركة STE SAM RISE | أدوات التثبيت والكهرباء',
         description:
           'جميع الفئات: البراغي، الصواميل، الحلقات، مستلزمات التثبيت، الكابلات، القواطع، المفاتيح وإضاءة LED.',
       },
       brands: {
-        title: 'العلامات التجارية والشركاء – شركة STE SAM GOLD',
+        title: 'العلامات التجارية والشركاء – شركة STE SAM RISE',
         description:
           'مساحة مخصصة للعلامات التجارية الشريكة في مجال البراغي والمعدات الكهربائية.',
       },
       contact: {
-        title: 'اتصل بنا – طلب عرض سعر في المغرب | شركة STE SAM GOLD',
+        title: 'اتصل بنا – طلب عرض سعر في المغرب | شركة STE SAM RISE',
         description:
           'تواصلوا معنا عبر الهاتف أو واتساب أو نموذج الاتصال للحصول على عرض سعر في البراغي والمعدات الكهربائية.',
       },
       admin: {
-        title: 'لوحة الإدارة – شركة STE SAM GOLD',
+        title: 'لوحة الإدارة – شركة STE SAM RISE',
         description: 'إدارة المنتجات والأسعار وطلبات عروض الأسعار.',
       },
     },

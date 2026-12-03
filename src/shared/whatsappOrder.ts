@@ -77,7 +77,7 @@ export function buildWhatsAppMessage(order: WhatsAppOrder): string {
   });
 
   const lines: string[] = [
-    `Bonjour STE SAM GOLD ${EMOJI.wave}`,
+    `Bonjour STE SAM RISE ${EMOJI.wave}`,
     '',
     'Nouvelle commande depuis le site web.',
     '',

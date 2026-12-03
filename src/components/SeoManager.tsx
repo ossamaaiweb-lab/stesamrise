@@ -40,8 +40,8 @@ export function SeoManager({ route, product }: SeoManagerProps) {
           : `Back Office Admin | ${companyName}`;
       pageDescription =
         language === 'fr'
-          ? 'Espace d’administration privé STE SAM GOLD.'
-          : 'لوحة الإدارة الخاصة بشركة STE SAM GOLD.';
+          ? 'Espace d’administration privé STE SAM RISE.'
+          : 'لوحة الإدارة الخاصة بشركة STE SAM RISE.';
       ogTitle = pageTitle;
       ogDescription = pageDescription;
     } else if (route === 'productDetail' && product) {

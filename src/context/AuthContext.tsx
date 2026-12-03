@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser(null);
         setProfile(null);
         setAuthError(
-          'Accès refusé : ce compte ne dispose pas des autorisations administrateur STE SAM GOLD.'
+          'Accès refusé : ce compte ne dispose pas des autorisations administrateur STE SAM RISE.'
         );
         setLoading(false);
         return false;

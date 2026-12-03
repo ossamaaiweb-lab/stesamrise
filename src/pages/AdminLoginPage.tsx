@@ -40,7 +40,7 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
           eyebrow: 'Accès Back Office Privé',
           title: 'Connexion Administrateur',
           subtitle:
-            'Espace réservé aux administrateurs autorisés de STE SAM GOLD. L’inscription publique est désactivée.',
+            'Espace réservé aux administrateurs autorisés de STE SAM RISE. L’inscription publique est désactivée.',
           emailLabel: 'Adresse e-mail professionnelle',
           passwordLabel: 'Mot de passe',
           signInBtn: 'Se connecter',
@@ -64,7 +64,7 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
           eyebrow: 'دخول لوحة الإدارة الخاصة',
           title: 'تسجيل دخول المسؤول',
           subtitle:
-            'مساحة خاصة بمسؤولي شركة STE SAM GOLD المعتمدين فقط. التسجيل العام معطّل.',
+            'مساحة خاصة بمسؤولي شركة STE SAM RISE المعتمدين فقط. التسجيل العام معطّل.',
           emailLabel: 'البريد الإلكتروني المهني',
           passwordLabel: 'كلمة المرور',
           signInBtn: 'تسجيل الدخول',

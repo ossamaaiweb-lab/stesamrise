@@ -11,7 +11,7 @@ publicRouter.get(
   asyncHandler(async (_req: Request, res: Response) => {
     res.json({
       ok: true,
-      service: 'STE SAM GOLD API',
+      service: 'STE SAM RISE API',
       timestamp: new Date().toISOString(),
       stats: await serverDb.getStats(),
     });
