@@ -1,0 +1,467 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Authenticated admin or staff user profile with role-based access control",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "AdminInvite": {
+      "title": "AdminInvite",
+      "description": "Pre-authorized admin email record managed by super administrators",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "editor"] },
+        "active": { "type": "boolean" },
+        "invitedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "fullName", "role", "active", "invitedBy", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Bilingual product category with display ordering and visibility",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "nameFr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "descriptionFr": { "type": "string", "maxLength": 600 },
+        "descriptionAr": { "type": "string", "maxLength": 600 },
+        "image": { "type": "string", "maxLength": 500 },
+        "imageFocus": { "type": "string", "maxLength": 60 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "schematic": { "type": "string", "maxLength": 40 },
+        "displayOrder": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "subcategories": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "nameFr",
+        "nameAr",
+        "descriptionFr",
+        "descriptionAr",
+        "image",
+        "icon",
+        "schematic",
+        "displayOrder",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Partner brand with bilingual description, logo, and visibility status",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "nameFr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "descriptionFr": { "type": "string", "maxLength": 600 },
+        "descriptionAr": { "type": "string", "maxLength": 600 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "sector": { "type": "string", "enum": ["fasteners", "electrical", "lighting"] },
+        "statusLabelFr": { "type": "string", "maxLength": 100 },
+        "statusLabelAr": { "type": "string", "maxLength": 100 },
+        "displayOrder": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "code",
+        "nameFr",
+        "nameAr",
+        "descriptionFr",
+        "descriptionAr",
+        "sector",
+        "displayOrder",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Bilingual catalog product with MAD pricing, stock, SEO, and images",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "reference": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "brandId": { "type": "string", "maxLength": 128 },
+        "nameFr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "nameAr": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "shortDescFr": { "type": "string", "maxLength": 500 },
+        "shortDescAr": { "type": "string", "maxLength": 500 },
+        "detailedDescFr": { "type": "string", "maxLength": 2500 },
+        "detailedDescAr": { "type": "string", "maxLength": 2500 },
+        "priceMad": { "type": "number" },
+        "discountPriceMad": { "type": "number" },
+        "priceUnitFr": { "type": "string", "maxLength": 50 },
+        "priceUnitAr": { "type": "string", "maxLength": 50 },
+        "stockQuantity": { "type": "integer" },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["in_stock", "low_stock", "out_of_stock", "on_order"]
+        },
+        "mainImage": { "type": "string", "maxLength": 500 },
+        "galleryImages": { "type": "array" },
+        "imageFocus": { "type": "string", "maxLength": 60 },
+        "schematic": { "type": "string", "maxLength": 40 },
+        "application": { "type": "string", "enum": ["industrial", "residential", "both"] },
+        "variants": { "type": "array" },
+        "specs": { "type": "array" },
+        "relatedIds": { "type": "array" },
+        "seoTitleFr": { "type": "string", "maxLength": 180 },
+        "seoTitleAr": { "type": "string", "maxLength": 180 },
+        "seoDescFr": { "type": "string", "maxLength": 360 },
+        "seoDescAr": { "type": "string", "maxLength": 360 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "reference",
+        "categoryId",
+        "nameFr",
+        "nameAr",
+        "shortDescFr",
+        "shortDescAr",
+        "detailedDescFr",
+        "detailedDescAr",
+        "priceMad",
+        "priceUnitFr",
+        "priceUnitAr",
+        "stockQuantity",
+        "availabilityStatus",
+        "mainImage",
+        "schematic",
+        "application",
+        "featured",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductImage": {
+      "title": "ProductImage",
+      "description": "Ordered image asset attached to a catalog product",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "altFr": { "type": "string", "maxLength": 180 },
+        "altAr": { "type": "string", "maxLength": 180 },
+        "isMain": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "fileName": { "type": "string", "maxLength": 180 },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "sizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "url", "isMain", "sortOrder", "createdAt"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Customer quote request submitted from the public catalog",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "city": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "language": { "type": "string", "enum": ["fr", "ar"] },
+        "status": { "type": "string", "enum": ["new", "pending", "contacted", "completed", "cancelled"] },
+        "estimatedTotalMad": { "type": "number" },
+        "itemsCount": { "type": "integer" },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ticketId",
+        "fullName",
+        "email",
+        "phone",
+        "language",
+        "status",
+        "estimatedTotalMad",
+        "itemsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuoteRequestItem": {
+      "title": "QuoteRequestItem",
+      "description": "Line item belonging to a customer quote request",
+      "type": "object",
+      "properties": {
+        "quoteRequestId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reference": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "productNameFr": { "type": "string", "maxLength": 180 },
+        "productNameAr": { "type": "string", "maxLength": 180 },
+        "variant": { "type": "string", "maxLength": 120 },
+        "quantity": { "type": "integer" },
+        "unitPriceMad": { "type": "number" },
+        "lineTotalMad": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "quoteRequestId",
+        "productId",
+        "reference",
+        "variant",
+        "quantity",
+        "unitPriceMad",
+        "lineTotalMad",
+        "createdAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Customer message submitted via the public contact form",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "language": { "type": "string", "enum": ["fr", "ar"] },
+        "status": { "type": "string", "enum": ["new", "in_progress", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ticketId",
+        "fullName",
+        "email",
+        "phone",
+        "subject",
+        "message",
+        "language",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HomepageSection": {
+      "title": "HomepageSection",
+      "description": "Configurable homepage block with bilingual copy, media, ordering, and visibility",
+      "type": "object",
+      "properties": {
+        "sectionKey": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "displayOrder": { "type": "integer" },
+        "visible": { "type": "boolean" },
+        "bgImage": { "type": "string", "maxLength": 500 },
+        "eyebrowFr": { "type": "string", "maxLength": 160 },
+        "eyebrowAr": { "type": "string", "maxLength": 160 },
+        "titleFr": { "type": "string", "maxLength": 240 },
+        "titleAr": { "type": "string", "maxLength": 240 },
+        "subtitleFr": { "type": "string", "maxLength": 600 },
+        "subtitleAr": { "type": "string", "maxLength": 600 },
+        "bodyFr": { "type": "string", "maxLength": 2000 },
+        "bodyAr": { "type": "string", "maxLength": 2000 },
+        "primaryBtnLabelFr": { "type": "string", "maxLength": 80 },
+        "primaryBtnLabelAr": { "type": "string", "maxLength": 80 },
+        "primaryBtnLink": { "type": "string", "maxLength": 200 },
+        "secondaryBtnLabelFr": { "type": "string", "maxLength": 80 },
+        "secondaryBtnLabelAr": { "type": "string", "maxLength": 80 },
+        "secondaryBtnLink": { "type": "string", "maxLength": 200 },
+        "featuredProductIds": { "type": "array" },
+        "featuredCategoryIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sectionKey", "displayOrder", "visible", "titleFr", "titleAr", "updatedAt"]
+    },
+    "WebsiteContent": {
+      "title": "WebsiteContent",
+      "description": "Editable bilingual CMS document for website pages and UI labels",
+      "type": "object",
+      "properties": {
+        "contentKey": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "titleFr": { "type": "string", "maxLength": 200 },
+        "titleAr": { "type": "string", "maxLength": 200 },
+        "subtitleFr": { "type": "string", "maxLength": 500 },
+        "subtitleAr": { "type": "string", "maxLength": 500 },
+        "bodyFr": { "type": "string", "maxLength": 4000 },
+        "bodyAr": { "type": "string", "maxLength": 4000 },
+        "missionTitleFr": { "type": "string", "maxLength": 160 },
+        "missionTitleAr": { "type": "string", "maxLength": 160 },
+        "missionBodyFr": { "type": "string", "maxLength": 1500 },
+        "missionBodyAr": { "type": "string", "maxLength": 1500 },
+        "visionTitleFr": { "type": "string", "maxLength": 160 },
+        "visionTitleAr": { "type": "string", "maxLength": 160 },
+        "visionBodyFr": { "type": "string", "maxLength": 1500 },
+        "visionBodyAr": { "type": "string", "maxLength": 1500 },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contentKey", "updatedAt"]
+    },
+    "CompanySettings": {
+      "title": "CompanySettings",
+      "description": "Global STE SAM GOLD branding, contact details, social links, and general settings",
+      "type": "object",
+      "properties": {
+        "companyNameFr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "companyNameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "shortDescriptorFr": { "type": "string", "maxLength": 500 },
+        "shortDescriptorAr": { "type": "string", "maxLength": 500 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "addressFr": { "type": "string", "maxLength": 300 },
+        "addressAr": { "type": "string", "maxLength": 300 },
+        "cityFr": { "type": "string", "maxLength": 80 },
+        "cityAr": { "type": "string", "maxLength": 80 },
+        "countryFr": { "type": "string", "maxLength": 80 },
+        "countryAr": { "type": "string", "maxLength": 80 },
+        "googleMapsUrl": { "type": "string", "maxLength": 500 },
+        "mapLat": { "type": "string", "maxLength": 40 },
+        "mapLng": { "type": "string", "maxLength": 40 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "businessHoursFr": { "type": "string", "maxLength": 240 },
+        "businessHoursAr": { "type": "string", "maxLength": 240 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "defaultLanguage": { "type": "string", "enum": ["fr", "ar"] },
+        "showPrices": { "type": "boolean" },
+        "enableQuoteCart": { "type": "boolean" },
+        "maintenanceMode": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyNameFr",
+        "companyNameAr",
+        "logoUrl",
+        "phone",
+        "whatsapp",
+        "email",
+        "currency",
+        "defaultLanguage",
+        "updatedAt"
+      ]
+    },
+    "SeoSettings": {
+      "title": "SeoSettings",
+      "description": "Page-level bilingual SEO titles, meta descriptions, and Open Graph metadata",
+      "type": "object",
+      "properties": {
+        "pageKey": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "titleFr": { "type": "string", "maxLength": 180 },
+        "titleAr": { "type": "string", "maxLength": 180 },
+        "descriptionFr": { "type": "string", "maxLength": 360 },
+        "descriptionAr": { "type": "string", "maxLength": 360 },
+        "ogTitleFr": { "type": "string", "maxLength": 180 },
+        "ogTitleAr": { "type": "string", "maxLength": 180 },
+        "ogDescriptionFr": { "type": "string", "maxLength": 360 },
+        "ogDescriptionAr": { "type": "string", "maxLength": 360 },
+        "ogImage": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pageKey", "titleFr", "titleAr", "descriptionFr", "descriptionAr", "updatedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Uploaded or catalog media asset metadata stored for media library management",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "folder": { "type": "string", "enum": ["products", "categories", "brands", "homepage", "general"] },
+        "mimeType": { "type": "string", "maxLength": 80 },
+        "sizeBytes": { "type": "integer" },
+        "uploadedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["url", "fileName", "folder", "mimeType", "sizeBytes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Admin and staff profiles keyed by Firebase Auth UID"
+    },
+    "/admin_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/AdminInvite" },
+      "description": "Pre-authorized admin invitations managed by administrators"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories with bilingual labels and publish toggle"
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Partner brands with logos and publish toggle"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products with MAD pricing, stock, specs, and SEO fields"
+    },
+    "/product_images/{imageId}": {
+      "schema": { "$ref": "#/entities/ProductImage" },
+      "description": "Ordered gallery images associated with products"
+    },
+    "/quote_requests/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Customer quote requests submitted from the public website"
+    },
+    "/quote_request_items/{itemId}": {
+      "schema": { "$ref": "#/entities/QuoteRequestItem" },
+      "description": "Line items attached to quote requests"
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Visitor contact form messages"
+    },
+    "/homepage_sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/HomepageSection" },
+      "description": "Editable homepage sections, order, and visibility"
+    },
+    "/website_content/{contentKey}": {
+      "schema": { "$ref": "#/entities/WebsiteContent" },
+      "description": "Editable bilingual CMS website content sections"
+    },
+    "/company_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CompanySettings" },
+      "description": "Company information, contact settings, and general configuration"
+    },
+    "/seo_settings/{pageKey}": {
+      "schema": { "$ref": "#/entities/SeoSettings" },
+      "description": "Bilingual SEO metadata per page"
+    },
+    "/media_library/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Media library asset index"
+    }
+  }
+}

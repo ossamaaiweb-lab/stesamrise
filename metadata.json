@@ -1,0 +1,6 @@
+{
+  "name": "STE SAM GOLD",
+  "description": "Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et matériel électrique au Maroc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
