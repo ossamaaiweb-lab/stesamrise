@@ -76,6 +76,18 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
             ? cs.companyNameAr.replace(/STE SAM GOLD/gi, 'STE SAM RISE').replace(/SAM GOLD/gi, 'SAM RISE')
             : SEED_COMPANY_SETTINGS.companyNameAr;
         }
+        if (!cs.addressFr || cs.addressFr.includes('Casablanca')) {
+          cs.addressFr = SEED_COMPANY_SETTINGS.addressFr;
+        }
+        if (!cs.addressAr || cs.addressAr.includes('الدار البيضاء')) {
+          cs.addressAr = SEED_COMPANY_SETTINGS.addressAr;
+        }
+        if (!cs.cityFr || cs.cityFr.includes('Casablanca')) {
+          cs.cityFr = SEED_COMPANY_SETTINGS.cityFr;
+        }
+        if (!cs.cityAr || cs.cityAr.includes('الدار البيضاء')) {
+          cs.cityAr = SEED_COMPANY_SETTINGS.cityAr;
+        }
         setCompanySettings(cs);
         setIsLiveSynced(true);
       }

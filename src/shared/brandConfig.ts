@@ -29,8 +29,8 @@ export const BRAND_CONFIG = {
   } satisfies BilingualText,
   emailPlaceholder: 'contact@stesamgold.example',
   addressPlaceholder: {
-    fr: 'Zone Industrielle (Adresse complète à renseigner), Casablanca, Maroc',
-    ar: 'المنطقة الصناعية (العنوان الكامل قيد التحديث)، الدار البيضاء، المغرب',
+    fr: 'Marrakech, Maroc',
+    ar: 'مراكش، المغرب',
   } satisfies BilingualText,
   openingHours: {
     fr: 'Lundi – Vendredi : 08h30 – 18h00 · Samedi : 08h30 – 13h00',
