@@ -1,7 +1,9 @@
 import crypto from 'crypto';
-import express, { Response, Router } from 'express';
+import express, { Request, Response, Router } from 'express';
 import fs from 'fs';
 import path from 'path';
+import { asyncHandler } from '../asyncHandler.ts';
+import { serverDb } from '../database.ts';
 import { FirebaseAuthRequest, requireFirebaseAdmin } from '../firebaseTokenVerify.ts';
 import { sanitizeString } from '../validators.ts';
 
@@ -52,72 +54,130 @@ function hasValidMagicBytes(buf: Buffer, mimeType: string): boolean {
 
 mediaRouter.use(express.json({ limit: '8mb' }));
 
-mediaRouter.post('/upload', requireFirebaseAdmin, (req: FirebaseAuthRequest, res: Response) => {
-  const body = (req.body ?? {}) as Record<string, unknown>;
-  const mimeType = sanitizeString(body.mimeType, 80).toLowerCase();
-  const folderRaw = sanitizeString(body.folder, 40).toLowerCase();
-  const dataBase64 = typeof body.dataBase64 === 'string' ? body.dataBase64.trim() : '';
+mediaRouter.get(
+  '/file/:fileName',
+  asyncHandler(async (req: Request, res: Response) => {
+    const rawName = sanitizeString(req.params.fileName, 140);
+    if (!/^[a-z0-9\-]+\.(jpg|png|webp|svg)$/i.test(rawName)) {
+      res.status(400).json({ error: 'Invalid media filename.' });
+      return;
+    }
 
-  const ext = MIME_TO_EXT[mimeType];
-  if (!ext) {
-    res.status(400).json({ error: 'Unsupported image format. Allowed: JPG, PNG, WEBP, SVG.' });
-    return;
-  }
+    const asset = await serverDb.getMediaAsset(rawName);
+    if (asset) {
+      const buf = Buffer.from(asset.dataBase64, 'base64');
+      res.setHeader('Content-Type', asset.mimeType);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      res.send(buf);
+      return;
+    }
 
-  if (!dataBase64 || dataBase64.length > 7_500_000) {
-    res.status(400).json({ error: 'Image payload missing or exceeds 5 MB limit.' });
-    return;
-  }
+    const localPath = path.resolve(UPLOAD_DIR, rawName);
+    if (localPath.startsWith(UPLOAD_DIR + path.sep) && fs.existsSync(localPath)) {
+      res.sendFile(localPath);
+      return;
+    }
 
-  const buffer = Buffer.from(dataBase64, 'base64');
-  if (buffer.length === 0 || buffer.length > MAX_FILE_BYTES) {
-    res.status(400).json({ error: 'Decoded image exceeds 5 MB maximum size.' });
-    return;
-  }
+    res.status(404).json({ error: 'Media file not found.' });
+  })
+);
 
-  if (!hasValidMagicBytes(buffer, mimeType)) {
-    res.status(400).json({ error: 'Image file content does not match declared MIME type.' });
-    return;
-  }
+mediaRouter.post(
+  '/upload',
+  requireFirebaseAdmin,
+  asyncHandler(async (req: FirebaseAuthRequest, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const mimeType = sanitizeString(body.mimeType, 80).toLowerCase();
+    const folderRaw = sanitizeString(body.folder, 40).toLowerCase();
+    const dataBase64 = typeof body.dataBase64 === 'string' ? body.dataBase64.trim() : '';
 
-  const safeFolder = ['products', 'categories', 'brands', 'homepage', 'general'].includes(folderRaw)
-    ? folderRaw
-    : 'general';
+    const ext = MIME_TO_EXT[mimeType];
+    if (!ext) {
+      res.status(400).json({ error: 'Unsupported image format. Allowed: JPG, PNG, WEBP, SVG.' });
+      return;
+    }
 
-  ensureUploadDir();
-  const safeFileName = `${safeFolder}-${crypto.randomUUID()}.${ext}`;
-  const resolvedDest = path.resolve(UPLOAD_DIR, safeFileName);
-  if (!resolvedDest.startsWith(UPLOAD_DIR + path.sep)) {
-    res.status(400).json({ error: 'Invalid file destination.' });
-    return;
-  }
+    if (!dataBase64 || dataBase64.length > 7_500_000) {
+      res.status(400).json({ error: 'Image payload missing or exceeds 5 MB limit.' });
+      return;
+    }
 
-  fs.writeFileSync(resolvedDest, buffer);
+    const buffer = Buffer.from(dataBase64, 'base64');
+    if (buffer.length === 0 || buffer.length > MAX_FILE_BYTES) {
+      res.status(400).json({ error: 'Decoded image exceeds 5 MB maximum size.' });
+      return;
+    }
 
-  res.status(201).json({
-    url: `/uploads/${safeFileName}`,
-    storagePath: safeFileName,
-    sizeBytes: buffer.length,
-    mimeType,
-  });
-});
+    if (!hasValidMagicBytes(buffer, mimeType)) {
+      res.status(400).json({ error: 'Image file content does not match declared MIME type.' });
+      return;
+    }
 
-mediaRouter.delete('/:fileName', requireFirebaseAdmin, (req: FirebaseAuthRequest, res: Response) => {
-  const rawName = sanitizeString(req.params.fileName, 140);
-  if (!/^[a-z0-9\-]+\.(jpg|png|webp|svg)$/i.test(rawName)) {
-    res.status(400).json({ error: 'Invalid media filename.' });
-    return;
-  }
+    const safeFolder = ['products', 'categories', 'brands', 'homepage', 'general'].includes(folderRaw)
+      ? folderRaw
+      : 'general';
 
-  ensureUploadDir();
-  const targetPath = path.resolve(UPLOAD_DIR, rawName);
-  if (!targetPath.startsWith(UPLOAD_DIR + path.sep)) {
-    res.status(400).json({ error: 'Invalid path.' });
-    return;
-  }
+    const safeFileName = `${safeFolder}-${crypto.randomUUID()}.${ext}`;
 
-  if (fs.existsSync(targetPath)) {
-    fs.unlinkSync(targetPath);
-  }
-  res.json({ ok: true });
-});
+    if (process.env.DATABASE_URL?.trim()) {
+      await serverDb.saveMediaAsset({
+        storagePath: safeFileName,
+        mimeType,
+        dataBase64,
+      });
+      res.status(201).json({
+        url: `/api/media/file/${safeFileName}`,
+        storagePath: safeFileName,
+        sizeBytes: buffer.length,
+        mimeType,
+      });
+      return;
+    }
+
+    ensureUploadDir();
+    const resolvedDest = path.resolve(UPLOAD_DIR, safeFileName);
+    if (!resolvedDest.startsWith(UPLOAD_DIR + path.sep)) {
+      res.status(400).json({ error: 'Invalid file destination.' });
+      return;
+    }
+
+    fs.writeFileSync(resolvedDest, buffer);
+
+    res.status(201).json({
+      url: `/uploads/${safeFileName}`,
+      storagePath: safeFileName,
+      sizeBytes: buffer.length,
+      mimeType,
+    });
+  })
+);
+
+mediaRouter.delete(
+  '/:fileName',
+  requireFirebaseAdmin,
+  asyncHandler(async (req: FirebaseAuthRequest, res: Response) => {
+    const rawName = sanitizeString(req.params.fileName, 140);
+    if (!/^[a-z0-9\-]+\.(jpg|png|webp|svg)$/i.test(rawName)) {
+      res.status(400).json({ error: 'Invalid media filename.' });
+      return;
+    }
+
+    if (process.env.DATABASE_URL?.trim()) {
+      await serverDb.deleteMediaAsset(rawName);
+      res.json({ ok: true });
+      return;
+    }
+
+    ensureUploadDir();
+    const targetPath = path.resolve(UPLOAD_DIR, rawName);
+    if (!targetPath.startsWith(UPLOAD_DIR + path.sep)) {
+      res.status(400).json({ error: 'Invalid path.' });
+      return;
+    }
+
+    if (fs.existsSync(targetPath)) {
+      fs.unlinkSync(targetPath);
+    }
+    res.json({ ok: true });
+  })
+);

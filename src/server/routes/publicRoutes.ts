@@ -1,140 +1,162 @@
 import { Request, Response, Router } from 'express';
 import { InquiryPayload, Language, QuotePayload } from '../../shared/catalogTypes.ts';
+import { asyncHandler } from '../asyncHandler.ts';
 import { serverDb } from '../database.ts';
 import { isValidEmail, isValidLanguage, isValidPhone, sanitizeString } from '../validators.ts';
 
 export const publicRouter = Router();
 
-publicRouter.get('/health', (_req: Request, res: Response) => {
-  res.json({
-    ok: true,
-    service: 'STE SAM GOLD API',
-    timestamp: new Date().toISOString(),
-    stats: serverDb.getStats(),
-  });
-});
+publicRouter.get(
+  '/health',
+  asyncHandler(async (_req: Request, res: Response) => {
+    res.json({
+      ok: true,
+      service: 'STE SAM GOLD API',
+      timestamp: new Date().toISOString(),
+      stats: await serverDb.getStats(),
+    });
+  })
+);
 
-publicRouter.get('/categories', (_req: Request, res: Response) => {
-  res.json({ categories: serverDb.listCategories() });
-});
+publicRouter.get(
+  '/categories',
+  asyncHandler(async (_req: Request, res: Response) => {
+    res.json({ categories: await serverDb.listCategories() });
+  })
+);
 
-publicRouter.get('/brands', (_req: Request, res: Response) => {
-  res.json({ brands: serverDb.listBrands() });
-});
+publicRouter.get(
+  '/brands',
+  asyncHandler(async (_req: Request, res: Response) => {
+    res.json({ brands: await serverDb.listBrands() });
+  })
+);
 
-publicRouter.get('/products', (req: Request, res: Response) => {
-  const category = sanitizeString(req.query.category, 64);
-  const query = sanitizeString(req.query.q, 120);
-  const application = sanitizeString(req.query.application, 32);
-  const featured = req.query.featured === 'true';
+publicRouter.get(
+  '/products',
+  asyncHandler(async (req: Request, res: Response) => {
+    const category = sanitizeString(req.query.category, 64);
+    const query = sanitizeString(req.query.q, 120);
+    const application = sanitizeString(req.query.application, 32);
+    const featured = req.query.featured === 'true';
 
-  const products = serverDb.listProducts({
-    category: category || undefined,
-    query: query || undefined,
-    application: application || undefined,
-    featured,
-  });
-  res.json({ products, total: products.length });
-});
+    const products = await serverDb.listProducts({
+      category: category || undefined,
+      query: query || undefined,
+      application: application || undefined,
+      featured,
+    });
+    res.json({ products, total: products.length });
+  })
+);
 
-publicRouter.get('/products/:slug', (req: Request, res: Response) => {
-  const slug = sanitizeString(req.params.slug, 100);
-  if (!slug) {
-    res.status(400).json({ error: 'Invalid product identifier.' });
-    return;
-  }
-  const product = serverDb.getProductBySlug(slug);
-  if (!product) {
-    res.status(404).json({ error: 'Product not found.' });
-    return;
-  }
-  res.json({ product });
-});
+publicRouter.get(
+  '/products/:slug',
+  asyncHandler(async (req: Request, res: Response) => {
+    const slug = sanitizeString(req.params.slug, 100);
+    if (!slug) {
+      res.status(400).json({ error: 'Invalid product identifier.' });
+      return;
+    }
+    const product = await serverDb.getProductBySlug(slug);
+    if (!product) {
+      res.status(404).json({ error: 'Product not found.' });
+      return;
+    }
+    res.json({ product });
+  })
+);
 
-publicRouter.post('/inquiries', (req: Request, res: Response) => {
-  const body = (req.body ?? {}) as Record<string, unknown>;
-  const fullName = sanitizeString(body.fullName, 120);
-  const email = sanitizeString(body.email, 160);
-  const phone = sanitizeString(body.phone, 40);
-  const subject = sanitizeString(body.subject, 160);
-  const message = sanitizeString(body.message, 2000);
-  const language: Language = isValidLanguage(body.language) ? body.language : 'fr';
+publicRouter.post(
+  '/inquiries',
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const fullName = sanitizeString(body.fullName, 120);
+    const email = sanitizeString(body.email, 160);
+    const phone = sanitizeString(body.phone, 40);
+    const subject = sanitizeString(body.subject, 160);
+    const message = sanitizeString(body.message, 2000);
+    const language: Language = isValidLanguage(body.language) ? body.language : 'fr';
 
-  if (fullName.length < 2) {
-    res.status(400).json({ error: 'Full name is required.' });
-    return;
-  }
-  if (!isValidEmail(email)) {
-    res.status(400).json({ error: 'Valid email address is required.' });
-    return;
-  }
-  if (!isValidPhone(phone)) {
-    res.status(400).json({ error: 'Valid phone number is required.' });
-    return;
-  }
-  if (subject.length < 2 || message.length < 10) {
-    res.status(400).json({ error: 'Subject and message (min 10 chars) are required.' });
-    return;
-  }
+    if (fullName.length < 2) {
+      res.status(400).json({ error: 'Full name is required.' });
+      return;
+    }
+    if (!isValidEmail(email)) {
+      res.status(400).json({ error: 'Valid email address is required.' });
+      return;
+    }
+    if (!isValidPhone(phone)) {
+      res.status(400).json({ error: 'Valid phone number is required.' });
+      return;
+    }
+    if (subject.length < 2 || message.length < 10) {
+      res.status(400).json({ error: 'Subject and message (min 10 chars) are required.' });
+      return;
+    }
 
-  const payload: InquiryPayload = { fullName, email, phone, subject, message, language };
-  const saved = serverDb.saveInquiry(payload);
-  res.status(201).json({
-    ticketId: saved.ticketId,
-    createdAt: saved.createdAt,
-  });
-});
+    const payload: InquiryPayload = { fullName, email, phone, subject, message, language };
+    const saved = await serverDb.saveInquiry(payload);
+    res.status(201).json({
+      ticketId: saved.ticketId,
+      createdAt: saved.createdAt,
+    });
+  })
+);
 
-publicRouter.post('/quotes', (req: Request, res: Response) => {
-  const body = (req.body ?? {}) as Record<string, unknown>;
-  const fullName = sanitizeString(body.fullName, 120);
-  const company = sanitizeString(body.company, 140);
-  const email = sanitizeString(body.email, 160);
-  const phone = sanitizeString(body.phone, 40);
-  const city = sanitizeString(body.city, 80);
-  const notes = sanitizeString(body.notes, 1500);
-  const language: Language = isValidLanguage(body.language) ? body.language : 'fr';
-  const rawItems = Array.isArray(body.items) ? body.items : [];
+publicRouter.post(
+  '/quotes',
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const fullName = sanitizeString(body.fullName, 120);
+    const company = sanitizeString(body.company, 140);
+    const email = sanitizeString(body.email, 160);
+    const phone = sanitizeString(body.phone, 40);
+    const city = sanitizeString(body.city, 80);
+    const notes = sanitizeString(body.notes, 1500);
+    const language: Language = isValidLanguage(body.language) ? body.language : 'fr';
+    const rawItems = Array.isArray(body.items) ? body.items : [];
 
-  if (fullName.length < 2 || !isValidEmail(email) || !isValidPhone(phone)) {
-    res.status(400).json({ error: 'Valid contact details (name, email, phone) are required.' });
-    return;
-  }
-  if (rawItems.length === 0 || rawItems.length > 50) {
-    res.status(400).json({ error: 'Quote request must contain between 1 and 50 items.' });
-    return;
-  }
+    if (fullName.length < 2 || !isValidEmail(email) || !isValidPhone(phone)) {
+      res.status(400).json({ error: 'Valid contact details (name, email, phone) are required.' });
+      return;
+    }
+    if (rawItems.length === 0 || rawItems.length > 50) {
+      res.status(400).json({ error: 'Quote request must contain between 1 and 50 items.' });
+      return;
+    }
 
-  const items = rawItems
-    .map((item) => {
-      const record = (item ?? {}) as Record<string, unknown>;
-      const productId = sanitizeString(record.productId, 64);
-      const reference = sanitizeString(record.reference, 64);
-      const variant = sanitizeString(record.variant, 100);
-      const quantity = Math.min(Math.max(Math.round(Number(record.quantity) || 1), 1), 100000);
-      return { productId, reference, variant, quantity };
-    })
-    .filter((item) => item.productId && item.reference);
+    const items = rawItems
+      .map((item) => {
+        const record = (item ?? {}) as Record<string, unknown>;
+        const productId = sanitizeString(record.productId, 64);
+        const reference = sanitizeString(record.reference, 64);
+        const variant = sanitizeString(record.variant, 100);
+        const quantity = Math.min(Math.max(Math.round(Number(record.quantity) || 1), 1), 100000);
+        return { productId, reference, variant, quantity };
+      })
+      .filter((item) => item.productId && item.reference);
 
-  if (items.length === 0) {
-    res.status(400).json({ error: 'No valid catalog items provided.' });
-    return;
-  }
+    if (items.length === 0) {
+      res.status(400).json({ error: 'No valid catalog items provided.' });
+      return;
+    }
 
-  const payload: QuotePayload = {
-    fullName,
-    company: company || undefined,
-    email,
-    phone,
-    city: city || undefined,
-    notes: notes || undefined,
-    language,
-    items,
-  };
-  const saved = serverDb.saveQuote(payload);
-  res.status(201).json({
-    ticketId: saved.ticketId,
-    createdAt: saved.createdAt,
-    estimatedTotalMad: saved.estimatedTotalMad,
-  });
-});
+    const payload: QuotePayload = {
+      fullName,
+      company: company || undefined,
+      email,
+      phone,
+      city: city || undefined,
+      notes: notes || undefined,
+      language,
+      items,
+    };
+    const saved = await serverDb.saveQuote(payload);
+    res.status(201).json({
+      ticketId: saved.ticketId,
+      createdAt: saved.createdAt,
+      estimatedTotalMad: saved.estimatedTotalMad,
+    });
+  })
+);

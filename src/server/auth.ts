@@ -30,11 +30,11 @@ export function hasEnvPasscode(): boolean {
   return Boolean(process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim().length > 0);
 }
 
-export function isAdminInitialized(): boolean {
-  return hasEnvPasscode() || Boolean(serverDb.getAdminHash());
+export async function isAdminInitialized(): Promise<boolean> {
+  return hasEnvPasscode() || Boolean(await serverDb.getAdminHash());
 }
 
-export function verifyAdminPasscode(candidate: string): boolean {
+export async function verifyAdminPasscode(candidate: string): Promise<boolean> {
   const envPass = process.env.ADMIN_PASSCODE?.trim();
   if (envPass && envPass.length > 0) {
     const a = Buffer.from(candidate);
@@ -42,7 +42,7 @@ export function verifyAdminPasscode(candidate: string): boolean {
     if (a.length !== b.length) return false;
     return crypto.timingSafeEqual(a, b);
   }
-  const storedHash = serverDb.getAdminHash();
+  const storedHash = await serverDb.getAdminHash();
   if (!storedHash) return false;
   return verifyPassword(candidate, storedHash);
 }

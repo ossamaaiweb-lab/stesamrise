@@ -1,3 +1,4 @@
+import { neon } from '@neondatabase/serverless';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -24,6 +25,12 @@ interface DatabaseSchema {
   quotes: StoredQuote[];
 }
 
+export interface StoredMediaAsset {
+  storagePath: string;
+  mimeType: string;
+  dataBase64: string;
+}
+
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'samgold-db.json');
 
@@ -40,13 +47,127 @@ function cloneSeed(): DatabaseSchema {
 }
 
 class ServerDatabase {
-  private state: DatabaseSchema;
+  private localState: DatabaseSchema | null = null;
+  private neonInitPromise: Promise<void> | null = null;
 
-  constructor() {
-    this.state = this.loadOrInitialize();
+  private get databaseUrl(): string | undefined {
+    const url = process.env.DATABASE_URL?.trim();
+    return url && url.length > 0 ? url : undefined;
   }
 
-  private loadOrInitialize(): DatabaseSchema {
+  private get sql() {
+    const url = this.databaseUrl;
+    if (!url) {
+      throw new Error('DATABASE_URL is not configured.');
+    }
+    return neon(url);
+  }
+
+  private async ensureNeonReady(): Promise<void> {
+    if (!this.databaseUrl) return;
+    if (!this.neonInitPromise) {
+      this.neonInitPromise = this.initNeonSchemaAndSeed().catch((err) => {
+        this.neonInitPromise = null;
+        throw err;
+      });
+    }
+    await this.neonInitPromise;
+  }
+
+  private async initNeonSchemaAndSeed(): Promise<void> {
+    const sql = this.sql;
+
+    await sql`
+      CREATE TABLE IF NOT EXISTS app_settings (
+        key TEXT PRIMARY KEY,
+        value TEXT NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS categories (
+        id TEXT PRIMARY KEY,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        data JSONB NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS brands (
+        id TEXT PRIMARY KEY,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        data JSONB NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS products (
+        id TEXT PRIMARY KEY,
+        slug TEXT NOT NULL UNIQUE,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        data JSONB NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS inquiries (
+        ticket_id TEXT PRIMARY KEY,
+        data JSONB NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS quotes (
+        ticket_id TEXT PRIMARY KEY,
+        data JSONB NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS media_assets (
+        storage_path TEXT PRIMARY KEY,
+        mime_type TEXT NOT NULL,
+        data_base64 TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+
+    const existingCats = await sql`SELECT COUNT(*)::int AS count FROM categories`;
+    if ((existingCats[0]?.count ?? 0) === 0) {
+      for (let i = 0; i < CATEGORIES.length; i++) {
+        const cat = CATEGORIES[i];
+        await sql`
+          INSERT INTO categories (id, sort_order, data)
+          VALUES (${cat.id}, ${i}, ${JSON.stringify(cat)}::jsonb)
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+
+    const existingBrands = await sql`SELECT COUNT(*)::int AS count FROM brands`;
+    if ((existingBrands[0]?.count ?? 0) === 0) {
+      for (let i = 0; i < PARTNER_BRANDS.length; i++) {
+        const brand = PARTNER_BRANDS[i];
+        await sql`
+          INSERT INTO brands (id, sort_order, data)
+          VALUES (${brand.id}, ${i}, ${JSON.stringify(brand)}::jsonb)
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+
+    const existingProducts = await sql`SELECT COUNT(*)::int AS count FROM products`;
+    if ((existingProducts[0]?.count ?? 0) === 0) {
+      for (let i = 0; i < PRODUCTS.length; i++) {
+        const product = PRODUCTS[i];
+        await sql`
+          INSERT INTO products (id, slug, sort_order, data)
+          VALUES (${product.id}, ${product.slug}, ${i}, ${JSON.stringify(product)}::jsonb)
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+  }
+
+  private getLocalState(): DatabaseSchema {
+    if (this.localState) return this.localState;
     try {
       if (!fs.existsSync(DATA_DIR)) {
         fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -60,7 +181,7 @@ class ServerDatabase {
           Array.isArray(parsed.products) &&
           Array.isArray(parsed.brands)
         ) {
-          return {
+          this.localState = {
             version: parsed.version ?? 1,
             adminCredentialHash:
               typeof parsed.adminCredentialHash === 'string' ? parsed.adminCredentialHash : null,
@@ -70,6 +191,7 @@ class ServerDatabase {
             inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
             quotes: Array.isArray(parsed.quotes) ? parsed.quotes : [],
           };
+          return this.localState;
         }
       }
     } catch (err) {
@@ -77,43 +199,84 @@ class ServerDatabase {
     }
 
     const seeded = cloneSeed();
-    this.persist(seeded);
+    this.localState = seeded;
+    this.persistLocal(seeded);
     return seeded;
   }
 
-  private persist(nextState: DatabaseSchema): void {
-    if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR, { recursive: true });
+  private persistLocal(nextState: DatabaseSchema): void {
+    try {
+      if (!fs.existsSync(DATA_DIR)) {
+        fs.mkdirSync(DATA_DIR, { recursive: true });
+      }
+      const tmpFile = `${DB_FILE}.${crypto.randomBytes(4).toString('hex')}.tmp`;
+      fs.writeFileSync(tmpFile, JSON.stringify(nextState, null, 2), 'utf8');
+      fs.renameSync(tmpFile, DB_FILE);
+    } catch (err) {
+      console.warn('Local persistence skipped (read-only filesystem):', (err as Error).message);
     }
-    const tmpFile = `${DB_FILE}.${crypto.randomBytes(4).toString('hex')}.tmp`;
-    fs.writeFileSync(tmpFile, JSON.stringify(nextState, null, 2), 'utf8');
-    fs.renameSync(tmpFile, DB_FILE);
   }
 
-  getAdminHash(): string | null {
-    return this.state.adminCredentialHash;
+  async getAdminHash(): Promise<string | null> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT value FROM app_settings WHERE key = 'admin_credential_hash' LIMIT 1
+      `;
+      return (rows[0]?.value as string | undefined) ?? null;
+    }
+    return this.getLocalState().adminCredentialHash;
   }
 
-  setAdminHash(hash: string): void {
-    this.state.adminCredentialHash = hash;
-    this.persist(this.state);
+  async setAdminHash(hash: string): Promise<void> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO app_settings (key, value)
+        VALUES ('admin_credential_hash', ${hash})
+        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+      `;
+      return;
+    }
+    const state = this.getLocalState();
+    state.adminCredentialHash = hash;
+    this.persistLocal(state);
   }
 
-  listCategories(): Category[] {
-    return this.state.categories;
+  async listCategories(): Promise<Category[]> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM categories ORDER BY sort_order ASC, id ASC`;
+      return rows.map((r) => r.data as Category);
+    }
+    return this.getLocalState().categories;
   }
 
-  listBrands(): PartnerBrand[] {
-    return this.state.brands;
+  async listBrands(): Promise<PartnerBrand[]> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM brands ORDER BY sort_order ASC, id ASC`;
+      return rows.map((r) => r.data as PartnerBrand);
+    }
+    return this.getLocalState().brands;
   }
 
-  listProducts(filters?: {
+  async listProducts(filters?: {
     category?: string;
     query?: string;
     featured?: boolean;
     application?: string;
-  }): Product[] {
-    let result = [...this.state.products];
+  }): Promise<Product[]> {
+    let result: Product[];
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT data FROM products ORDER BY sort_order ASC, created_at DESC
+      `;
+      result = rows.map((r) => r.data as Product);
+    } else {
+      result = [...this.getLocalState().products];
+    }
 
     if (filters?.category && filters.category !== 'all') {
       result = result.filter((p) => p.categoryId === filters.category);
@@ -144,39 +307,78 @@ class ServerDatabase {
     return result;
   }
 
-  getProductBySlug(slug: string): Product | undefined {
-    return this.state.products.find((p) => p.slug === slug);
+  async getProductBySlug(slug: string): Promise<Product | undefined> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM products WHERE slug = ${slug} LIMIT 1`;
+      return rows[0]?.data as Product | undefined;
+    }
+    return this.getLocalState().products.find((p) => p.slug === slug);
   }
 
-  getProductById(id: string): Product | undefined {
-    return this.state.products.find((p) => p.id === id);
+  async getProductById(id: string): Promise<Product | undefined> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM products WHERE id = ${id} LIMIT 1`;
+      return rows[0]?.data as Product | undefined;
+    }
+    return this.getLocalState().products.find((p) => p.id === id);
   }
 
-  createProduct(input: Omit<Product, 'id' | 'relatedIds'>): Product {
+  async createProduct(input: Omit<Product, 'id' | 'relatedIds'>): Promise<Product> {
     const id = `prod-${crypto.randomBytes(4).toString('hex')}`;
-    const sameCategory = this.state.products
-      .filter((p) => p.categoryId === input.categoryId)
-      .slice(0, 3)
-      .map((p) => p.id);
+    const existing = await this.listProducts({ category: input.categoryId });
+    const sameCategory = existing.slice(0, 3).map((p) => p.id);
 
     const created: Product = {
       ...input,
       id,
       relatedIds: sameCategory,
     };
-    this.state.products.unshift(created);
-    this.persist(this.state);
+
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO products (id, slug, sort_order, data)
+        VALUES (${created.id}, ${created.slug}, -1, ${JSON.stringify(created)}::jsonb)
+      `;
+      return created;
+    }
+
+    const state = this.getLocalState();
+    state.products.unshift(created);
+    this.persistLocal(state);
     return created;
   }
 
-  updateProduct(
+  async updateProduct(
     id: string,
     patch: Partial<Pick<Product, 'priceMad' | 'featured' | 'name' | 'shortDescription' | 'priceUnit'>>
-  ): Product | null {
-    const index = this.state.products.findIndex((p) => p.id === id);
+  ): Promise<Product | null> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const current = await this.getProductById(id);
+      if (!current) return null;
+      const updated: Product = {
+        ...current,
+        ...patch,
+        name: patch.name ? { ...current.name, ...patch.name } : current.name,
+        shortDescription: patch.shortDescription
+          ? { ...current.shortDescription, ...patch.shortDescription }
+          : current.shortDescription,
+        priceUnit: patch.priceUnit ? { ...current.priceUnit, ...patch.priceUnit } : current.priceUnit,
+      };
+      await this.sql`
+        UPDATE products SET data = ${JSON.stringify(updated)}::jsonb WHERE id = ${id}
+      `;
+      return updated;
+    }
+
+    const state = this.getLocalState();
+    const index = state.products.findIndex((p) => p.id === id);
     if (index < 0) return null;
 
-    const current = this.state.products[index];
+    const current = state.products[index];
     const updated: Product = {
       ...current,
       ...patch,
@@ -187,20 +389,26 @@ class ServerDatabase {
       priceUnit: patch.priceUnit ? { ...current.priceUnit, ...patch.priceUnit } : current.priceUnit,
     };
 
-    this.state.products[index] = updated;
-    this.persist(this.state);
+    state.products[index] = updated;
+    this.persistLocal(state);
     return updated;
   }
 
-  deleteProduct(id: string): boolean {
-    const before = this.state.products.length;
-    this.state.products = this.state.products.filter((p) => p.id !== id);
-    if (this.state.products.length === before) return false;
-    this.persist(this.state);
+  async deleteProduct(id: string): Promise<boolean> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`DELETE FROM products WHERE id = ${id} RETURNING id`;
+      return rows.length > 0;
+    }
+    const state = this.getLocalState();
+    const before = state.products.length;
+    state.products = state.products.filter((p) => p.id !== id);
+    if (state.products.length === before) return false;
+    this.persistLocal(state);
     return true;
   }
 
-  saveInquiry(payload: InquiryPayload): StoredInquiry {
+  async saveInquiry(payload: InquiryPayload): Promise<StoredInquiry> {
     const record: StoredInquiry = {
       ...payload,
       ticketId: `INQ-${crypto.randomBytes(3).toString('hex').toUpperCase()}`,
@@ -208,31 +416,65 @@ class ServerDatabase {
       type: 'inquiry',
       status: 'new',
     };
-    this.state.inquiries.unshift(record);
-    if (this.state.inquiries.length > 500) {
-      this.state.inquiries.pop();
+
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO inquiries (ticket_id, data)
+        VALUES (${record.ticketId}, ${JSON.stringify(record)}::jsonb)
+      `;
+      return record;
     }
-    this.persist(this.state);
+
+    const state = this.getLocalState();
+    state.inquiries.unshift(record);
+    if (state.inquiries.length > 500) {
+      state.inquiries.pop();
+    }
+    this.persistLocal(state);
     return record;
   }
 
-  listInquiries(): StoredInquiry[] {
-    return this.state.inquiries;
+  async listInquiries(): Promise<StoredInquiry[]> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT data FROM inquiries ORDER BY created_at DESC LIMIT 500
+      `;
+      return rows.map((r) => r.data as StoredInquiry);
+    }
+    return this.getLocalState().inquiries;
   }
 
-  updateInquiryStatus(ticketId: string, status: InquiryStatus): StoredInquiry | null {
-    const target = this.state.inquiries.find((i) => i.ticketId === ticketId);
+  async updateInquiryStatus(ticketId: string, status: InquiryStatus): Promise<StoredInquiry | null> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT data FROM inquiries WHERE ticket_id = ${ticketId} LIMIT 1
+      `;
+      const current = rows[0]?.data as StoredInquiry | undefined;
+      if (!current) return null;
+      const updated: StoredInquiry = { ...current, status };
+      await this.sql`
+        UPDATE inquiries SET data = ${JSON.stringify(updated)}::jsonb WHERE ticket_id = ${ticketId}
+      `;
+      return updated;
+    }
+
+    const state = this.getLocalState();
+    const target = state.inquiries.find((i) => i.ticketId === ticketId);
     if (!target) return null;
     target.status = status;
-    this.persist(this.state);
+    this.persistLocal(state);
     return target;
   }
 
-  saveQuote(payload: QuotePayload): StoredQuote {
+  async saveQuote(payload: QuotePayload): Promise<StoredQuote> {
+    const products = await this.listProducts();
     const estimatedTotalMad = payload.items.reduce((sum, item) => {
       const product =
-        this.state.products.find((p) => p.id === item.productId) ||
-        this.state.products.find((p) => p.reference === item.reference);
+        products.find((p) => p.id === item.productId) ||
+        products.find((p) => p.reference === item.reference);
       const unitPrice = product ? product.priceMad : 0;
       return sum + unitPrice * item.quantity;
     }, 0);
@@ -246,34 +488,124 @@ class ServerDatabase {
       estimatedTotalMad: Number(estimatedTotalMad.toFixed(2)),
       itemsCount: payload.items.length,
     };
-    this.state.quotes.unshift(record);
-    if (this.state.quotes.length > 500) {
-      this.state.quotes.pop();
+
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO quotes (ticket_id, data)
+        VALUES (${record.ticketId}, ${JSON.stringify(record)}::jsonb)
+      `;
+      return record;
     }
-    this.persist(this.state);
+
+    const state = this.getLocalState();
+    state.quotes.unshift(record);
+    if (state.quotes.length > 500) {
+      state.quotes.pop();
+    }
+    this.persistLocal(state);
     return record;
   }
 
-  listQuotes(): StoredQuote[] {
-    return this.state.quotes;
+  async listQuotes(): Promise<StoredQuote[]> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT data FROM quotes ORDER BY created_at DESC LIMIT 500
+      `;
+      return rows.map((r) => r.data as StoredQuote);
+    }
+    return this.getLocalState().quotes;
   }
 
-  updateQuoteStatus(ticketId: string, status: QuoteStatus): StoredQuote | null {
-    const target = this.state.quotes.find((q) => q.ticketId === ticketId);
+  async updateQuoteStatus(ticketId: string, status: QuoteStatus): Promise<StoredQuote | null> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT data FROM quotes WHERE ticket_id = ${ticketId} LIMIT 1
+      `;
+      const current = rows[0]?.data as StoredQuote | undefined;
+      if (!current) return null;
+      const updated: StoredQuote = { ...current, status };
+      await this.sql`
+        UPDATE quotes SET data = ${JSON.stringify(updated)}::jsonb WHERE ticket_id = ${ticketId}
+      `;
+      return updated;
+    }
+
+    const state = this.getLocalState();
+    const target = state.quotes.find((q) => q.ticketId === ticketId);
     if (!target) return null;
     target.status = status;
-    this.persist(this.state);
+    this.persistLocal(state);
     return target;
   }
 
-  getStats() {
+  async saveMediaAsset(asset: StoredMediaAsset): Promise<void> {
+    if (!this.databaseUrl) return;
+    await this.ensureNeonReady();
+    await this.sql`
+      INSERT INTO media_assets (storage_path, mime_type, data_base64)
+      VALUES (${asset.storagePath}, ${asset.mimeType}, ${asset.dataBase64})
+      ON CONFLICT (storage_path) DO UPDATE
+        SET mime_type = EXCLUDED.mime_type,
+            data_base64 = EXCLUDED.data_base64
+    `;
+  }
+
+  async getMediaAsset(storagePath: string): Promise<StoredMediaAsset | null> {
+    if (!this.databaseUrl) return null;
+    await this.ensureNeonReady();
+    const rows = await this.sql`
+      SELECT storage_path, mime_type, data_base64
+      FROM media_assets
+      WHERE storage_path = ${storagePath}
+      LIMIT 1
+    `;
+    const row = rows[0];
+    if (!row) return null;
     return {
-      categoriesCount: this.state.categories.length,
-      productsCount: this.state.products.length,
-      inquiriesCount: this.state.inquiries.length,
-      quotesCount: this.state.quotes.length,
-      pendingQuotesCount: this.state.quotes.filter((q) => q.status === 'pending').length,
-      newInquiriesCount: this.state.inquiries.filter((i) => i.status === 'new').length,
+      storagePath: row.storage_path as string,
+      mimeType: row.mime_type as string,
+      dataBase64: row.data_base64 as string,
+    };
+  }
+
+  async deleteMediaAsset(storagePath: string): Promise<void> {
+    if (!this.databaseUrl) return;
+    await this.ensureNeonReady();
+    await this.sql`DELETE FROM media_assets WHERE storage_path = ${storagePath}`;
+  }
+
+  async getStats() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const [categories, products, inquiries, quotes] = await Promise.all([
+        this.listCategories(),
+        this.listProducts(),
+        this.listInquiries(),
+        this.listQuotes(),
+      ]);
+      return {
+        categoriesCount: categories.length,
+        productsCount: products.length,
+        inquiriesCount: inquiries.length,
+        quotesCount: quotes.length,
+        pendingQuotesCount: quotes.filter((q) => q.status === 'pending').length,
+        newInquiriesCount: inquiries.filter((i) => i.status === 'new').length,
+        storageMode: 'neon-postgres' as const,
+      };
+    }
+
+    const state = this.getLocalState();
+    return {
+      categoriesCount: state.categories.length,
+      productsCount: state.products.length,
+      inquiriesCount: state.inquiries.length,
+      quotesCount: state.quotes.length,
+      pendingQuotesCount: state.quotes.filter((q) => q.status === 'pending').length,
+      newInquiriesCount: state.inquiries.filter((i) => i.status === 'new').length,
+      storageMode: 'local-json' as const,
     };
   }
 }
