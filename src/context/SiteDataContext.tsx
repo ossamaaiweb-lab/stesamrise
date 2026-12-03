@@ -63,6 +63,19 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         if (cs.whatsapp === '212611094379') {
           cs.whatsapp = '212661855918';
         }
+        if (!cs.logoUrl || cs.logoUrl.includes('Navy_Gold_Industrial_Power_Logo')) {
+          cs.logoUrl = SEED_COMPANY_SETTINGS.logoUrl;
+        }
+        if (!cs.companyNameFr || cs.companyNameFr.includes('SAM GOLD')) {
+          cs.companyNameFr = cs.companyNameFr
+            ? cs.companyNameFr.replace(/STE SAM GOLD/gi, 'STE SAM RISE').replace(/SAM GOLD/gi, 'SAM RISE')
+            : SEED_COMPANY_SETTINGS.companyNameFr;
+        }
+        if (!cs.companyNameAr || cs.companyNameAr.includes('SAM GOLD')) {
+          cs.companyNameAr = cs.companyNameAr
+            ? cs.companyNameAr.replace(/STE SAM GOLD/gi, 'STE SAM RISE').replace(/SAM GOLD/gi, 'SAM RISE')
+            : SEED_COMPANY_SETTINGS.companyNameAr;
+        }
         setCompanySettings(cs);
         setIsLiveSynced(true);
       }
@@ -79,10 +92,26 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         setHomepageSections(bundle.homepageSections);
       }
       if (bundle.websiteContent.length > 0) {
-        setWebsiteContent(bundle.websiteContent);
+        setWebsiteContent(
+          bundle.websiteContent.map((item) => ({
+            ...item,
+            titleFr: item.titleFr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+            titleAr: item.titleAr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+            bodyFr: item.bodyFr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+            bodyAr: item.bodyAr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+          }))
+        );
       }
       if (bundle.seoSettings.length > 0) {
-        setSeoSettings(bundle.seoSettings);
+        setSeoSettings(
+          bundle.seoSettings.map((item) => ({
+            ...item,
+            titleFr: item.titleFr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+            titleAr: item.titleAr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+            ogTitleFr: item.ogTitleFr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+            ogTitleAr: item.ogTitleAr?.replace(/STE SAM GOLD/gi, 'STE SAM RISE'),
+          }))
+        );
       }
     },
     []
