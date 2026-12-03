@@ -9,3 +9,4 @@ coverage/
 data/
 public/uploads/*
 !public/uploads/.gitkeep
+.vercel
