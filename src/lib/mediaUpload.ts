@@ -51,23 +51,22 @@ async function optimizeImageBlob(
       }
 
       ctx.drawImage(img, 0, 0, width, height);
-      const targetMime = file.type === 'image/png' ? 'image/png' : 'image/webp';
+      const targetMime = 'image/webp';
       canvas.toBlob(
         (compressed) => {
-          if (compressed && compressed.size > 0 && (compressed.size <= file.size || file.size > 2_000_000)) {
+          if (compressed && compressed.size > 0 && (compressed.size <= file.size || file.size > 1_500_000)) {
             const cleanBase = file.name.replace(/\.[^.]+$/, '');
-            const ext = targetMime === 'image/png' ? 'png' : 'webp';
             resolve({
               blob: compressed,
               mimeType: targetMime,
-              fileName: `${cleanBase}.${ext}`,
+              fileName: `${cleanBase}.webp`,
             });
           } else {
             resolve({ blob: file, mimeType: file.type, fileName: file.name });
           }
         },
         targetMime,
-        0.82
+        0.8
       );
     };
 
