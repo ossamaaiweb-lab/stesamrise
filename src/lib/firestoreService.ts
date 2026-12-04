@@ -983,24 +983,32 @@ export async function saveProductRecord(
       }
     }
 
-    // Sync product_images collection for this product
-    const existingImgs = await getDocs(
-      query(collection(db, 'product_images'), where('productId', '==', productId))
-    );
-    const batch = writeBatch(db);
-    existingImgs.docs.forEach((d) => batch.delete(d.ref));
-    normalizedGallery.forEach((url, idx) => {
-      batch.set(doc(db, 'product_images', `img-${productId}-${idx}`), {
-        productId,
-        url,
-        altFr: input.name.fr.slice(0, 180),
-        altAr: (input.name.ar || input.name.fr).slice(0, 180),
-        isMain: url === mainImage || idx === 0,
-        sortOrder: idx,
-        createdAt: serverTimestamp(),
+    // Sync product_images collection as a non-blocking secondary index
+    try {
+      const existingImgs = await getDocs(
+        query(collection(db, 'product_images'), where('productId', '==', productId))
+      );
+      if (existingImgs.docs.length > 0) {
+        const delBatch = writeBatch(db);
+        existingImgs.docs.forEach((d) => delBatch.delete(d.ref));
+        await delBatch.commit();
+      }
+      const createBatch = writeBatch(db);
+      normalizedGallery.forEach((url, idx) => {
+        createBatch.set(doc(db, 'product_images', makeDocId('pimg')), {
+          productId,
+          url,
+          altFr: input.name.fr.slice(0, 180),
+          altAr: (input.name.ar || input.name.fr).slice(0, 180),
+          isMain: url === mainImage || idx === 0,
+          sortOrder: idx,
+          createdAt: serverTimestamp(),
+        });
       });
-    });
-    await batch.commit();
+      await createBatch.commit();
+    } catch (imgSyncErr) {
+      console.warn('Secondary product_images sync skipped:', imgSyncErr);
+    }
 
     return productId;
   } catch (err) {
