@@ -167,37 +167,39 @@ export function MediaPickerModal({
           </select>
         </div>
 
-        <div className="p-4 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-          {filtered.map((asset) => (
-            <button
-              key={asset.id}
-              type="button"
-              onClick={() => {
-                onSelect(asset.url);
-                onClose();
-              }}
-              className="group border border-slate-200 hover:border-[#1769AA] rounded-xl overflow-hidden bg-[#F4F6F8] text-start transition-all cursor-pointer"
-            >
-              <div className="aspect-[4/3] bg-white overflow-hidden">
-                <img
-                  src={asset.url}
-                  alt={asset.fileName}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                />
-              </div>
-              <div className="p-2">
-                <p className="text-[11px] font-semibold text-[#10243A] truncate">
-                  {asset.fileName}
-                </p>
-                <p className="text-[10px] text-slate-500">{asset.folder}</p>
-              </div>
-            </button>
-          ))}
-          {filtered.length === 0 && (
-            <p className="col-span-full py-12 text-center text-xs text-slate-500">
-              {language === 'fr' ? 'Aucune image trouvée.' : 'لم يتم العثور على صور.'}
-            </p>
-          )}
+        <div className="flex-1 min-h-0 overflow-y-auto p-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            {filtered.map((asset) => (
+              <button
+                key={asset.id}
+                type="button"
+                onClick={() => {
+                  onSelect(asset.url);
+                  onClose();
+                }}
+                className="group border border-slate-200 hover:border-[#1769AA] rounded-xl overflow-hidden bg-[#F4F6F8] text-start transition-all cursor-pointer flex flex-col"
+              >
+                <div className="aspect-[4/3] w-full bg-white overflow-hidden flex items-center justify-center p-1.5">
+                  <img
+                    src={asset.url}
+                    alt={asset.fileName}
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform"
+                  />
+                </div>
+                <div className="p-2.5 border-t border-slate-100">
+                  <p className="text-xs font-semibold text-[#10243A] truncate">
+                    {asset.fileName}
+                  </p>
+                  <p className="text-[11px] text-slate-500">{asset.folder}</p>
+                </div>
+              </button>
+            ))}
+            {filtered.length === 0 && (
+              <p className="col-span-full py-12 text-center text-xs text-slate-500">
+                {language === 'fr' ? 'Aucune image trouvée.' : 'لم يتم العثور على صور.'}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </div>
