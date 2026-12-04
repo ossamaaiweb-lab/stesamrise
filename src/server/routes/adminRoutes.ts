@@ -56,6 +56,10 @@ adminRouter.get(
 adminRouter.post(
   '/bootstrap',
   asyncHandler(async (req: Request, res: Response) => {
+    if (process.env.NODE_ENV === 'production' && process.env.ALLOW_ADMIN_BOOTSTRAP !== 'true') {
+      res.status(403).json({ error: 'Admin bootstrap is disabled in production. Configure ADMIN_PASSCODE in environment variables.' });
+      return;
+    }
     if (await isAdminInitialized()) {
       res.status(409).json({ error: 'Admin passcode is already configured.' });
       return;

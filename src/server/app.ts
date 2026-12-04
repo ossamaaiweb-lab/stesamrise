@@ -6,9 +6,50 @@ import { adminRouter } from './routes/adminRoutes.ts';
 import { mediaRouter } from './routes/mediaRoutes.ts';
 import { publicRouter } from './routes/publicRoutes.ts';
 
+function createRateLimiter(windowMs: number, maxRequests: number) {
+  const hits = new Map<string, { count: number; resetAt: number }>();
+  return (req: Request, res: Response, next: NextFunction) => {
+    const ip =
+      (req.headers['x-forwarded-for'] as string | undefined)?.split(',')[0]?.trim() ||
+      req.ip ||
+      'unknown';
+    const now = Date.now();
+    const record = hits.get(ip);
+
+    if (!record || record.resetAt <= now) {
+      hits.set(ip, { count: 1, resetAt: now + windowMs });
+      if (hits.size > 5000) {
+        for (const [k, v] of hits) {
+          if (v.resetAt <= now) hits.delete(k);
+        }
+      }
+      next();
+      return;
+    }
+
+    if (record.count >= maxRequests) {
+      res.status(429).json({ error: 'Too many requests. Please try again later.' });
+      return;
+    }
+
+    record.count += 1;
+    next();
+  };
+}
+
 export function createApp() {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
+
+  app.use((_req: Request, res: Response, next: NextFunction) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    next();
+  });
+
   app.use('/api/media', mediaRouter);
   app.use(express.json({ limit: '150kb' }));
 
@@ -16,6 +57,14 @@ export function createApp() {
   if (fs.existsSync(uploadsDir)) {
     app.use('/uploads', express.static(uploadsDir));
   }
+
+  const authLimiter = createRateLimiter(15 * 60 * 1000, 20);
+  const submitLimiter = createRateLimiter(15 * 60 * 1000, 30);
+
+  app.use('/api/admin/login', authLimiter);
+  app.use('/api/admin/bootstrap', authLimiter);
+  app.use('/api/inquiries', submitLimiter);
+  app.use('/api/quotes', submitLimiter);
 
   app.use('/api', publicRouter);
   app.use('/api/admin', adminRouter);

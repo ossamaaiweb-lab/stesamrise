@@ -575,7 +575,12 @@ export async function submitPublicQuoteRequest(
   catalogProducts: Product[]
 ): Promise<{ ticketId: string; estimatedTotalMad: number }> {
   const quoteId = makeDocId('qt');
-  const ticketId = `DEV-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+  const randomBytes = new Uint8Array(4);
+  crypto.getRandomValues(randomBytes);
+  const ticketHex = Array.from(randomBytes, (b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+  const ticketId = `DEV-${ticketHex}`;
 
   let estimatedTotalMad = 0;
   const lineItems = payload.items.map((item) => {
@@ -583,7 +588,9 @@ export async function submitPublicQuoteRequest(
       catalogProducts.find((p) => p.id === item.productId) ||
       catalogProducts.find((p) => p.reference === item.reference);
     const effectivePrice = match
-      ? match.discountPriceMad && match.discountPriceMad > 0
+      ? typeof match.discountPriceMad === 'number' &&
+        match.discountPriceMad > 0 &&
+        match.discountPriceMad < match.priceMad
         ? match.discountPriceMad
         : match.priceMad
       : item.unitPriceMad || 0;

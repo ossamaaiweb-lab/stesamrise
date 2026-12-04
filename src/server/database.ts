@@ -475,8 +475,13 @@ class ServerDatabase {
       const product =
         products.find((p) => p.id === item.productId) ||
         products.find((p) => p.reference === item.reference);
-      const unitPrice = product ? product.priceMad : 0;
-      return sum + unitPrice * item.quantity;
+      const hasDiscount =
+        product &&
+        typeof product.discountPriceMad === 'number' &&
+        product.discountPriceMad > 0 &&
+        product.discountPriceMad < product.priceMad;
+      const unitPrice = product ? (hasDiscount ? product.discountPriceMad! : product.priceMad) : 0;
+      return sum + Math.round(unitPrice * item.quantity * 100) / 100;
     }, 0);
 
     const record: StoredQuote = {

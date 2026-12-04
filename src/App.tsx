@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
@@ -10,8 +10,12 @@ import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { QuoteProvider } from './context/QuoteContext';
 import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
 import { AboutPage } from './pages/AboutPage';
-import { AdminLoginPage } from './pages/AdminLoginPage';
-import { AdminPage } from './pages/AdminPage';
+const AdminLoginPage = lazy(() =>
+  import('./pages/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
+);
+const AdminPage = lazy(() =>
+  import('./pages/AdminPage').then((m) => ({ default: m.AdminPage }))
+);
 import { BrandsPage } from './pages/BrandsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { ContactPage } from './pages/ContactPage';
@@ -70,7 +74,9 @@ function AppShell() {
     return (
       <>
         <SeoManager route={routeKey} />
-        <AdminLoginPage onNavigate={navigate} />
+        <Suspense fallback={<div className="min-h-screen bg-[#F4F6F8]" />}>
+          <AdminLoginPage onNavigate={navigate} />
+        </Suspense>
       </>
     );
   }
@@ -79,7 +85,9 @@ function AppShell() {
     return (
       <>
         <SeoManager route={routeKey} />
-        <AdminPage onNavigate={navigate} />
+        <Suspense fallback={<div className="min-h-screen bg-[#F4F6F8]" />}>
+          <AdminPage onNavigate={navigate} />
+        </Suspense>
       </>
     );
   }

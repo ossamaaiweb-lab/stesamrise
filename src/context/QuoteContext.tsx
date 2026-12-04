@@ -13,14 +13,17 @@ interface QuoteContextValue {
   clearItems: () => void;
 }
 
-const QUOTE_STORAGE_KEY = 'atlasfix_quote_list';
+const QUOTE_STORAGE_KEY = 'stesamrise_quote_list';
+const LEGACY_QUOTE_STORAGE_KEY = 'atlasfix_quote_list';
 
 const QuoteContext = createContext<QuoteContextValue | undefined>(undefined);
 
 export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<QuoteItem[]>(() => {
     try {
-      const raw = window.localStorage.getItem(QUOTE_STORAGE_KEY);
+      const raw =
+        window.localStorage.getItem(QUOTE_STORAGE_KEY) ||
+        window.localStorage.getItem(LEGACY_QUOTE_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) return parsed;
@@ -43,7 +46,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = (product: Product, variant?: string, quantity = 1) => {
     const selectedVariant = variant || product.variants[0] || 'Standard';
-    const safeQty = Math.max(1, Math.min(10000, quantity));
+    const safeQty = Math.max(1, Math.min(10000, Math.round(Number(quantity) || 1)));
 
     setItems((prev) => {
       const existingIndex = prev.findIndex(
@@ -74,7 +77,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateQuantity = (productId: string, variant: string, quantity: number) => {
-    const safeQty = Math.max(1, Math.min(10000, quantity));
+    const safeQty = Math.max(1, Math.min(10000, Math.round(Number(quantity) || 1)));
     setItems((prev) =>
       prev.map((item) =>
         item.productId === productId && item.variant === variant

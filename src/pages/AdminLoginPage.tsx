@@ -57,7 +57,7 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
             'Si un compte administrateur correspond à cet e-mail, un lien de réinitialisation vient d’être envoyé.',
           backToSite: 'Retour au site public',
           accessHint:
-            'Compte autorisé (Google Admin) : badreddineelmassoudi@gmail.com. Pour le mot de passe, activez E-mail/Mot de passe dans Firebase Console.',
+            'Utilisez un compte administrateur autorisé (Google Admin ou E-mail/Mot de passe configuré dans Firebase Console).',
           securityNote: 'Accès protégé par authentification et contrôle d’accès par rôle.',
         }
       : {
@@ -80,7 +80,7 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
             'في حال وجود حساب مسؤول مطابق لهذا البريد، تم إرسال رابط إعادة التعيين بنجاح.',
           backToSite: 'العودة إلى الموقع العام',
           accessHint:
-            'البريد المعتمد (Google Admin): badreddineelmassoudi@gmail.com. لتفعيل الدخول بكلمة المرور، فعّل Email/Password في Firebase Console.',
+            'استخدم حساب مسؤول معتمد (Google Admin أو البريد وكلمة المرور المفعّلين في Firebase Console).',
           securityNote: 'دخول محمي بالمصادقة والتحقق من الصلاحيات.',
         };
 

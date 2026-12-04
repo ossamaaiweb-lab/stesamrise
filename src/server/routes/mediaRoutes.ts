@@ -47,7 +47,10 @@ function hasValidMagicBytes(buf: Buffer, mimeType: string): boolean {
   }
   if (mimeType === 'image/svg+xml') {
     const text = buf.toString('utf8').toLowerCase();
-    return text.includes('<svg') && !text.includes('<script') && !text.includes('onload=');
+    return (
+      text.includes('<svg') &&
+      !/<script|<foreignobject|<iframe|<object|<embed|javascript:|on[a-z]+\s*=/i.test(text)
+    );
   }
   return false;
 }
@@ -67,6 +70,10 @@ mediaRouter.get(
     if (asset) {
       const buf = Buffer.from(asset.dataBase64, 'base64');
       res.setHeader('Content-Type', asset.mimeType);
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      if (asset.mimeType === 'image/svg+xml') {
+        res.setHeader('Content-Security-Policy', 'sandbox');
+      }
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       res.send(buf);
       return;

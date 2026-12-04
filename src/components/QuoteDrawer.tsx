@@ -34,10 +34,31 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
   const currency = companySettings.currency || t.products.currency;
 
-  const estimatedTotal = items.reduce((sum, item) => {
-    const unit = Number(item.priceMad);
-    return Number.isFinite(unit) && unit > 0 ? sum + unit * item.quantity : sum;
-  }, 0);
+  const resolveLiveProduct = (item: (typeof items)[number]) =>
+    products.find((p) => p.id === item.productId) ||
+    products.find((p) => p.reference === item.reference);
+
+  const resolveLiveUnitPrice = (item: (typeof items)[number]): number => {
+    const match = resolveLiveProduct(item);
+    if (match) {
+      const hasDiscount =
+        typeof match.discountPriceMad === 'number' &&
+        match.discountPriceMad > 0 &&
+        match.discountPriceMad < match.priceMad;
+      return hasDiscount ? match.discountPriceMad! : match.priceMad;
+    }
+    const fallback = Number(item.priceMad);
+    return Number.isFinite(fallback) && fallback > 0 ? fallback : 0;
+  };
+
+  const estimatedTotal = Number(
+    items
+      .reduce((sum, item) => {
+        const unit = resolveLiveUnitPrice(item);
+        return unit > 0 ? sum + Math.round(unit * item.quantity * 100) / 100 : sum;
+      }, 0)
+      .toFixed(2)
+  );
 
   const directOrderPayload: WhatsAppOrder = {
     items: items.map((item) => ({
@@ -45,7 +66,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
       name: item.name[language],
       dimensions: item.variant,
       quantity: item.quantity,
-      unitPrice: item.priceMad,
+      unitPrice: resolveLiveUnitPrice(item),
     })),
   };
 
@@ -97,7 +118,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
             productNameAr: item.name.ar,
             variant: item.variant,
             quantity: item.quantity,
-            unitPriceMad: item.priceMad,
+            unitPriceMad: resolveLiveUnitPrice(item),
           })),
         },
         products
@@ -183,9 +204,15 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
             <>
               <div className="space-y-3">
                 {items.map((item) => {
-                  const unitPrice = Number(item.priceMad) || 0;
+                  const liveMatch = resolveLiveProduct(item);
+                  const unitPrice = resolveLiveUnitPrice(item);
                   const cleanItemName = stripExempleLabel(item.name[language]);
                   const cleanVariant = stripExempleLabel(item.variant);
+                  const exceedsStock =
+                    Boolean(liveMatch) &&
+                    liveMatch!.availabilityStatus !== 'on_order' &&
+                    liveMatch!.stockQuantity >= 0 &&
+                    item.quantity > liveMatch!.stockQuantity;
                   return (
                     <div
                       key={`${item.productId}-${item.variant}`}
@@ -218,7 +245,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                           </span>
                         </p>
 
-                        <div className="mt-2.5 flex items-center gap-2">
+                        <div className="mt-2.5 flex flex-wrap items-center gap-2">
                           <span className="text-xs text-slate-500">{t.quoteDrawer.qtyLabel}:</span>
                           <div className="inline-flex items-center bg-white border border-slate-200 rounded-md">
                             <button
@@ -256,6 +283,13 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                               <Plus className="w-3.5 h-3.5" />
                             </button>
                           </div>
+                          {exceedsStock && (
+                            <span className="text-[11px] font-medium text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">
+                              {language === 'fr'
+                                ? `Stock: ${liveMatch!.stockQuantity}`
+                                : `المتوفر: ${liveMatch!.stockQuantity}`}
+                            </span>
+                          )}
                         </div>
                       </div>
 
