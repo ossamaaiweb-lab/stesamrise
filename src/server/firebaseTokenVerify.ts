@@ -1,6 +1,12 @@
 import crypto from 'crypto';
 import { NextFunction, Request, Response } from 'express';
-import firebaseConfig from '../../firebase-applet-config.json' with { type: 'json' };
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
+const firebaseConfig = require('../../firebase-applet-config.json') as {
+  projectId: string;
+  firestoreDatabaseId: string;
+};
 
 const CERTS_URL =
   'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com';

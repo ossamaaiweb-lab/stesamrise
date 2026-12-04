@@ -141,21 +141,28 @@ mediaRouter.post(
       return;
     }
 
-    ensureUploadDir();
-    const resolvedDest = path.resolve(UPLOAD_DIR, safeFileName);
-    if (!resolvedDest.startsWith(UPLOAD_DIR + path.sep)) {
-      res.status(400).json({ error: 'Invalid file destination.' });
-      return;
+    try {
+      ensureUploadDir();
+      const resolvedDest = path.resolve(UPLOAD_DIR, safeFileName);
+      if (!resolvedDest.startsWith(UPLOAD_DIR + path.sep)) {
+        res.status(400).json({ error: 'Invalid file destination.' });
+        return;
+      }
+
+      fs.writeFileSync(resolvedDest, buffer);
+
+      res.status(201).json({
+        url: `/uploads/${safeFileName}`,
+        storagePath: safeFileName,
+        sizeBytes: buffer.length,
+        mimeType,
+      });
+    } catch {
+      res.status(503).json({
+        error:
+          'Stockage serveur indisponible : veuillez configurer DATABASE_URL (Neon) dans Vercel ou activer Firebase Storage.',
+      });
     }
-
-    fs.writeFileSync(resolvedDest, buffer);
-
-    res.status(201).json({
-      url: `/uploads/${safeFileName}`,
-      storagePath: safeFileName,
-      sizeBytes: buffer.length,
-      mimeType,
-    });
   })
 );
 

@@ -33,7 +33,7 @@ async function optimizeImageBlob(
 
     img.onload = () => {
       URL.revokeObjectURL(objectUrl);
-      const maxDim = 1600;
+      const maxDim = 1200;
       let { width, height } = img;
       if (width > maxDim || height > maxDim) {
         const scale = Math.min(maxDim / width, maxDim / height);
@@ -54,7 +54,7 @@ async function optimizeImageBlob(
       const targetMime = file.type === 'image/png' ? 'image/png' : 'image/webp';
       canvas.toBlob(
         (compressed) => {
-          if (compressed && compressed.size > 0 && compressed.size <= file.size) {
+          if (compressed && compressed.size > 0 && (compressed.size <= file.size || file.size > 2_000_000)) {
             const cleanBase = file.name.replace(/\.[^.]+$/, '');
             const ext = targetMime === 'image/png' ? 'png' : 'webp';
             resolve({
@@ -67,7 +67,7 @@ async function optimizeImageBlob(
           }
         },
         targetMime,
-        0.86
+        0.82
       );
     };
 
@@ -195,15 +195,21 @@ export async function uploadOptimizedImage(
       }),
     });
 
-    const data = (await res.json()) as {
+    const rawText = await res.text();
+    let data: {
       url?: string;
       storagePath?: string;
       sizeBytes?: number;
       error?: string;
-    };
+    } = {};
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      throw new Error(`Erreur serveur (${res.status}) lors du téléversement de l’image.`);
+    }
 
     if (!res.ok || !data.url) {
-      throw new Error(data.error || 'Échec du téléversement de l’image.');
+      throw new Error(data.error || `Échec du téléversement (${res.status}).`);
     }
     finalUrl = data.url;
     storagePath = data.storagePath || '';
