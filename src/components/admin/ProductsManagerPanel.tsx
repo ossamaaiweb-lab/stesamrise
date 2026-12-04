@@ -5,6 +5,7 @@ import {
   Edit3,
   Eye,
   EyeOff,
+  FileSpreadsheet,
   Image as ImageIcon,
   Plus,
   Search,
@@ -22,6 +23,7 @@ import {
   slugifyText,
 } from '../../lib/firestoreService';
 import { uploadOptimizedImage } from '../../lib/mediaUpload';
+import { ProductDraft } from '../../lib/productExcelImport';
 import {
   AvailabilityStatus,
   Category,
@@ -33,6 +35,7 @@ import {
   SchematicType,
 } from '../../shared/catalogTypes';
 import { ConfirmDialog, MediaPickerModal, SaveBanner, StatusBadge } from './AdminSharedUI';
+import { ProductExcelImportModal } from './ProductExcelImportModal';
 
 interface ProductsManagerPanelProps {
   language: Language;
@@ -120,6 +123,7 @@ export function ProductsManagerPanel({
   const [uploadingGallery, setUploadingGallery] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [excelModalOpen, setExcelModalOpen] = useState(false);
   const galleryInputRef = useRef<HTMLInputElement | null>(null);
 
   const copy =
@@ -390,8 +394,16 @@ export function ProductsManagerPanel({
           <p className="text-xs text-slate-500 mt-0.5">{copy.subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <SaveBanner message={toast} />
+          <button
+            type="button"
+            onClick={() => setExcelModalOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#10243A] bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg cursor-pointer shrink-0"
+          >
+            <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
+            <span>{language === 'fr' ? 'Importer Excel' : 'استيراد Excel'}</span>
+          </button>
           <button
             type="button"
             onClick={openNewModal}
@@ -1377,6 +1389,27 @@ export function ProductsManagerPanel({
           });
         }}
         onClose={() => setPickerOpen(false)}
+      />
+
+      <ProductExcelImportModal
+        open={excelModalOpen}
+        language={language}
+        categories={categories}
+        brands={brands}
+        onClose={() => setExcelModalOpen(false)}
+        onImported={async (count) => {
+          await onRefresh();
+          showToast(
+            language === 'fr'
+              ? `${count} produit(s) importé(s) depuis Excel.`
+              : `تم استيراد ${count} منتج من ملف Excel بنجاح.`
+          );
+        }}
+        onFillForm={(draft: ProductDraft) => {
+          setEditingDraft(draft);
+          setVariantsText(draft.variants.join(', '));
+          setFormError('');
+        }}
       />
 
       <ConfirmDialog
