@@ -971,7 +971,16 @@ export async function saveProductRecord(
         createdAt: serverTimestamp(),
       });
     } else {
-      await updateDoc(doc(db, 'products', productId), docPayload);
+      const existingSnap = await getDoc(doc(db, 'products', productId));
+      const existingCreatedAt = existingSnap.exists() ? existingSnap.data()?.createdAt : null;
+      if (existingCreatedAt) {
+        await setDoc(doc(db, 'products', productId), {
+          ...docPayload,
+          createdAt: existingCreatedAt,
+        });
+      } else {
+        await updateDoc(doc(db, 'products', productId), docPayload);
+      }
     }
 
     // Sync product_images collection for this product
