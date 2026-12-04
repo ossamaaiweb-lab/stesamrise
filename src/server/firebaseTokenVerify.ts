@@ -1,11 +1,11 @@
 import crypto from 'crypto';
 import { NextFunction, Request, Response } from 'express';
-import { createRequire } from 'module';
 
-const require = createRequire(import.meta.url);
-const firebaseConfig = require('../../firebase-applet-config.json') as {
-  projectId: string;
-  firestoreDatabaseId: string;
+const firebaseConfig = {
+  projectId: process.env.FIREBASE_PROJECT_ID || 'gen-lang-client-0198873667',
+  firestoreDatabaseId:
+    process.env.FIREBASE_DATABASE_ID ||
+    'ai-studio-atlasfixnergie-e5d8551c-3ac5-4cd9-9b3f-75240e52a0db',
 };
 
 const CERTS_URL =
