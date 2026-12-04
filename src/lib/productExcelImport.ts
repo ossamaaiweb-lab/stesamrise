@@ -1,6 +1,13 @@
 import * as XLSX from 'xlsx';
 import { slugifyText } from './firestoreService';
-import { Category, PartnerBrand, Product } from '../shared/catalogTypes';
+import {
+  AvailabilityStatus,
+  Category,
+  PartnerBrand,
+  Product,
+  ProductSpec,
+  SchematicType,
+} from '../shared/catalogTypes';
 
 export type ProductDraft = Omit<Product, 'id' | 'createdAt' | 'updatedAt'> & { id?: string };
 
@@ -9,6 +16,24 @@ export interface ParsedExcelProductRow {
   draft: ProductDraft;
   errors: string[];
 }
+
+const VALID_SCHEMATICS: SchematicType[] = [
+  'pendant',
+  'wallLamp',
+  'deskLamp',
+  'bolt',
+  'screw',
+  'nut',
+  'washer',
+  'anchor',
+  'bracket',
+  'enclosure',
+  'cable',
+  'switch',
+  'socket',
+  'breaker',
+  'led',
+];
 
 function normalizeHeader(raw: string): string {
   return raw
@@ -77,6 +102,79 @@ function resolveBrandId(raw: string, brands: PartnerBrand[]): string {
   return match ? match.id : '';
 }
 
+function resolveAvailabilityStatus(raw: string, stockQuantity: number): AvailabilityStatus {
+  const v = raw.toLowerCase();
+  if (v.includes('rupture') || v.includes('out') || v.includes('نفد')) return 'out_of_stock';
+  if (v.includes('faible') || v.includes('low') || v.includes('منخفض')) return 'low_stock';
+  if (v.includes('commande') || v.includes('order') || v.includes('طلب')) return 'on_order';
+  if (v.includes('stock') || v.includes('متوفر')) return 'in_stock';
+  if (stockQuantity <= 0) return 'out_of_stock';
+  if (stockQuantity <= 5) return 'low_stock';
+  return 'in_stock';
+}
+
+function parseSpecsPair(specsFrRaw: string, specsArRaw: string, fallbackRef: string): ProductSpec[] {
+  const frParts = specsFrRaw
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const arParts = specsArRaw
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (frParts.length === 0 && arParts.length === 0) {
+    return [
+      {
+        label: { fr: 'Référence', ar: 'المرجع' },
+        value: { fr: fallbackRef || 'N/A', ar: fallbackRef || 'N/A' },
+      },
+    ];
+  }
+
+  const count = Math.max(frParts.length, arParts.length);
+  const result: ProductSpec[] = [];
+  for (let i = 0; i < count; i++) {
+    const frLine = frParts[i] || arParts[i] || '';
+    const arLine = arParts[i] || frParts[i] || '';
+    const [frLabel, ...frRest] = frLine.split(':');
+    const [arLabel, ...arRest] = arLine.split(':');
+    const frVal = frRest.join(':').trim();
+    const arVal = arRest.join(':').trim();
+    result.push({
+      label: {
+        fr: (frLabel || 'Info').trim().slice(0, 80),
+        ar: (arLabel || frLabel || 'معلومة').trim().slice(0, 80),
+      },
+      value: {
+        fr: (frVal || frLine).trim().slice(0, 160),
+        ar: (arVal || arLine || frVal).trim().slice(0, 160),
+      },
+    });
+  }
+  return result;
+}
+
+function extractRowsFromSheet(sheet: XLSX.WorkSheet): Record<string, unknown>[] {
+  const initialRows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' });
+  if (initialRows.length === 0) return [];
+
+  // Handle Excel files where CSV lines were pasted into a single column (Column A)
+  const firstKeys = Object.keys(initialRows[0]);
+  if (firstKeys.length === 1 && (firstKeys[0].match(/,/g) || []).length >= 4) {
+    const lines = [firstKeys[0]];
+    for (const row of initialRows) {
+      const cell = String(row[firstKeys[0]] ?? '').trim();
+      if (cell) lines.push(cell);
+    }
+    const csvWb = XLSX.read(lines.join('\n'), { type: 'string' });
+    const csvSheet = csvWb.Sheets[csvWb.SheetNames[0]];
+    return XLSX.utils.sheet_to_json<Record<string, unknown>>(csvSheet, { defval: '' });
+  }
+
+  return initialRows;
+}
+
 export async function parseProductsExcelFile(
   file: File,
   categories: Category[],
@@ -90,59 +188,179 @@ export async function parseProductsExcelFile(
   }
 
   const sheet = workbook.Sheets[firstSheetName];
-  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: '' });
+  const rows = extractRowsFromSheet(sheet);
 
   return rows
     .filter((row) => Object.values(row).some((v) => String(v ?? '').trim() !== ''))
     .map((row, idx) => {
       const rowNumber = idx + 2; // 1-indexed + header row
-      const reference = getCellValue(row, ['reference', 'ref', 'sku', 'code', 'المرجع']).toUpperCase();
-      const nameFr = getCellValue(row, ['nameFr', 'name_fr', 'nomFr', 'nom', 'name', 'produit', 'title']);
-      const nameAr = getCellValue(row, ['nameAr', 'name_ar', 'nomAr', 'الاسم']) || nameFr;
-      const categoryRaw = getCellValue(row, ['categoryId', 'category', 'categorie', 'cat', 'الفئة']);
-      const brandRaw = getCellValue(row, ['brandId', 'brand', 'marque', 'العلامة']);
-      const priceMad = parseNumber(getCellValue(row, ['priceMad', 'price_mad', 'prix', 'price', 'السعر']), 0);
-      const discountRaw = getCellValue(row, ['discountPriceMad', 'discount_price_mad', 'promo', 'prixPromo']);
+      const reference = getCellValue(row, [
+        'reference',
+        'Référence / SKU',
+        'referenceSku',
+        'ref',
+        'sku',
+        'code',
+        'المرجع',
+      ])
+        .toUpperCase()
+        .slice(0, 64);
+
+      const nameFr = getCellValue(row, [
+        'nameFr',
+        'Nom du produit (FR)',
+        'nomDuProduitFr',
+        'name_fr',
+        'nomFr',
+        'nom',
+        'name',
+        'produit',
+        'title',
+      ]).slice(0, 180);
+
+      const nameAr = (
+        getCellValue(row, [
+          'nameAr',
+          'Nom du produit (AR)',
+          'nomDuProduitAr',
+          'name_ar',
+          'nomAr',
+          'الاسم',
+        ]) || nameFr
+      ).slice(0, 180);
+
+      const customSlug = getCellValue(row, ['slug', 'Slug URL', 'slugUrl']);
+      const categoryRaw = getCellValue(row, ['categoryId', 'Catégorie', 'category', 'categorie', 'cat', 'الفئة']);
+      const brandRaw = getCellValue(row, ['brandId', 'Marque', 'brand', 'marque', 'العلامة']);
+      const priceMad = parseNumber(
+        getCellValue(row, ['priceMad', 'Prix (MAD)', 'prixMad', 'price_mad', 'prix', 'price', 'السعر']),
+        0
+      );
+      const discountRaw = getCellValue(row, [
+        'discountPriceMad',
+        'Prix promo',
+        'prixPromo',
+        'discount_price_mad',
+        'promo',
+      ]);
       const discountPrice = discountRaw ? parseNumber(discountRaw, 0) : null;
-      const priceUnitFr = getCellValue(row, ['priceUnitFr', 'unitFr', 'unite', 'unit']) || 'pièce';
-      const priceUnitAr = getCellValue(row, ['priceUnitAr', 'unitAr', 'الوحدة']) || 'قطعة';
+      const priceUnitFr =
+        getCellValue(row, ['priceUnitFr', 'Unité (FR)', 'uniteFr', 'unitFr', 'unite', 'unit']) || 'pièce';
+      const priceUnitAr =
+        getCellValue(row, ['priceUnitAr', 'Unité (AR)', 'uniteAr', 'unitAr', 'الوحدة']) || 'قطعة';
       const stockQuantity = Math.max(
         0,
-        Math.round(parseNumber(getCellValue(row, ['stockQuantity', 'stock', 'quantite', 'qty', 'المخزون']), 25))
+        Math.round(
+          parseNumber(
+            getCellValue(row, ['stockQuantity', 'Quantité en stock', 'quantiteEnStock', 'stock', 'quantite', 'qty', 'المخزون']),
+            25
+          )
+        )
       );
-      const appRaw = getCellValue(row, ['application', 'usage', 'secteur']).toLowerCase();
+      const stockStatusRaw = getCellValue(row, ['availabilityStatus', 'Statut de stock', 'statutDeStock']);
+      const appRaw = getCellValue(row, ['application', 'Usage / Application', 'usageApplication', 'usage', 'secteur']).toLowerCase();
       const application: Product['application'] =
-        appRaw === 'industrial' || appRaw === 'industriel'
+        appRaw.includes('both') || (appRaw.includes('industriel') && appRaw.includes('domestique'))
+          ? 'both'
+          : appRaw.includes('industriel') || appRaw.includes('industrial')
           ? 'industrial'
-          : appRaw === 'residential' || appRaw === 'residentiel'
+          : appRaw.includes('domestique') || appRaw.includes('residential') || appRaw.includes('residentiel')
           ? 'residential'
           : 'both';
-      const shortDescFr =
-        getCellValue(row, ['shortDescriptionFr', 'shortDescFr', 'descriptionFr', 'description', 'desc']) ||
-        nameFr;
-      const shortDescAr =
-        getCellValue(row, ['shortDescriptionAr', 'shortDescAr', 'descriptionAr', 'الوصف']) ||
+
+      const shortDescFr = (
+        getCellValue(row, [
+          'shortDescriptionFr',
+          'Description courte (FR)',
+          'descriptionCourteFr',
+          'shortDescFr',
+          'descriptionFr',
+          'description',
+          'desc',
+        ]) || nameFr
+      ).slice(0, 500);
+
+      const shortDescAr = (
+        getCellValue(row, [
+          'shortDescriptionAr',
+          'Description courte (AR)',
+          'descriptionCourteAr',
+          'shortDescAr',
+          'descriptionAr',
+          'الوصف',
+        ]) ||
         nameAr ||
-        shortDescFr;
-      const detailedDescFr =
-        getCellValue(row, ['detailedDescriptionFr', 'detailFr']) || shortDescFr;
-      const detailedDescAr =
-        getCellValue(row, ['detailedDescriptionAr', 'detailAr']) || shortDescAr;
-      const variantsRaw = getCellValue(row, ['variants', 'variant', 'tailles', 'options']);
+        shortDescFr
+      ).slice(0, 500);
+
+      const detailedDescFr = (
+        getCellValue(row, [
+          'detailedDescriptionFr',
+          'Description détaillée (FR)',
+          'descriptionDetailleeFr',
+          'detailFr',
+        ]) || shortDescFr
+      ).slice(0, 2500);
+
+      const detailedDescAr = (
+        getCellValue(row, [
+          'detailedDescriptionAr',
+          'Description détaillée (AR)',
+          'descriptionDetailleeAr',
+          'detailAr',
+        ]) || shortDescAr
+      ).slice(0, 2500);
+
+      const variantsRaw = getCellValue(row, [
+        'variants',
+        'Variantes / Dimensions',
+        'variantesDimensions',
+        'variant',
+        'tailles',
+        'options',
+      ]);
       const variants = variantsRaw
         ? variantsRaw
             .split(/[,;|]/)
             .map((v) => v.trim())
             .filter(Boolean)
         : ['Standard'];
-      const image = getCellValue(row, ['image', 'imageUrl', 'photo', 'url']);
-      const featured = parseBoolean(getCellValue(row, ['featured', 'vedette', 'enAvant']), false);
-      const published = parseBoolean(getCellValue(row, ['published', 'publie', 'active', 'visible']), true);
+
+      const imagesRaw = getCellValue(row, ['Images', 'image', 'imageUrl', 'photo', 'url']);
+      const imageList = imagesRaw
+        ? imagesRaw
+            .split(',')
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [];
+      const mainImage = imageList[0] || '';
+
+      const schematicRaw = getCellValue(row, ['schematic', 'Icône technique', 'iconeTechnique']).toLowerCase();
+      const schematic: SchematicType = VALID_SCHEMATICS.includes(schematicRaw as SchematicType)
+        ? (schematicRaw as SchematicType)
+        : 'led';
+
+      const specsFrRaw = getCellValue(row, ['Spécifications techniques (FR)', 'specificationsTechniquesFr', 'specsFr']);
+      const specsArRaw = getCellValue(row, ['Spécifications techniques (AR)', 'specificationsTechniquesAr', 'specsAr']);
+      const specs = parseSpecsPair(specsFrRaw, specsArRaw, reference);
+
+      const seoTitleFr = getCellValue(row, ['seoTitleFr', 'SEO Title (FR)']).slice(0, 160);
+      const seoTitleAr = getCellValue(row, ['seoTitleAr', 'SEO Title (AR)']).slice(0, 160);
+      const seoDescFr = getCellValue(row, ['seoDescriptionFr', 'SEO Description (FR)']).slice(0, 320);
+      const seoDescAr = getCellValue(row, ['seoDescriptionAr', 'SEO Description (AR)']).slice(0, 320);
+
+      const featured = parseBoolean(
+        getCellValue(row, ['featured', 'Produit phare', 'produitPhare', 'vedette', 'enAvant']),
+        false
+      );
+      const published = parseBoolean(
+        getCellValue(row, ['published', 'Produit publié', 'produitPublie', 'publie', 'active', 'visible']),
+        true
+      );
 
       const categoryId = resolveCategoryId(categoryRaw, categories);
       const brandId = resolveBrandId(brandRaw, brands);
-      const availabilityStatus: Product['availabilityStatus'] =
-        stockQuantity <= 0 ? 'out_of_stock' : stockQuantity <= 5 ? 'low_stock' : 'in_stock';
+      const availabilityStatus = resolveAvailabilityStatus(stockStatusRaw, stockQuantity);
 
       const errors: string[] = [];
       if (!reference) errors.push('Reference / SKU manquante');
@@ -150,7 +368,7 @@ export async function parseProductsExcelFile(
       if (!Number.isFinite(priceMad) || priceMad <= 0) errors.push('Prix MAD invalide (> 0)');
 
       const draft: ProductDraft = {
-        slug: slugifyText(`${nameFr || 'produit'}-${reference || rowNumber}`),
+        slug: customSlug || slugifyText(`${nameFr || 'produit'}-${reference || rowNumber}`),
         reference,
         categoryId,
         brandId,
@@ -161,25 +379,23 @@ export async function parseProductsExcelFile(
         name: { fr: nameFr, ar: nameAr },
         shortDescription: { fr: shortDescFr, ar: shortDescAr },
         detailedDescription: { fr: detailedDescFr, ar: detailedDescAr },
-        image,
-        galleryImages: image ? [image] : [],
+        image: mainImage,
+        galleryImages: imageList,
         imageFocus: 'object-center',
-        schematic: 'led',
+        schematic,
         priceMad: Number(priceMad.toFixed(2)),
-        discountPriceMad: discountPrice && discountPrice > 0 ? Number(discountPrice.toFixed(2)) : null,
+        discountPriceMad:
+          discountPrice && discountPrice > 0 && discountPrice < priceMad
+            ? Number(discountPrice.toFixed(2))
+            : null,
         priceUnit: { fr: priceUnitFr, ar: priceUnitAr },
         stockQuantity,
         availabilityStatus,
         variants: variants.length > 0 ? variants : ['Standard'],
-        specs: [
-          {
-            label: { fr: 'Référence', ar: 'المرجع' },
-            value: { fr: reference || 'N/A', ar: reference || 'N/A' },
-          },
-        ],
+        specs,
         relatedIds: [],
-        seoTitle: { fr: '', ar: '' },
-        seoDescription: { fr: '', ar: '' },
+        seoTitle: { fr: seoTitleFr, ar: seoTitleAr },
+        seoDescription: { fr: seoDescFr, ar: seoDescAr },
       };
 
       return { rowNumber, draft, errors };
