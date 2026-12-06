@@ -3,8 +3,8 @@ import express, { Request, Response, Router } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { asyncHandler } from '../asyncHandler.ts';
+import { requireAdminAuth } from '../auth.ts';
 import { serverDb } from '../database.ts';
-import { FirebaseAuthRequest, requireFirebaseAdmin } from '../firebaseTokenVerify.ts';
 import { sanitizeString } from '../validators.ts';
 
 export const mediaRouter = Router();
@@ -91,8 +91,8 @@ mediaRouter.get(
 
 mediaRouter.post(
   '/upload',
-  requireFirebaseAdmin,
-  asyncHandler(async (req: FirebaseAuthRequest, res: Response) => {
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as Record<string, unknown>;
     const mimeType = sanitizeString(body.mimeType, 80).toLowerCase();
     const folderRaw = sanitizeString(body.folder, 40).toLowerCase();
@@ -168,8 +168,8 @@ mediaRouter.post(
 
 mediaRouter.delete(
   '/:fileName',
-  requireFirebaseAdmin,
-  asyncHandler(async (req: FirebaseAuthRequest, res: Response) => {
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
     const rawName = sanitizeString(req.params.fileName, 140);
     if (!/^[a-z0-9\-]+\.(jpg|png|webp|svg)$/i.test(rawName)) {
       res.status(400).json({ error: 'Invalid media filename.' });

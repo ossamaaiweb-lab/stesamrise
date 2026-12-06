@@ -1,5 +1,11 @@
 import { Request, Response, Router } from 'express';
 import { InquiryPayload, Language, QuotePayload } from '../../shared/catalogTypes.ts';
+import {
+  SEED_COMPANY_SETTINGS,
+  SEED_HOMEPAGE_SECTIONS,
+  SEED_SEO_SETTINGS,
+  SEED_WEBSITE_CONTENT,
+} from '../../shared/seedData.ts';
 import { asyncHandler } from '../asyncHandler.ts';
 import { serverDb } from '../database.ts';
 import { isValidEmail, isValidLanguage, isValidPhone, sanitizeString } from '../validators.ts';
@@ -14,6 +20,38 @@ publicRouter.get(
       service: 'STE SAM RISE API',
       timestamp: new Date().toISOString(),
       stats: await serverDb.getStats(),
+    });
+  })
+);
+
+publicRouter.get(
+  '/bundle',
+  asyncHandler(async (_req: Request, res: Response) => {
+    const [
+      categories,
+      brands,
+      products,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings,
+    ] = await Promise.all([
+      serverDb.listCategories(),
+      serverDb.listBrands(),
+      serverDb.listProducts(),
+      serverDb.getSettingJson('homepage_sections', SEED_HOMEPAGE_SECTIONS),
+      serverDb.getSettingJson('website_content', SEED_WEBSITE_CONTENT),
+      serverDb.getSettingJson('company_settings', SEED_COMPANY_SETTINGS),
+      serverDb.getSettingJson('seo_settings', SEED_SEO_SETTINGS),
+    ]);
+    res.json({
+      categories: categories.filter((c) => c.published !== false),
+      brands: brands.filter((b) => b.published !== false),
+      products: products.filter((p) => p.published !== false),
+      homepageSections: homepageSections.filter((s) => s.visible !== false),
+      websiteContent,
+      companySettings,
+      seoSettings,
     });
   })
 );

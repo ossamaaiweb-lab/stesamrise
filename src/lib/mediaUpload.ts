@@ -1,6 +1,5 @@
-import { getDownloadURL, ref, uploadBytesResumable } from 'firebase/storage';
+import { getStoredAdminToken } from '../context/AuthContext';
 import { MediaAssetRecord, MediaFolder } from '../shared/catalogTypes';
-import { auth, storage } from './firebase';
 import { registerMediaAsset } from './firestoreService';
 
 const ALLOWED_MIME_TYPES = new Set([
@@ -66,7 +65,7 @@ async function optimizeImageBlob(
           }
         },
         targetMime,
-        0.8
+        0.84
       );
     };
 
@@ -83,168 +82,102 @@ function blobToBase64(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
+      const result = String(reader.result || '');
       const commaIdx = result.indexOf(',');
       resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
     };
-    reader.onerror = () => reject(new Error('Failed to read image bytes.'));
+    reader.onerror = () => reject(new Error('Impossible de lire le fichier image.'));
     reader.readAsDataURL(blob);
   });
 }
 
-async function tryFirebaseStorageUpload(
-  blob: Blob,
-  folder: MediaFolder,
-  fileName: string,
-  mimeType: string,
-  onProgress?: (pct: number) => void
-): Promise<{ url: string; storagePath: string } | null> {
-  try {
-    const safeName = fileName.replace(/[^a-zA-Z0-9._\-]/g, '_');
-    const storagePath = `${folder}/${Date.now()}-${safeName}`;
-    const storageRef = ref(storage, storagePath);
-    const task = uploadBytesResumable(storageRef, blob, { contentType: mimeType });
-
-    return await new Promise((resolve) => {
-      const timeout = setTimeout(() => {
-        try {
-          task.cancel();
-        } catch {
-          // ignore
-        }
-        resolve(null);
-      }, 6000);
-
-      task.on(
-        'state_changed',
-        (snapshot) => {
-          if (snapshot.totalBytes > 0) {
-            const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-            onProgress?.(Math.min(pct, 95));
-          }
-        },
-        () => {
-          clearTimeout(timeout);
-          resolve(null);
-        },
-        async () => {
-          clearTimeout(timeout);
-          try {
-            const url = await getDownloadURL(task.snapshot.ref);
-            resolve({ url, storagePath });
-          } catch {
-            resolve(null);
-          }
-        }
-      );
-    });
-  } catch {
-    return null;
-  }
-}
-
-export async function uploadOptimizedImage(
+export async function uploadMediaFile(
   file: File,
   folder: MediaFolder,
-  onProgress?: (pct: number) => void
+  onProgress?: (percent: number) => void
 ): Promise<UploadResult> {
   if (!ALLOWED_MIME_TYPES.has(file.type)) {
-    throw new Error('Format non pris en charge. Utilisez JPG, PNG, WebP ou SVG.');
+    throw new Error('Format non supporté. Utilisez JPG, PNG, WebP ou SVG.');
   }
   if (file.size > MAX_INPUT_BYTES) {
-    throw new Error('La taille du fichier dépasse la limite de 5 Mo.');
+    throw new Error('Image trop volumineuse (max 5 Mo avant compression).');
   }
 
   onProgress?.(10);
   const optimized = await optimizeImageBlob(file);
-  onProgress?.(25);
+  onProgress?.(35);
 
-  // Attempt Firebase Storage first, seamlessly fallback to authenticated server media storage
-  const firebaseUpload = await tryFirebaseStorageUpload(
-    optimized.blob,
-    folder,
-    optimized.fileName,
-    optimized.mimeType,
-    onProgress
-  );
+  const token = getStoredAdminToken();
+  if (!token) {
+    throw new Error('Session administrateur requise pour téléverser une image.');
+  }
 
-  let finalUrl = firebaseUpload?.url || '';
-  let storagePath = firebaseUpload?.storagePath || '';
+  const dataBase64 = await blobToBase64(optimized.blob);
+  onProgress?.(60);
 
-  if (!finalUrl) {
-    const user = auth.currentUser;
-    if (!user) {
-      throw new Error('Session administrateur requise pour téléverser une image.');
-    }
-    const idToken = await user.getIdToken();
-    const dataBase64 = await blobToBase64(optimized.blob);
-    onProgress?.(60);
+  const res = await fetch('/api/media/upload', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({
+      fileName: optimized.fileName,
+      mimeType: optimized.mimeType,
+      folder,
+      dataBase64,
+    }),
+  });
 
-    const res = await fetch('/api/media/upload', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${idToken}`,
-      },
-      body: JSON.stringify({
-        fileName: optimized.fileName,
-        mimeType: optimized.mimeType,
-        folder,
-        dataBase64,
-      }),
-    });
+  const rawText = await res.text();
+  let data: {
+    url?: string;
+    storagePath?: string;
+    sizeBytes?: number;
+    error?: string;
+  } = {};
+  try {
+    data = JSON.parse(rawText);
+  } catch {
+    throw new Error(`Erreur serveur (${res.status}) lors du téléversement de l’image.`);
+  }
 
-    const rawText = await res.text();
-    let data: {
-      url?: string;
-      storagePath?: string;
-      sizeBytes?: number;
-      error?: string;
-    } = {};
-    try {
-      data = JSON.parse(rawText);
-    } catch {
-      throw new Error(`Erreur serveur (${res.status}) lors du téléversement de l’image.`);
-    }
-
-    if (!res.ok || !data.url) {
-      throw new Error(data.error || `Échec du téléversement (${res.status}).`);
-    }
-    finalUrl = data.url;
-    storagePath = data.storagePath || '';
+  if (!res.ok || !data.url) {
+    throw new Error(data.error || `Échec du téléversement (${res.status}).`);
   }
 
   onProgress?.(90);
   const assetRecord = await registerMediaAsset({
-    url: finalUrl,
-    storagePath,
+    url: data.url,
+    storagePath: data.storagePath || '',
     fileName: optimized.fileName,
     folder,
     mimeType: optimized.mimeType,
     sizeBytes: optimized.blob.size,
-    uploadedBy: auth.currentUser?.email || 'admin',
+    uploadedBy: 'admin',
   });
 
   onProgress?.(100);
 
   return {
-    url: finalUrl,
-    storagePath,
+    url: data.url,
+    storagePath: data.storagePath || '',
     sizeBytes: optimized.blob.size,
     mimeType: optimized.mimeType,
     assetRecord,
   };
 }
 
+export const uploadOptimizedImage = uploadMediaFile;
+
 export async function deleteUploadedFileIfLocal(storagePath?: string): Promise<void> {
   if (!storagePath || storagePath.includes('/')) return;
-  const user = auth.currentUser;
-  if (!user) return;
+  const token = getStoredAdminToken();
+  if (!token) return;
   try {
-    const idToken = await user.getIdToken();
     await fetch(`/api/media/${encodeURIComponent(storagePath)}`, {
       method: 'DELETE',
-      headers: { Authorization: `Bearer ${idToken}` },
+      headers: { Authorization: `Bearer ${token}` },
     });
   } catch {
     // Non-fatal cleanup
