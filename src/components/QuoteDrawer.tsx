@@ -129,6 +129,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                 {items.map((item) => {
                   const liveMatch = resolveLiveProduct(item);
                   const unitPrice = resolveLiveUnitPrice(item);
+                  const thumbUrl = liveMatch?.image || item.image;
                   const cleanItemName = stripExempleLabel(item.name[language]);
                   const cleanVariant = stripExempleLabel(item.variant);
                   const exceedsStock =
@@ -139,8 +140,15 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                   return (
                     <div
                       key={`${item.productId}-${item.variant}`}
-                      className="p-3.5 bg-[#F4F6F8] border border-slate-200 rounded-xl flex items-start justify-between gap-3"
+                      className="p-3 bg-[#F4F6F8] border border-slate-200 rounded-xl flex items-start gap-3"
                     >
+                      {thumbUrl && (
+                        <img
+                          src={thumbUrl}
+                          alt={cleanItemName}
+                          className="w-14 h-14 rounded-lg object-cover border border-slate-200 bg-white shrink-0"
+                        />
+                      )}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
                           <p className="font-tech text-xs font-medium text-[#1769AA] truncate min-w-0">
