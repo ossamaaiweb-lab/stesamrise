@@ -58,9 +58,14 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
         </div>
         {companySettings.showPrices && (
           <div
-            className="absolute top-3 end-3 bg-[#10243A]/95 backdrop-blur-sm text-white px-2.5 py-1 rounded-md shadow-xs"
+            className="absolute top-3 end-3 bg-[#10243A]/95 backdrop-blur-sm text-white px-2.5 py-1 rounded-md shadow-xs flex items-center gap-1.5"
             dir="ltr"
           >
+            {crossedPrice !== null && (
+              <span className="text-[11px] line-through text-slate-300 tabular-nums">
+                {crossedPrice.toFixed(2)}
+              </span>
+            )}
             <span className="text-xs font-bold tabular-nums">
               {activePrice.toFixed(2)} {currency}
             </span>
@@ -87,8 +92,15 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
             )}
           </div>
           {companySettings.showPrices && (
-            <span className="font-semibold text-[#10243A] tabular-nums shrink-0" dir="ltr">
-              {activePrice.toFixed(2)} {currency}
+            <span className="font-semibold text-[#10243A] tabular-nums shrink-0 flex items-center gap-1.5" dir="ltr">
+              {crossedPrice !== null && (
+                <span className="text-[11px] font-normal line-through text-slate-400">
+                  {crossedPrice.toFixed(2)}
+                </span>
+              )}
+              <span>
+                {activePrice.toFixed(2)} {currency}
+              </span>
             </span>
           )}
         </div>
