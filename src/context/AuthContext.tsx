@@ -64,6 +64,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return;
       }
       const data = (await res.json()) as { email?: string };
+      await ensureInitialFirestoreSeed(data.email || 'admin@stesamrise.ma').catch(() => {});
       setProfile(buildAdminProfile(data.email || 'admin@stesamrise.ma'));
       setAuthError('');
     } catch {

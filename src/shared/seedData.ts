@@ -1127,7 +1127,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 159,
-    "discountPriceMad": null,
+    "discountPriceMad": 195,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -1198,7 +1198,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 280,
-    "discountPriceMad": null,
+    "discountPriceMad": 340,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -1360,7 +1360,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 230,
-    "discountPriceMad": null,
+    "discountPriceMad": 280,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -1522,7 +1522,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 235,
-    "discountPriceMad": null,
+    "discountPriceMad": 280,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -1603,7 +1603,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 199,
-    "discountPriceMad": null,
+    "discountPriceMad": 240,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -1785,7 +1785,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 299,
-    "discountPriceMad": null,
+    "discountPriceMad": 360,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -1876,7 +1876,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 199,
-    "discountPriceMad": null,
+    "discountPriceMad": 240,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -1957,7 +1957,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 359,
-    "discountPriceMad": null,
+    "discountPriceMad": 430,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -2048,7 +2048,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 120,
-    "discountPriceMad": null,
+    "discountPriceMad": 145,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -2291,7 +2291,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 150,
-    "discountPriceMad": null,
+    "discountPriceMad": 180,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -2364,7 +2364,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 359,
-    "discountPriceMad": null,
+    "discountPriceMad": 430,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -2789,7 +2789,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 15,
-    "discountPriceMad": null,
+    "discountPriceMad": 20,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -2870,7 +2870,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 49,
-    "discountPriceMad": null,
+    "discountPriceMad": 60,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -3542,7 +3542,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 159,
-    "discountPriceMad": null,
+    "discountPriceMad": 195,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -3623,7 +3623,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 299,
-    "discountPriceMad": null,
+    "discountPriceMad": 360,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -5551,7 +5551,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 250,
-    "discountPriceMad": null,
+    "discountPriceMad": 300,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -5713,7 +5713,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 55,
-    "discountPriceMad": null,
+    "discountPriceMad": 70,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -5794,7 +5794,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 380,
-    "discountPriceMad": null,
+    "discountPriceMad": 450,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -5875,7 +5875,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 280,
-    "discountPriceMad": null,
+    "discountPriceMad": 340,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -5956,7 +5956,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 12,
-    "discountPriceMad": null,
+    "discountPriceMad": 15,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6037,7 +6037,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 350,
-    "discountPriceMad": null,
+    "discountPriceMad": 420,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6118,7 +6118,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 180,
-    "discountPriceMad": null,
+    "discountPriceMad": 220,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6199,7 +6199,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 180,
-    "discountPriceMad": null,
+    "discountPriceMad": 220,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6283,7 +6283,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 12,
-    "discountPriceMad": null,
+    "discountPriceMad": 15,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6364,7 +6364,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 95,
-    "discountPriceMad": null,
+    "discountPriceMad": 115,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6445,7 +6445,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 15,
-    "discountPriceMad": null,
+    "discountPriceMad": 20,
     "priceUnit": {
       "fr": "mètre",
       "ar": "متر"
@@ -6526,7 +6526,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 75,
-    "discountPriceMad": null,
+    "discountPriceMad": 90,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6607,7 +6607,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 1800,
-    "discountPriceMad": null,
+    "discountPriceMad": 2130,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6688,7 +6688,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 850,
-    "discountPriceMad": null,
+    "discountPriceMad": 1010,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6769,7 +6769,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 600,
-    "discountPriceMad": null,
+    "discountPriceMad": 710,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6850,7 +6850,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 75,
-    "discountPriceMad": null,
+    "discountPriceMad": 90,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -6931,7 +6931,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 380,
-    "discountPriceMad": null,
+    "discountPriceMad": 450,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7012,7 +7012,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 65,
-    "discountPriceMad": null,
+    "discountPriceMad": 80,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7093,7 +7093,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 12,
-    "discountPriceMad": null,
+    "discountPriceMad": 15,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7174,7 +7174,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 250,
-    "discountPriceMad": null,
+    "discountPriceMad": 300,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7255,7 +7255,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 150,
-    "discountPriceMad": null,
+    "discountPriceMad": 180,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7336,7 +7336,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 850,
-    "discountPriceMad": null,
+    "discountPriceMad": 1010,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7417,7 +7417,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 220,
-    "discountPriceMad": null,
+    "discountPriceMad": 260,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7499,7 +7499,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 18,
-    "discountPriceMad": null,
+    "discountPriceMad": 25,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7580,7 +7580,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 150,
-    "discountPriceMad": null,
+    "discountPriceMad": 180,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7671,7 +7671,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 150,
-    "discountPriceMad": null,
+    "discountPriceMad": 180,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7752,7 +7752,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 18,
-    "discountPriceMad": null,
+    "discountPriceMad": 25,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7833,7 +7833,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 18,
-    "discountPriceMad": null,
+    "discountPriceMad": 25,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7914,7 +7914,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 850,
-    "discountPriceMad": null,
+    "discountPriceMad": 1010,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -7995,7 +7995,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 65,
-    "discountPriceMad": null,
+    "discountPriceMad": 80,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8076,7 +8076,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 65,
-    "discountPriceMad": null,
+    "discountPriceMad": 80,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8157,7 +8157,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 450,
-    "discountPriceMad": null,
+    "discountPriceMad": 540,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8238,7 +8238,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 35,
-    "discountPriceMad": null,
+    "discountPriceMad": 45,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8319,7 +8319,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 1450,
-    "discountPriceMad": null,
+    "discountPriceMad": 1720,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8400,7 +8400,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 220,
-    "discountPriceMad": null,
+    "discountPriceMad": 260,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8471,7 +8471,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 450,
-    "discountPriceMad": null,
+    "discountPriceMad": 540,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8552,7 +8552,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 55,
-    "discountPriceMad": null,
+    "discountPriceMad": 70,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8633,7 +8633,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 75,
-    "discountPriceMad": null,
+    "discountPriceMad": 90,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8714,7 +8714,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 15,
-    "discountPriceMad": null,
+    "discountPriceMad": 20,
     "priceUnit": {
       "fr": "mètre",
       "ar": "متر"
@@ -8795,7 +8795,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 450,
-    "discountPriceMad": null,
+    "discountPriceMad": 540,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8876,7 +8876,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 75,
-    "discountPriceMad": null,
+    "discountPriceMad": 90,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -8957,7 +8957,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 95,
-    "discountPriceMad": null,
+    "discountPriceMad": 115,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9038,7 +9038,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 150,
-    "discountPriceMad": null,
+    "discountPriceMad": 180,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9119,7 +9119,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 250,
-    "discountPriceMad": null,
+    "discountPriceMad": 300,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9200,7 +9200,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 280,
-    "discountPriceMad": null,
+    "discountPriceMad": 340,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9281,7 +9281,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 75,
-    "discountPriceMad": null,
+    "discountPriceMad": 90,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9372,7 +9372,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 249,
-    "discountPriceMad": null,
+    "discountPriceMad": 300,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9453,7 +9453,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 199,
-    "discountPriceMad": null,
+    "discountPriceMad": 240,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9544,7 +9544,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 149,
-    "discountPriceMad": null,
+    "discountPriceMad": 180,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9625,7 +9625,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 12,
-    "discountPriceMad": null,
+    "discountPriceMad": 15,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"
@@ -9706,7 +9706,7 @@ export const SEED_PRODUCTS: Product[] = [
     "imageFocus": "object-center",
     "schematic": "led",
     "priceMad": 199,
-    "discountPriceMad": null,
+    "discountPriceMad": 240,
     "priceUnit": {
       "fr": "pièce",
       "ar": "قطعة"

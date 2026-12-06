@@ -265,6 +265,17 @@ export async function resolveAuthorizedAdminProfile(
   }
 }
 
+function computeReasonableOldPrice(priceMad: number): number | null {
+  if (!Number.isFinite(priceMad) || priceMad <= 1) return null;
+  if (priceMad < 5) return Math.ceil(priceMad * 1.25);
+  if (priceMad < 200) {
+    const val = Math.ceil((priceMad * 1.2) / 5) * 5;
+    return val > priceMad ? val : priceMad + 5;
+  }
+  const val = Math.ceil((priceMad * 1.18) / 10) * 10;
+  return val > priceMad ? val : priceMad + 20;
+}
+
 // --- Initial Firestore Seed ---
 export async function ensureInitialFirestoreSeed(
   adminEmail: string,
@@ -377,6 +388,39 @@ export async function ensureInitialFirestoreSeed(
 
         await syncBatch.commit();
       }
+
+      const oldPriceSyncKey = 'samrise_old_prices_synced_v1';
+      if (
+        typeof window !== 'undefined' &&
+        window.localStorage.getItem(oldPriceSyncKey) !== '1'
+      ) {
+        const allProdsSnap = await getDocs(collection(db, 'products'));
+        const pendingUpdates: Array<{ id: string; oldPrice: number }> = [];
+        for (const docSnap of allProdsSnap.docs) {
+          const data = docSnap.data();
+          const pm = Number(data.priceMad);
+          const dm = typeof data.discountPriceMad === 'number' ? data.discountPriceMad : 0;
+          if (Number.isFinite(pm) && pm > 1 && (!dm || dm <= pm)) {
+            const oldPrice = computeReasonableOldPrice(pm);
+            if (oldPrice !== null) {
+              pendingUpdates.push({ id: docSnap.id, oldPrice });
+            }
+          }
+        }
+        for (let i = 0; i < pendingUpdates.length; i += 400) {
+          const chunk = pendingUpdates.slice(i, i + 400);
+          const oldBatch = writeBatch(db);
+          for (const item of chunk) {
+            oldBatch.update(doc(db, 'products', item.id), {
+              discountPriceMad: item.oldPrice,
+              updatedAt: serverTimestamp(),
+            });
+          }
+          await oldBatch.commit();
+        }
+        window.localStorage.setItem(oldPriceSyncKey, '1');
+      }
+
       return;
     }
 
