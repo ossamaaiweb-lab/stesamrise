@@ -441,6 +441,46 @@ var SEED_BRANDS = [
     },
     "displayOrder": 8,
     "published": true
+  },
+  {
+    "id": "brand-best-mark",
+    "code": "BEST-MARK",
+    "name": {
+      "fr": "Best Mark",
+      "ar": "\u0628\u064A\u0633\u062A \u0645\u0627\u0631\u0643 (Best Mark)"
+    },
+    "sector": "lighting",
+    "description": {
+      "fr": "Fabricant de solutions d'\xE9clairage LED architectural, appliques modernes, transformateurs et quincaillerie technique.",
+      "ar": "\u0639\u0644\u0627\u0645\u0629 \u0645\u062A\u062E\u0635\u0635\u0629 \u0641\u064A \u062D\u0644\u0648\u0644 \u0627\u0644\u0625\u0636\u0627\u0621\u0629 \u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064A\u0629 LED\u060C \u0627\u0644\u0645\u0635\u0627\u0628\u064A\u062D \u0627\u0644\u0639\u0635\u0631\u064A\u0629\u060C \u0627\u0644\u0645\u062D\u0648\u0644\u0627\u062A \u0648\u0627\u0644\u0633\u0644\u0627\u0644\u0645 \u0627\u0644\u0645\u0647\u0646\u064A\u0629."
+    },
+    "logoUrl": "",
+    "statusLabel": {
+      "fr": "Partenaire Officiel",
+      "ar": "\u0634\u0631\u064A\u0643 \u0631\u0633\u0645\u064A"
+    },
+    "displayOrder": 7,
+    "published": true
+  },
+  {
+    "id": "brand-sanilum",
+    "code": "SANILUM",
+    "name": {
+      "fr": "SANILUM",
+      "ar": "\u0633\u0627\u0646\u064A\u0644\u0648\u0645 (SANILUM)"
+    },
+    "sector": "lighting",
+    "description": {
+      "fr": "\xC9clairage ext\xE9rieur et bornes de jardin robustes en finition moderne.",
+      "ar": "\u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A\u0629 \u0648\u0623\u0639\u0645\u062F\u0629 \u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0648\u0645\u062A\u0627\u0646\u0629 \u0639\u0627\u0644\u064A\u0629."
+    },
+    "logoUrl": "",
+    "statusLabel": {
+      "fr": "Partenaire Officiel",
+      "ar": "\u0634\u0631\u064A\u0643 \u0631\u0633\u0645\u064A"
+    },
+    "displayOrder": 8,
+    "published": true
   }
 ];
 var SEED_PRODUCTS = [
@@ -1245,7 +1285,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -1407,7 +1447,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -1660,7 +1700,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -2095,7 +2135,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -2176,7 +2216,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -2421,7 +2461,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -2512,7 +2552,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -2593,7 +2633,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -2674,7 +2714,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -2917,7 +2957,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3008,7 +3048,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3089,7 +3129,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3170,7 +3210,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3251,7 +3291,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3342,7 +3382,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3417,7 +3457,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3680,7 +3720,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3771,7 +3811,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3842,7 +3882,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -3933,7 +3973,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4014,7 +4054,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4105,7 +4145,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4180,7 +4220,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4272,7 +4312,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4353,7 +4393,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4444,7 +4484,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4525,7 +4565,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4606,7 +4646,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4687,7 +4727,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4778,7 +4818,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4869,7 +4909,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -4950,7 +4990,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -5031,7 +5071,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -5112,7 +5152,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -5203,7 +5243,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -5284,7 +5324,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -5365,7 +5405,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -5446,7 +5486,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",
@@ -5588,7 +5628,7 @@ var SEED_PRODUCTS = [
     ],
     "imageFocus": "object-center",
     "schematic": "led",
-    "priceMad": 0,
+    "priceMad": 1,
     "discountPriceMad": null,
     "priceUnit": {
       "fr": "pi\xE8ce",

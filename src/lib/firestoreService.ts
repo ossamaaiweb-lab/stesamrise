@@ -287,7 +287,8 @@ export async function ensureInitialFirestoreSeed(
           updatedAt: serverTimestamp(),
         });
       }
-      if (existing.catalogSyncVersion !== 2) {
+      const probeSnap = await getDoc(doc(db, 'products', 'prod-20352-sn'));
+      if (!probeSnap.exists()) {
         const syncBatch = writeBatch(db);
         const importedBrands = SEED_BRANDS.filter(
           (b) => b.id === 'brand-best-mark' || b.id === 'brand-sanilum'
@@ -329,7 +330,7 @@ export async function ensureInitialFirestoreSeed(
               shortDescAr: p.shortDescription.ar,
               detailedDescFr: p.detailedDescription.fr,
               detailedDescAr: p.detailedDescription.ar,
-              priceMad: p.priceMad,
+              priceMad: p.priceMad > 0 ? p.priceMad : 1,
               discountPriceMad: p.discountPriceMad ?? null,
               priceUnitFr: p.priceUnit.fr,
               priceUnitAr: p.priceUnit.ar,
@@ -374,10 +375,6 @@ export async function ensureInitialFirestoreSeed(
           );
         }
 
-        syncBatch.update(settingsRef, {
-          catalogSyncVersion: 2,
-          updatedAt: serverTimestamp(),
-        });
         await syncBatch.commit();
       }
       return;
