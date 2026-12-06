@@ -146,6 +146,7 @@ export function ProductsManagerPanel({
           colProduct: 'Produit',
           colCategory: 'Catégorie / Marque',
           colPrice: 'Prix (MAD)',
+          colOldPrice: 'Ancien prix (MAD)',
           colStock: 'Stock',
           colState: 'Visibilité',
           colActions: 'Actions',
@@ -178,6 +179,7 @@ export function ProductsManagerPanel({
           colProduct: 'المنتج',
           colCategory: 'الفئة / العلامة',
           colPrice: 'السعر (MAD)',
+          colOldPrice: 'السعر القديم (MAD)',
           colStock: 'المخزون',
           colState: 'الحالة',
           colActions: 'إجراءات',
@@ -499,6 +501,7 @@ export function ProductsManagerPanel({
                 <th className="py-3 px-4 font-semibold text-start">{copy.colProduct}</th>
                 <th className="py-3 px-4 font-semibold text-start">{copy.colCategory}</th>
                 <th className="py-3 px-4 font-semibold text-start">{copy.colPrice}</th>
+                <th className="py-3 px-4 font-semibold text-start">{copy.colOldPrice}</th>
                 <th className="py-3 px-4 font-semibold text-start">{copy.colStock}</th>
                 <th className="py-3 px-4 font-semibold text-start">{copy.colState}</th>
                 <th className="py-3 px-4 font-semibold text-end">{copy.colActions}</th>
@@ -537,11 +540,39 @@ export function ProductsManagerPanel({
 
                     <td className="py-3 px-4 tabular-nums" dir="ltr">
                       <p className="font-bold text-[#10243A]">{p.priceMad.toFixed(2)} MAD</p>
-                      {p.discountPriceMad && p.discountPriceMad > 0 && (
-                        <p className="text-[11px] font-semibold text-emerald-700">
-                          Promo: {p.discountPriceMad.toFixed(2)} MAD
-                        </p>
-                      )}
+                    </td>
+
+                    <td className="py-3 px-4 tabular-nums" dir="ltr">
+                      <input
+                        key={`${p.id}-old-${p.discountPriceMad ?? ''}`}
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        defaultValue={p.discountPriceMad && p.discountPriceMad > 0 ? p.discountPriceMad : ''}
+                        placeholder="—"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.currentTarget.blur();
+                          }
+                        }}
+                        onBlur={(e) => {
+                          const raw = e.target.value.trim();
+                          const parsed = raw ? Number(raw) : null;
+                          const nextVal =
+                            parsed !== null && Number.isFinite(parsed) && parsed > 0
+                              ? parsed
+                              : null;
+                          const prevVal =
+                            typeof p.discountPriceMad === 'number' && p.discountPriceMad > 0
+                              ? p.discountPriceMad
+                              : null;
+                          if (nextVal !== prevVal) {
+                            void handleQuickToggle(p, { discountPriceMad: nextVal });
+                          }
+                        }}
+                        className="w-24 px-2.5 py-1 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-[#1769AA]"
+                        aria-label={copy.colOldPrice}
+                      />
                     </td>
 
                     <td className="py-3 px-4">
@@ -828,7 +859,7 @@ export function ProductsManagerPanel({
 
                 <div>
                   <label className="block text-xs font-semibold text-[#10243A] mb-1">
-                    {language === 'fr' ? 'Prix promo (optionnel)' : 'سعر التخفيض (اختياري)'}
+                    {language === 'fr' ? 'Ancien prix / Barré (optionnel)' : 'السعر القديم المشطب (اختياري)'}
                   </label>
                   <input
                     type="number"

@@ -5,6 +5,7 @@ import { ProductImage, TechnicalSchematic } from '../components/ProductMedia';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import { buildWhatsAppUrl } from '../shared/brandConfig';
 
 interface ProductDetailPageProps {
@@ -65,11 +66,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   const mainImageUrl = activeImage || gallery[0] || product.image;
 
   const currency = companySettings.currency || t.products.currency;
-  const hasDiscount =
-    typeof product.discountPriceMad === 'number' &&
-    product.discountPriceMad > 0 &&
-    product.discountPriceMad < product.priceMad;
-  const effectivePrice = hasDiscount ? product.discountPriceMad! : product.priceMad;
+  const { activePrice: effectivePrice, crossedPrice } = resolveProductPriceDisplay(product);
 
   const whatsappProductMsg =
     language === 'fr'
@@ -204,9 +201,9 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
 
               {companySettings.showPrices && (
                 <div className="flex flex-wrap items-baseline gap-2 pt-1">
-                  {hasDiscount && (
+                  {crossedPrice !== null && (
                     <span className="text-base line-through text-slate-400 tabular-nums" dir="ltr">
-                      {product.priceMad.toFixed(2)} {currency}
+                      {crossedPrice.toFixed(2)} {currency}
                     </span>
                   )}
                   <span className="text-2xl font-bold text-[#10243A] tabular-nums" dir="ltr">

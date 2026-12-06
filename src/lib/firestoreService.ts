@@ -1110,6 +1110,7 @@ export async function quickPatchProduct(
   productId: string,
   patch: Partial<{
     priceMad: number;
+    discountPriceMad: number | null;
     featured: boolean;
     published: boolean;
     stockQuantity: number;

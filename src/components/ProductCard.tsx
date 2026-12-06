@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import { Product } from '../shared/catalogTypes';
 import { ProductImage, TechnicalSchematic } from './ProductMedia';
 
@@ -19,11 +20,7 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
 
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
   const currency = companySettings.currency || t.products.currency;
-  const hasDiscount =
-    typeof product.discountPriceMad === 'number' &&
-    product.discountPriceMad > 0 &&
-    product.discountPriceMad < product.priceMad;
-  const activePrice = hasDiscount ? product.discountPriceMad! : product.priceMad;
+  const { activePrice, crossedPrice } = resolveProductPriceDisplay(product);
   const isOutOfStock = product.availabilityStatus === 'out_of_stock';
 
   const handleDirectAdd = () => {
@@ -112,9 +109,9 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
         {companySettings.showPrices && (
           <p className="text-xs font-medium text-[#1769AA] mb-2">
             {t.products.priceLabel}:{' '}
-            {hasDiscount && (
+            {crossedPrice !== null && (
               <span className="line-through text-slate-400 me-1.5 tabular-nums" dir="ltr">
-                {product.priceMad.toFixed(2)}
+                {crossedPrice.toFixed(2)}
               </span>
             )}
             <span className="font-bold text-[#10243A] tabular-nums" dir="ltr">

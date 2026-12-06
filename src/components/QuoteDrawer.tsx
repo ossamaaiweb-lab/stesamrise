@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import {
   openWhatsApp,
   stripExempleLabel,
@@ -33,11 +34,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
   const resolveLiveUnitPrice = (item: (typeof items)[number]): number => {
     const match = resolveLiveProduct(item);
     if (match) {
-      const hasDiscount =
-        typeof match.discountPriceMad === 'number' &&
-        match.discountPriceMad > 0 &&
-        match.discountPriceMad < match.priceMad;
-      return hasDiscount ? match.discountPriceMad! : match.priceMad;
+      return resolveProductPriceDisplay(match).activePrice;
     }
     const fallback = Number(item.priceMad);
     return Number.isFinite(fallback) && fallback > 0 ? fallback : 0;
