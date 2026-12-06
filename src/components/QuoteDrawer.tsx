@@ -81,13 +81,13 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#10243A]/50 backdrop-blur-xs overflow-hidden"
+      className="fixed inset-0 z-50 w-screen max-w-[100vw] h-dvh flex justify-end bg-[#10243A]/50 backdrop-blur-xs overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-label={t.quoteDrawer.title}
     >
       <div
-        className={`w-full max-w-full sm:max-w-lg bg-white h-full shadow-2xl flex flex-col overflow-x-hidden ${
+        className={`w-full max-w-[100vw] sm:max-w-lg bg-white h-full shadow-2xl flex flex-col overflow-x-hidden ${
           isRtl ? 'mr-auto' : 'ml-auto'
         }`}
       >
