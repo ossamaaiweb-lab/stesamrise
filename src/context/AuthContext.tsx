@@ -1,6 +1,5 @@
 import {
   onAuthStateChanged,
-  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -92,33 +91,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setAuthError('');
     try {
       const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-      if (!cred.user.emailVerified) {
-        try {
-          await sendEmailVerification(cred.user);
-        } catch {
-          // Ignore rate-limiting errors when sending verification mail
-        }
-        await signOut(auth);
-        setAuthError(
-          'Adresse e-mail non vérifiée : un lien de vérification vient d’être envoyé à votre boîte mail. Cliquez dessus puis réessayez, ou cliquez sur « Continuer avec Google (Admin) ».'
-        );
-        return false;
-      }
       return await hydrateAdminSession(cred.user);
     } catch (err: unknown) {
       const code = (err as { code?: string })?.code || '';
       if (code === 'auth/operation-not-allowed') {
         setAuthError(
-          'La connexion par e-mail/mot de passe n’est pas activée dans Firebase Console. Utilisez le bouton « Continuer avec Google (Admin) » en haut avec badreddineelmassoudi@gmail.com ou ossamaaiweb@gmail.com, ou activez Email/Password dans Firebase Console.'
+          'La connexion par e-mail/mot de passe n’est pas activée dans Firebase Console.'
         );
       } else if (
         code === 'auth/invalid-credential' ||
         code === 'auth/wrong-password' ||
         code === 'auth/user-not-found'
       ) {
-        setAuthError(
-          'E-mail ou mot de passe incorrect (ou compte non créé dans Firebase Auth). Vous pouvez entrer directement via « Continuer avec Google (Admin) ».'
-        );
+        setAuthError('E-mail ou mot de passe incorrect.');
       } else if (code === 'auth/too-many-requests') {
         setAuthError('Trop de tentatives. Veuillez réessayer dans quelques minutes.');
       } else {

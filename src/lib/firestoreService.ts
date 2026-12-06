@@ -196,7 +196,7 @@ function docToProduct(id: string, data: Record<string, unknown>): Product {
 export async function resolveAuthorizedAdminProfile(
   user: User
 ): Promise<AdminProfileRecord | null> {
-  if (!user.email || !user.emailVerified) {
+  if (!user.email || (!user.emailVerified && !isBootstrappedAdminEmail(user.email))) {
     return null;
   }
 

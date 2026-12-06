@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, KeyRound, Lock, Mail, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Lock, Mail, ShieldCheck } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -17,7 +17,6 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
     authError,
     clearAuthError,
     loginWithEmail,
-    loginWithGoogle,
     requestPasswordReset,
   } = useAuth();
 
@@ -45,8 +44,6 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
           passwordLabel: 'Mot de passe',
           signInBtn: 'Se connecter',
           signingIn: 'Connexion en cours...',
-          googleBtn: 'Continuer avec Google (Admin)',
-          orDivider: 'ou',
           forgotLink: 'Mot de passe oublié ?',
           backToLogin: 'Retour à la connexion',
           resetTitle: 'Réinitialiser le mot de passe',
@@ -69,8 +66,6 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
           passwordLabel: 'كلمة المرور',
           signInBtn: 'تسجيل الدخول',
           signingIn: 'جاري التحقق...',
-          googleBtn: 'تسجيل الدخول عبر Google (المسؤول)',
-          orDivider: 'أو',
           forgotLink: 'نسيت كلمة المرور؟',
           backToLogin: 'العودة إلى تسجيل الدخول',
           resetTitle: 'إعادة تعيين كلمة المرور',
@@ -103,20 +98,6 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
     setSubmitting(true);
     try {
       const ok = await loginWithEmail(email, password);
-      if (ok) {
-        onNavigate('/admin');
-      }
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleGoogleLogin = async () => {
-    setLocalError('');
-    clearAuthError();
-    setSubmitting(true);
-    try {
-      const ok = await loginWithGoogle();
       if (ok) {
         onNavigate('/admin');
       }
@@ -231,26 +212,6 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
 
           {mode === 'login' ? (
             <>
-              <button
-                type="button"
-                disabled={submitting || loading}
-                onClick={handleGoogleLogin}
-                className="w-full py-3 px-4 text-sm font-semibold text-white bg-[#10243A] hover:bg-[#1769AA] disabled:opacity-60 rounded-lg inline-flex items-center justify-center gap-2.5 transition-colors cursor-pointer"
-              >
-                <KeyRound className="w-4 h-4 text-[#F28C28]" />
-                <span>{copy.googleBtn}</span>
-              </button>
-
-              <p className="text-[11px] text-slate-600 bg-[#F4F6F8] border border-slate-200 rounded-lg px-3 py-2 leading-relaxed">
-                {copy.accessHint}
-              </p>
-
-              <div className="relative flex items-center py-1">
-                <div className="flex-1 border-t border-slate-200" />
-                <span className="px-3 text-xs text-slate-400">{copy.orDivider}</span>
-                <div className="flex-1 border-t border-slate-200" />
-              </div>
-
               <form onSubmit={handleEmailSubmit} className="space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#10243A] mb-1.5">
@@ -264,7 +225,7 @@ export function AdminLoginPage({ onNavigate }: AdminLoginPageProps) {
                       autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="badreddineelmassoudi@gmail.com"
+                      placeholder="stesamrise@admin.com"
                       className="w-full ps-10 pe-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
                       dir="ltr"
                     />

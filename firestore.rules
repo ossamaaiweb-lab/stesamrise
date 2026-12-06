@@ -38,7 +38,7 @@ service cloud.firestore {
     }
 
     function isBootstrappedAdmin() {
-      return isVerifiedUser()
+      return isSignedIn()
         && request.auth.token.email != null
         && request.auth.token.email.lower() in ['ossamaaiweb@gmail.com', 'badreddineelmassoudi@gmail.com', 'stesamrise@admin.com'];
     }
