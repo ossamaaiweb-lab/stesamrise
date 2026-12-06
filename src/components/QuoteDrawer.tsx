@@ -81,29 +81,31 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#10243A]/50 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[#10243A]/50 backdrop-blur-xs overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-label={t.quoteDrawer.title}
     >
       <div
-        className={`w-full max-w-lg bg-white h-full shadow-2xl flex flex-col ${
+        className={`w-full max-w-full sm:max-w-lg bg-white h-full shadow-2xl flex flex-col overflow-x-hidden ${
           isRtl ? 'mr-auto' : 'ml-auto'
         }`}
       >
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#10243A]">{t.quoteDrawer.title}</h2>
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+          <h2 className="text-base sm:text-lg font-bold text-[#10243A] truncate">
+            {t.quoteDrawer.title}
+          </h2>
           <button
             type="button"
             onClick={closeDrawer}
-            className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-[#10243A] hover:bg-[#F4F6F8] cursor-pointer"
+            className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-[#10243A] hover:bg-[#F4F6F8] cursor-pointer"
             aria-label={t.quoteDrawer.close}
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-5">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 space-y-5">
           {items.length === 0 ? (
             <div className="text-center py-12 space-y-4">
               <p className="text-base font-semibold text-[#10243A]">{t.quoteDrawer.empty}</p>
@@ -141,10 +143,10 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="font-tech text-xs font-medium text-[#1769AA]">
+                          <p className="font-tech text-xs font-medium text-[#1769AA] truncate min-w-0">
                             {item.reference}
                           </p>
-                          <p className="text-xs font-bold text-[#10243A] tabular-nums" dir="ltr">
+                          <p className="text-xs font-bold text-[#10243A] tabular-nums shrink-0" dir="ltr">
                             {unitPrice > 0
                               ? `${(unitPrice * item.quantity).toFixed(2).replace('.', ',')} ${currency}`
                               : language === 'fr'
@@ -217,7 +219,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                       <button
                         type="button"
                         onClick={() => removeItem(item.productId, item.variant)}
-                        className="p-1.5 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
+                        className="p-1.5 shrink-0 text-slate-400 hover:text-red-600 transition-colors cursor-pointer"
                         aria-label={t.quoteDrawer.remove}
                       >
                         <Trash2 className="w-4 h-4" />
@@ -268,10 +270,10 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-4 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer"
+                  className="w-full py-3.5 px-3 sm:px-4 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer text-center"
                 >
-                  <MessageCircle className="w-5 h-5" />
-                  <span>{t.quoteDrawer.sendViaWhatsapp}</span>
+                  <MessageCircle className="w-5 h-5 shrink-0" />
+                  <span className="leading-snug">{t.quoteDrawer.sendViaWhatsapp}</span>
                 </button>
               </form>
             </>
