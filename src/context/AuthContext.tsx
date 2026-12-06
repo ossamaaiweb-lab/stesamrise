@@ -1,18 +1,15 @@
 import {
-  onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
-  signInWithPopup,
   signOut,
   User,
 } from 'firebase/auth';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { auth, googleAuthProvider } from '../lib/firebase';
-import {
-  ensureInitialFirestoreSeed,
-  resolveAuthorizedAdminProfile,
-} from '../lib/firestoreService';
+import { auth } from '../lib/firebase';
+import { ensureInitialFirestoreSeed } from '../lib/firestoreService';
 import { AdminProfileRecord } from '../shared/catalogTypes';
+
+const ADMIN_TOKEN_STORAGE_KEY = 'samrise_admin_token';
 
 interface AuthContextValue {
   user: User | null;
@@ -28,111 +25,103 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+function buildAdminProfile(email: string): AdminProfileRecord {
+  return {
+    id: 'vercel-admin',
+    uid: 'vercel-admin',
+    email,
+    fullName: email.split('@')[0] || 'Admin',
+    role: 'super_admin',
+    active: true,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<AdminProfileRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState('');
 
-  const hydrateAdminSession = useCallback(async (firebaseUser: User | null) => {
-    if (!firebaseUser) {
-      setUser(null);
+  const restoreSession = useCallback(async () => {
+    const token =
+      typeof window !== 'undefined' ? window.localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) : null;
+    if (!token) {
       setProfile(null);
       setLoading(false);
-      return false;
+      return;
     }
 
     try {
-      const resolved = await resolveAuthorizedAdminProfile(firebaseUser);
-      if (!resolved) {
-        await signOut(auth);
-        setUser(null);
+      const res = await fetch('/api/admin/session', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) {
+        window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
         setProfile(null);
-        setAuthError(
-          'Accès refusé : ce compte ne dispose pas des autorisations administrateur STE SAM RISE.'
-        );
         setLoading(false);
-        return false;
+        return;
       }
-
-      try {
-        await ensureInitialFirestoreSeed(resolved.email);
-      } catch (seedErr) {
-        console.warn('Initial Firestore seed deferred:', seedErr);
-      }
-      setUser(firebaseUser);
-      setProfile(resolved);
+      const data = (await res.json()) as { email?: string };
+      setProfile(buildAdminProfile(data.email || 'admin@stesamrise.ma'));
       setAuthError('');
-      setLoading(false);
-      return true;
-    } catch (err) {
-      console.error('Admin verification error:', err);
-      const detail = err instanceof Error ? err.message : '';
-      setUser(null);
+    } catch {
+      window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
       setProfile(null);
-      setAuthError(
-        detail.includes('Missing or insufficient permissions')
-          ? 'Accès Firestore refusé pour ce compte. Vérifiez que votre e-mail est autorisé.'
-          : 'Impossible de vérifier les autorisations administrateur.'
-      );
+    } finally {
       setLoading(false);
-      return false;
     }
   }, []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
-      void hydrateAdminSession(nextUser);
-    });
-    return () => unsubscribe();
-  }, [hydrateAdminSession]);
+    void restoreSession();
+  }, [restoreSession]);
 
   const loginWithEmail = async (email: string, password: string): Promise<boolean> => {
     setAuthError('');
     try {
-      const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-      return await hydrateAdminSession(cred.user);
-    } catch (err: unknown) {
-      const code = (err as { code?: string })?.code || '';
-      if (code === 'auth/operation-not-allowed') {
-        setAuthError(
-          'La connexion par e-mail/mot de passe n’est pas activée dans Firebase Console.'
-        );
-      } else if (
-        code === 'auth/invalid-credential' ||
-        code === 'auth/wrong-password' ||
-        code === 'auth/user-not-found'
-      ) {
-        setAuthError('E-mail ou mot de passe incorrect.');
-      } else if (code === 'auth/too-many-requests') {
-        setAuthError('Trop de tentatives. Veuillez réessayer dans quelques minutes.');
-      } else {
-        setAuthError(`Échec de la connexion (${code || 'erreur inconnue'}).`);
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim(), password }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        token?: string;
+        email?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.token) {
+        setAuthError(data.error || 'E-mail ou mot de passe incorrect.');
+        return false;
       }
+
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, data.token);
+      }
+
+      // Silently bridge Firebase Auth if matching account exists (non-blocking)
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+        setUser(cred.user);
+        await ensureInitialFirestoreSeed(data.email || email.trim()).catch(() => {});
+      } catch {
+        // Ignore Firebase Auth errors; Vercel session is authoritative
+      }
+
+      setProfile(buildAdminProfile(data.email || email.trim()));
+      setAuthError('');
+      return true;
+    } catch {
+      setAuthError('Impossible de contacter le serveur de connexion Vercel.');
       return false;
     }
   };
 
   const loginWithGoogle = async (): Promise<boolean> => {
-    setAuthError('');
-    try {
-      const cred = await signInWithPopup(auth, googleAuthProvider);
-      return await hydrateAdminSession(cred.user);
-    } catch (err: unknown) {
-      const code = (err as { code?: string })?.code || '';
-      if (code === 'auth/popup-blocked') {
-        setAuthError(
-          'La fenêtre Google a été bloquée par le navigateur. Autorisez les popups ou ouvrez le site dans un nouvel onglet.'
-        );
-      } else if (code === 'auth/unauthorized-domain') {
-        setAuthError(
-          'Ce domaine n’est pas encore autorisé dans Firebase Console → Authentication → Settings → Authorized domains.'
-        );
-      } else if (code !== 'auth/popup-closed-by-user') {
-        setAuthError(`La connexion Google a échoué (${code || 'interrompue'}).`);
-      }
-      return false;
-    }
+    return false;
   };
 
   const requestPasswordReset = async (email: string) => {
@@ -141,7 +130,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = async () => {
-    await signOut(auth);
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+    }
+    try {
+      await signOut(auth);
+    } catch {
+      // Ignore Firebase signOut errors
+    }
     setUser(null);
     setProfile(null);
   };

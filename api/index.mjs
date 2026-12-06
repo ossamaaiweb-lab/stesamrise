@@ -10308,13 +10308,19 @@ function verifyPassword(password, storedHash) {
   return crypto2.timingSafeEqual(expected, actual);
 }
 function hasEnvPasscode() {
-  return Boolean(process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim().length > 0);
+  const pass = process.env.ADMIN_PASSCODE?.trim() || process.env.ADMIN_PASSWORD?.trim();
+  return Boolean(pass && pass.length > 0);
+}
+function verifyAdminEmail(candidateEmail) {
+  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (!envEmail) return true;
+  return candidateEmail.trim().toLowerCase() === envEmail;
 }
 async function isAdminInitialized() {
   return hasEnvPasscode() || Boolean(await serverDb.getAdminHash());
 }
 async function verifyAdminPasscode(candidate) {
-  const envPass = process.env.ADMIN_PASSCODE?.trim();
+  const envPass = process.env.ADMIN_PASSCODE?.trim() || process.env.ADMIN_PASSWORD?.trim();
   if (envPass && envPass.length > 0) {
     const a = Buffer.from(candidate);
     const b = Buffer.from(envPass);
@@ -10325,10 +10331,11 @@ async function verifyAdminPasscode(candidate) {
   if (!storedHash) return false;
   return verifyPassword(candidate, storedHash);
 }
-function issueAdminToken() {
+function issueAdminToken(email) {
   const payload = Buffer.from(
     JSON.stringify({
       role: "admin",
+      email: email || process.env.ADMIN_EMAIL?.trim() || "admin@stesamrise.ma",
       iat: Date.now(),
       exp: Date.now() + TOKEN_TTL_MS,
       nonce: crypto2.randomBytes(8).toString("hex")
@@ -10337,23 +10344,29 @@ function issueAdminToken() {
   const sig = crypto2.createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url");
   return `${payload}.${sig}`;
 }
-function verifyAdminToken(token) {
+function decodeAdminToken(token) {
   const parts = token.split(".");
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return null;
   const [payload, sig] = parts;
-  if (!payload || !sig) return false;
+  if (!payload || !sig) return null;
   const expectedSig = crypto2.createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url");
   const sigBuf = Buffer.from(sig);
   const expBuf = Buffer.from(expectedSig);
   if (sigBuf.length !== expBuf.length || !crypto2.timingSafeEqual(sigBuf, expBuf)) {
-    return false;
+    return null;
   }
   try {
     const decoded = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    return decoded.role === "admin" && typeof decoded.exp === "number" && decoded.exp > Date.now();
+    if (decoded.role === "admin" && typeof decoded.exp === "number" && decoded.exp > Date.now()) {
+      return { role: "super_admin", email: decoded.email || "admin@stesamrise.ma" };
+    }
+    return null;
   } catch {
-    return false;
+    return null;
   }
+}
+function verifyAdminToken(token) {
+  return decodeAdminToken(token) !== null;
 }
 function requireAdminAuth(req, res, next) {
   const authHeader = req.headers.authorization || "";
@@ -10452,17 +10465,34 @@ adminRouter.post(
   "/login",
   asyncHandler(async (req, res) => {
     if (!await isAdminInitialized()) {
-      res.status(400).json({ error: "Admin passcode is not configured yet." });
+      res.status(400).json({ error: "Admin credentials are not configured in Vercel environment variables." });
       return;
     }
     const body = req.body ?? {};
-    const passcode = sanitizeString(body.passcode, 128);
-    if (!passcode || !await verifyAdminPasscode(passcode)) {
-      res.status(401).json({ error: "Invalid admin passcode." });
+    const email = sanitizeString(body.email, 160);
+    const passcode = sanitizeString(body.password ?? body.passcode, 128);
+    if (!email || !verifyAdminEmail(email) || !passcode || !await verifyAdminPasscode(passcode)) {
+      res.status(401).json({ error: "E-mail ou mot de passe administrateur incorrect." });
       return;
     }
-    const token = issueAdminToken();
-    res.json({ token });
+    const token = issueAdminToken(email);
+    res.json({ token, email, role: "super_admin" });
+  })
+);
+adminRouter.get(
+  "/session",
+  asyncHandler(async (req, res) => {
+    const authHeader = req.headers.authorization || "";
+    if (!authHeader.startsWith("Bearer ")) {
+      res.status(401).json({ error: "Missing session token." });
+      return;
+    }
+    const decoded = decodeAdminToken(authHeader.slice(7).trim());
+    if (!decoded) {
+      res.status(401).json({ error: "Invalid or expired session token." });
+      return;
+    }
+    res.json({ email: decoded.email, role: decoded.role });
   })
 );
 adminRouter.get(

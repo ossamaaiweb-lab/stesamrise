@@ -2,11 +2,13 @@ import { Request, Response, Router } from 'express';
 import { InquiryStatus, QuoteStatus, SchematicType } from '../../shared/catalogTypes.ts';
 import { asyncHandler } from '../asyncHandler.ts';
 import {
+  decodeAdminToken,
   hasEnvPasscode,
   hashPassword,
   isAdminInitialized,
   issueAdminToken,
   requireAdminAuth,
+  verifyAdminEmail,
   verifyAdminPasscode,
 } from '../auth.ts';
 import { serverDb } from '../database.ts';
@@ -80,17 +82,35 @@ adminRouter.post(
   '/login',
   asyncHandler(async (req: Request, res: Response) => {
     if (!(await isAdminInitialized())) {
-      res.status(400).json({ error: 'Admin passcode is not configured yet.' });
+      res.status(400).json({ error: 'Admin credentials are not configured in Vercel environment variables.' });
       return;
     }
     const body = (req.body ?? {}) as Record<string, unknown>;
-    const passcode = sanitizeString(body.passcode, 128);
-    if (!passcode || !(await verifyAdminPasscode(passcode))) {
-      res.status(401).json({ error: 'Invalid admin passcode.' });
+    const email = sanitizeString(body.email, 160);
+    const passcode = sanitizeString(body.password ?? body.passcode, 128);
+    if (!email || !verifyAdminEmail(email) || !passcode || !(await verifyAdminPasscode(passcode))) {
+      res.status(401).json({ error: 'E-mail ou mot de passe administrateur incorrect.' });
       return;
     }
-    const token = issueAdminToken();
-    res.json({ token });
+    const token = issueAdminToken(email);
+    res.json({ token, email, role: 'super_admin' });
+  })
+);
+
+adminRouter.get(
+  '/session',
+  asyncHandler(async (req: Request, res: Response) => {
+    const authHeader = req.headers.authorization || '';
+    if (!authHeader.startsWith('Bearer ')) {
+      res.status(401).json({ error: 'Missing session token.' });
+      return;
+    }
+    const decoded = decodeAdminToken(authHeader.slice(7).trim());
+    if (!decoded) {
+      res.status(401).json({ error: 'Invalid or expired session token.' });
+      return;
+    }
+    res.json({ email: decoded.email, role: decoded.role });
   })
 );
 

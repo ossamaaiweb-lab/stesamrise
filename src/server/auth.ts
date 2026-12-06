@@ -27,7 +27,14 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 }
 
 export function hasEnvPasscode(): boolean {
-  return Boolean(process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim().length > 0);
+  const pass = process.env.ADMIN_PASSCODE?.trim() || process.env.ADMIN_PASSWORD?.trim();
+  return Boolean(pass && pass.length > 0);
+}
+
+export function verifyAdminEmail(candidateEmail: string): boolean {
+  const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (!envEmail) return true;
+  return candidateEmail.trim().toLowerCase() === envEmail;
 }
 
 export async function isAdminInitialized(): Promise<boolean> {
@@ -35,7 +42,7 @@ export async function isAdminInitialized(): Promise<boolean> {
 }
 
 export async function verifyAdminPasscode(candidate: string): Promise<boolean> {
-  const envPass = process.env.ADMIN_PASSCODE?.trim();
+  const envPass = process.env.ADMIN_PASSCODE?.trim() || process.env.ADMIN_PASSWORD?.trim();
   if (envPass && envPass.length > 0) {
     const a = Buffer.from(candidate);
     const b = Buffer.from(envPass);
@@ -47,10 +54,11 @@ export async function verifyAdminPasscode(candidate: string): Promise<boolean> {
   return verifyPassword(candidate, storedHash);
 }
 
-export function issueAdminToken(): string {
+export function issueAdminToken(email?: string): string {
   const payload = Buffer.from(
     JSON.stringify({
       role: 'admin',
+      email: email || process.env.ADMIN_EMAIL?.trim() || 'admin@stesamrise.ma',
       iat: Date.now(),
       exp: Date.now() + TOKEN_TTL_MS,
       nonce: crypto.randomBytes(8).toString('hex'),
@@ -60,11 +68,11 @@ export function issueAdminToken(): string {
   return `${payload}.${sig}`;
 }
 
-export function verifyAdminToken(token: string): boolean {
+export function decodeAdminToken(token: string): { role: string; email: string } | null {
   const parts = token.split('.');
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return null;
   const [payload, sig] = parts;
-  if (!payload || !sig) return false;
+  if (!payload || !sig) return null;
 
   const expectedSig = crypto
     .createHmac('sha256', SESSION_SECRET)
@@ -73,18 +81,26 @@ export function verifyAdminToken(token: string): boolean {
   const sigBuf = Buffer.from(sig);
   const expBuf = Buffer.from(expectedSig);
   if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
-    return false;
+    return null;
   }
 
   try {
     const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as {
       role?: string;
+      email?: string;
       exp?: number;
     };
-    return decoded.role === 'admin' && typeof decoded.exp === 'number' && decoded.exp > Date.now();
+    if (decoded.role === 'admin' && typeof decoded.exp === 'number' && decoded.exp > Date.now()) {
+      return { role: 'super_admin', email: decoded.email || 'admin@stesamrise.ma' };
+    }
+    return null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export function verifyAdminToken(token: string): boolean {
+  return decodeAdminToken(token) !== null;
 }
 
 export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
