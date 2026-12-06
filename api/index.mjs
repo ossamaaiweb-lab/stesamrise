@@ -401,6 +401,46 @@ var SEED_BRANDS = [
     statusLabel: { fr: "Emplacement logo modifiable", ar: "\u0634\u0639\u0627\u0631 \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0639\u062F\u064A\u0644" },
     displayOrder: 6,
     published: true
+  },
+  {
+    "id": "brand-best-mark",
+    "code": "BEST-MARK",
+    "name": {
+      "fr": "Best Mark",
+      "ar": "\u0628\u064A\u0633\u062A \u0645\u0627\u0631\u0643 (Best Mark)"
+    },
+    "sector": "lighting",
+    "description": {
+      "fr": "Fabricant de solutions d'\xE9clairage LED architectural, appliques modernes, transformateurs et quincaillerie technique.",
+      "ar": "\u0639\u0644\u0627\u0645\u0629 \u0645\u062A\u062E\u0635\u0635\u0629 \u0641\u064A \u062D\u0644\u0648\u0644 \u0627\u0644\u0625\u0636\u0627\u0621\u0629 \u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064A\u0629 LED\u060C \u0627\u0644\u0645\u0635\u0627\u0628\u064A\u062D \u0627\u0644\u0639\u0635\u0631\u064A\u0629\u060C \u0627\u0644\u0645\u062D\u0648\u0644\u0627\u062A \u0648\u0627\u0644\u0633\u0644\u0627\u0644\u0645 \u0627\u0644\u0645\u0647\u0646\u064A\u0629."
+    },
+    "logoUrl": "",
+    "statusLabel": {
+      "fr": "Partenaire Officiel",
+      "ar": "\u0634\u0631\u064A\u0643 \u0631\u0633\u0645\u064A"
+    },
+    "displayOrder": 7,
+    "published": true
+  },
+  {
+    "id": "brand-sanilum",
+    "code": "SANILUM",
+    "name": {
+      "fr": "SANILUM",
+      "ar": "\u0633\u0627\u0646\u064A\u0644\u0648\u0645 (SANILUM)"
+    },
+    "sector": "lighting",
+    "description": {
+      "fr": "\xC9clairage ext\xE9rieur et bornes de jardin robustes en finition moderne.",
+      "ar": "\u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A\u0629 \u0648\u0623\u0639\u0645\u062F\u0629 \u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0648\u0645\u062A\u0627\u0646\u0629 \u0639\u0627\u0644\u064A\u0629."
+    },
+    "logoUrl": "",
+    "statusLabel": {
+      "fr": "Partenaire Officiel",
+      "ar": "\u0634\u0631\u064A\u0643 \u0631\u0633\u0645\u064A"
+    },
+    "displayOrder": 8,
+    "published": true
   }
 ];
 var SEED_PRODUCTS = [
@@ -1023,6 +1063,8677 @@ var SEED_PRODUCTS = [
       { label: { fr: "Usage", ar: "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645" }, value: { fr: "Ext\xE9rieur, d\xE9p\xF4ts et parkings", ar: "\u062E\u0627\u0631\u062C\u064A\u060C \u0645\u0633\u062A\u0648\u062F\u0639\u0627\u062A \u0648\u0645\u0648\u0627\u0642\u0641" } }
     ],
     relatedIds: ["prod-15", "prod-9", "prod-5"]
+  },
+  // === IMPORTED CATALOG PRODUCTS ===
+  {
+    "id": "prod-20352-sn",
+    "slug": "applique-murale-exterieure-inox-sn-20352-sn",
+    "reference": "20352-SN",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Ext\xE9rieure Inox (SN)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 (SN)"
+    },
+    "shortDescription": {
+      "fr": "Applique murale ext\xE9rieure cylindrique en acier inoxydable avec lamelles.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0645\u0639 \u062D\u0644\u0642\u0627\u062A."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale ext\xE9rieure robuste en inox bross\xE9 (SN) avec diffuseur \xE0 lamelles anti-\xE9blouissement id\xE9ale pour fa\xE7ades et jardins.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0645\u062A\u064A\u0646 \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u0635\u0642\u0648\u0644 \u0645\u0639 \u062D\u0644\u0642\u0627\u062A \u062D\u062C\u0628 \u0627\u0644\u062A\u0648\u0647\u062C \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_56.jpg",
+    "galleryImages": [
+      "/assets/products/img_56.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 159,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Inox (SN)",
+          "ar": "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "10 pi\xE8ces",
+          "ar": "10 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Ext\xE9rieure Inox 20352-SN | \xC9clairage Fa\xE7ade",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0633\u062A\u0627\u0646\u0644\u0633 20352-SN | \u0625\u0646\u0627\u0631\u0629 \u0627\u0644\u0648\u0627\u062C\u0647\u0627\u062A"
+    },
+    "seoDescription": {
+      "fr": "Applique murale ext\xE9rieure 20352-SN en acier inoxydable r\xE9sistante aux intemp\xE9ries \xE0 159 DH.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A 20352-SN \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0639\u0648\u0627\u0645\u0644 \u0627\u0644\u062C\u0648\u064A\u0629 \u0628\u0640 159 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-cg80022-3-fgd",
+    "slug": "suspension-moderne-anneau-croissant-dore-cristal-cg80022-3-fgd",
+    "reference": "CG80022/3-FGD",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Moderne Anneau Croissant Dor\xE9 & Cristal",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0647\u0644\u0627\u0644 \u0648\u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED design anneau croissant dor\xE9 et sph\xE8re en cristal bulles.",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u0639\u0635\u0631\u064A\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u062D\u0644\u0642\u0629 \u0630\u0647\u0628\u064A\u0629 \u0648\u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u0636\u064A\u0626\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu contemporain finition or brillant associant un arc LED lumineux et une boule en cristal \xE0 bulles pour salon ou chambre.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0641\u0627\u062E\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u062A\u062C\u0645\u0639 \u0628\u064A\u0646 \u0642\u0648\u0633 \u0645\u0636\u064A\u0621 \u0648\u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u0632\u062E\u0631\u0641\u0629 \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0635\u0627\u0644\u0648\u0646\u0627\u062A \u0648\u063A\u0631\u0641 \u0627\u0644\u0646\u0648\u0645."
+    },
+    "image": "/assets/products/img_57.jpg",
+    "galleryImages": [
+      "/assets/products/img_57.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 280,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Cristal",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "1 pi\xE8ce",
+          "ar": "1 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Anneau Dor\xE9 & Cristal CG80022/3-FGD",
+      "ar": "\u062B\u0631\u064A\u0627 \u0630\u0647\u0628\u064A\u0629 \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644 CG80022/3-FGD"
+    },
+    "seoDescription": {
+      "fr": "Suspension moderne CG80022/3-FGD dor\xE9e avec sph\xE8re cristal bulles pour une d\xE9coration raffin\xE9e.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 CG80022/3-FGD \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0648\u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0644\u062F\u064A\u0643\u0648\u0631 \u0631\u0627\u0642\u064A."
+    }
+  },
+  {
+    "id": "prod-prof-1614-1-3m",
+    "slug": "profile-aluminium-led-dore-1614-1-3-metres-prof-1614-1-3m",
+    "reference": "PROF-1614-1-3M",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Profil\xE9 Aluminium LED Dor\xE9 1614-1 (3 M\xE8tres)",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0644\u064A\u062F LED \u0630\u0647\u0628\u064A 1614-1 (3 \u0623\u0645\u062A\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Profil\xE9 aluminium gold 1614-1 pour ruban LED barre de 3 m\xE8tres.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0630\u0647\u0628\u064A 1614-1 \u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u0644\u064A\u062F \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631."
+    },
+    "detailedDescription": {
+      "fr": "Profil\xE9 en aluminium anodis\xE9 dor\xE9 mod\xE8le 1614-1 avec diffuseur opale assurant une lumi\xE8re homog\xE8ne et une excellente dissipation thermique.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0630\u0647\u0628\u064A \u0645\u0648\u062F\u064A\u0644 1614-1 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0646\u0627\u0634\u0631 \u0644\u0644\u0636\u0648\u0621 \u0644\u062A\u0648\u0632\u064A\u0639 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0625\u0636\u0627\u0621\u0629 \u0648\u062A\u0628\u0631\u064A\u062F \u0634\u0631\u064A\u0637 \u0627\u0644\u0644\u064A\u062F."
+    },
+    "image": "/assets/products/img_58.jpg",
+    "galleryImages": [
+      "/assets/products/img_58.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Or (Gold)",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Longueur",
+          "ar": "\u0627\u0644\u0637\u0648\u0644"
+        },
+        "value": {
+          "fr": "3 m\xE8tres",
+          "ar": "3 \u0623\u0645\u062A\u0627\u0631"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Profil\xE9 LED Aluminium Gold 1614-1 / 3M",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u0630\u0647\u0628\u064A 1614-1 / 3M"
+    },
+    "seoDescription": {
+      "fr": "Profil\xE9 LED en aluminium dor\xE9 1614-1 longueur 3m avec diffuseur opale pour ruban LED.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u0630\u0647\u0628\u064A 1614-1 \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0646\u0627\u0634\u0631 \u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u0644\u064A\u062F."
+    }
+  },
+  {
+    "id": "prod-20121-2-1-00-bk",
+    "slug": "borne-exterieure-jardin-cylindrique-1-00m-noire-20121-2-1-00-bk",
+    "reference": "20121-2-1.00-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Cylindrique 1.00m Noire",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 1.00 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure de jardin hauteur 1 m\xE8tre finition noire.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1 \u0645\u062A\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F."
+    },
+    "detailedDescription": {
+      "fr": "Potelet lumineux cylindrique hauteur 1.00m en m\xE9tal noir avec diffuseur blanc opalin id\xE9al pour all\xE9es jardins et terrasses.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1.00 \u0645\u062A\u0631 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0631\u0623\u0633 \u0623\u0628\u064A\u0636 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0645\u0645\u0631\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_59.jpg",
+    "galleryImages": [
+      "/assets/products/img_59.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 230,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "1.00M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "1.00 m",
+          "ar": "1.00 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin 1.00m Noire 20121-2(1,00)-BK",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062D\u062F\u064A\u0642\u0629 1.00\u0645 \u0623\u0633\u0648\u062F 20121-2(1,00)-BK"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20121-2(1,00)-BK hauteur 1m noire robuste \xE0 230 DH.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20121-2(1,00)-BK \u0628\u0627\u0631\u062A\u0641\u0627\u0639 \u0645\u062A\u0631 \u0648\u0627\u062D\u062F \u0628\u0640 230 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-qd-6-bk-pvc",
+    "slug": "support-spot-encastrable-carre-pvc-noir-qd-6-bk-pvc",
+    "reference": "QD-6-BK-PVC",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Carr\xE9 PVC Noir",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 PVC \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Support spot carr\xE9 orientable en PVC noir mat.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable carr\xE9 QD-6 en PVC noir l\xE9ger anti-corrosion avec anneau orientable et clips de fixation.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 QD-6 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u062E\u0641\u064A\u0641 \u0648\u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0631\u0637\u0648\u0628\u0629 \u0645\u0639 \u062D\u0644\u0642\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647."
+    },
+    "image": "/assets/products/img_60.jpg",
+    "galleryImages": [
+      "/assets/products/img_60.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Carr\xE9 PVC Noir QD-6",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 PVC \u0623\u0633\u0648\u062F QD-6"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable carr\xE9 QD-6 en PVC noir \xE9conomique et pratique pour faux plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 QD-6 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0639\u0645\u0644\u064A \u0648\u0627\u0642\u062A\u0635\u0627\u062F\u064A \u0644\u0644\u0623\u0633\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0642\u0629."
+    }
+  },
+  {
+    "id": "prod-b1-wh",
+    "slug": "lampe-de-table-sculpturale-platre-blanche-b1-wh",
+    "reference": "B1-WH",
+    "categoryId": "lampes-bureau-table",
+    "brandId": "brand-best-mark",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lampe de Table Sculpturale Pl\xE2tre Blanche",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A \u0645\u0646 \u0627\u0644\u062C\u0628\u0633 \u0627\u0644\u0623\u0628\u064A\u0636 \u0648\u0627\u0644\u0632\u062C\u0627\u062C"
+    },
+    "shortDescription": {
+      "fr": "Lampe sculpturale artisanale en pl\xE2tre blanc et globe verre G9.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A \u0628\u0642\u0627\u0639\u062F\u0629 \u062C\u0628\u0633 \u0623\u0628\u064A\u0636 \u0648\u0643\u0631\u0629 \u0632\u062C\u0627\u062C\u064A\u0629 G9."
+    },
+    "detailedDescription": {
+      "fr": "Lampe d\xE9corative Best Mark B1-WH fabriqu\xE9e en pl\xE2tre textur\xE9 blanc et diffuseur sph\xE9rique G9 cr\xE9ant une lumi\xE8re douce et apaisante.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062F\u064A\u0643\u0648\u0631 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 B1-WH \u0645\u0635\u0646\u0648\u0639 \u0645\u0646 \u0627\u0644\u062C\u0628\u0633 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0645\u0639 \u0643\u0631\u0629 \u0632\u062C\u0627\u062C\u064A\u0629 \u0644\u0625\u0636\u0627\u0621\u0629 \u0647\u0627\u062F\u0626\u0629 \u0648\u0646\u0627\u0639\u0645\u0629."
+    },
+    "image": "/assets/products/img_61.jpg",
+    "galleryImages": [
+      "/assets/products/img_61.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 235,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Pl\xE2tre (Bourdonel)",
+          "ar": "\u062C\u0628\u0633 \u0641\u0646\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "G9",
+          "ar": "G9"
+        }
+      },
+      {
+        "label": {
+          "fr": "Dimensions",
+          "ar": "\u0627\u0644\u0623\u0628\u0639\u0627\u062F"
+        },
+        "value": {
+          "fr": "18\xD712\xD716 cm",
+          "ar": "18\xD712\xD716 \u0633\u0645"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lampe Sculpturale Pl\xE2tre Blanche B1-WH | Best Mark",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A \u0623\u0628\u064A\u0636 B1-WH | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Lampe sculpturale Best Mark B1-WH en pl\xE2tre blanc pour salon chambre ou entr\xE9e.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A B1-WH \u0645\u0646 Best Mark \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u063A\u0631\u0641\u0629 \u0627\u0644\u0646\u0648\u0645."
+    }
+  },
+  {
+    "id": "prod-mx-5066-6000k-bk",
+    "slug": "applique-murale-up-down-led-ip65-noire-6000k-mx-5066-6000k-bk",
+    "reference": "MX-5066/6000K-BK",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Up & Down LED IP65 Noire 6000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0645\u0632\u062F\u0648\u062C \u0627\u0644\u0625\u0636\u0627\u0621\u0629 LED IP65 \u0623\u0633\u0648\u062F 6000K"
+    },
+    "shortDescription": {
+      "fr": "Applique murale moderne double faisceau Up & Down noire lumi\xE8re froide 6000K IP65.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0628\u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644 \u0623\u0633\u0648\u062F \u0623\u0628\u064A\u0636 \u0628\u0627\u0631\u062F 6000K \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale LED 3\xD73W \xE9tanche IP65 finition noire diffusant un faisceau lumineux blanc froid 6000K haut et bas.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0628\u0642\u0648\u0629 3\xD73 \u0648\u0627\u0637 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u064A\u0648\u0632\u0639 \u0625\u0636\u0627\u0621\u0629 \u0628\u064A\u0636\u0627\u0621 6000K \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644."
+    },
+    "image": "/assets/products/img_62.jpg",
+    "galleryImages": [
+      "/assets/products/img_62.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 199,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "6000K Noir"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "3\xD73W",
+          "ar": "3\xD73 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur lumi\xE8re",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "6000K",
+          "ar": "6000K \u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Protection",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP65",
+          "ar": "IP65"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique LED Up & Down IP65 Noire 6000K MX-5066",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0645\u0632\u062F\u0648\u062C \u0623\u0633\u0648\u062F 6000K MX-5066"
+    },
+    "seoDescription": {
+      "fr": "Applique murale moderne Best Mark MX-5066 noire IP65 6000K pour fa\xE7ade et jardin.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 MX-5066 \u0623\u0633\u0648\u062F IP65 6000K \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    }
+  },
+  {
+    "id": "prod-dp-24v-6-25a-150w",
+    "slug": "transformateur-led-slim-24v-6-25a-150w-dp-24v-6-25a-150w",
+    "reference": "DP-24V-6.25A-150W",
+    "categoryId": "materiel-electrique",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Transformateur LED Slim 24V 6.25A 150W",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED \u0633\u0644\u064A\u0645 24 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631 150 \u0648\u0627\u0637"
+    },
+    "shortDescription": {
+      "fr": "Alimentation LED ventil\xE9e 24V DC 6.25A 150W format slim.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A LED \u0645\u0647\u0648\u0649 24 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631 150 \u0648\u0627\u0637."
+    },
+    "detailedDescription": {
+      "fr": "Transformateur Best Mark DP-150W-24V entr\xE9e 100-240V sortie 24V 6.25A 150W bo\xEEtier perfor\xE9 pour refroidissement optimal.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 DP-150W-24V \u062F\u062E\u0644 100-240 \u0641\u0648\u0644\u062A \u0648\u062E\u0631\u062C 24 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631 150 \u0648\u0627\u0637 \u0645\u0639 \u062A\u0647\u0648\u064A\u0629 \u0645\u0645\u062A\u0627\u0632\u0629."
+    },
+    "image": "/assets/products/img_63.jpg",
+    "galleryImages": [
+      "/assets/products/img_63.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "150W 24V"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u062F\u0631\u0629"
+        },
+        "value": {
+          "fr": "150W",
+          "ar": "150 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Sortie",
+          "ar": "\u0627\u0644\u062E\u0631\u062C"
+        },
+        "value": {
+          "fr": "24V 6.25A",
+          "ar": "24 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "150 pi\xE8ces",
+          "ar": "150 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Transformateur LED 24V 150W | Best Mark",
+      "ar": "\u0645\u062D\u0648\u0644 LED 24 \u0641\u0648\u0644\u062A 150 \u0648\u0627\u0637 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Alimentation LED 24V 6.25A 150W Best Mark haute performance pour rubans et n\xE9ons 24V.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED 24 \u0641\u0648\u0644\u062A 150 \u0648\u0627\u0637 \u0645\u0646 Best Mark \u0644\u0634\u0631\u0627\u0626\u0637 \u0627\u0644\u0644\u064A\u062F \u0648\u0627\u0644\u0646\u064A\u0648\u0646 24 \u0641\u0648\u0644\u062A."
+    }
+  },
+  {
+    "id": "prod-0232-bk",
+    "slug": "suspension-porcelaine-texturee-noire-e27-0232-bk",
+    "reference": "0232/BK",
+    "categoryId": "suspensions-modernes",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Porcelaine Textur\xE9e Noire E27",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0645\u0632\u062E\u0631\u0641 \u0623\u0633\u0648\u062F E27"
+    },
+    "shortDescription": {
+      "fr": "Suspension moderne en porcelaine textur\xE9e noire douille E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu Best Mark 0232/BK en porcelaine au fini textur\xE9 organique noir offrant une ambiance chaleureuse.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0232/BK \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u062A\u0634\u0637\u064A\u0628 \u0645\u0632\u062E\u0631\u0641 \u0637\u0628\u064A\u0639\u064A \u064A\u0645\u0646\u062D \u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 \u0648\u0623\u0646\u064A\u0642\u0629."
+    },
+    "image": "/assets/products/img_64.jpg",
+    "galleryImages": [
+      "/assets/products/img_64.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 299,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Porcelaine",
+          "ar": "\u0628\u0648\u0631\u0633\u0644\u064A\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark",
+          "ar": "Best Mark"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Porcelaine Noire 0232/BK | Best Mark",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0623\u0633\u0648\u062F 0232/BK | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Suspension design Best Mark 0232/BK en porcelaine textur\xE9e noire id\xE9ale pour cuisine et salle \xE0 manger.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0232/BK \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0644\u0644\u0645\u0637\u0628\u062E \u0648\u0645\u0627\u0626\u062F\u0629 \u0627\u0644\u0637\u0639\u0627\u0645."
+    }
+  },
+  {
+    "id": "prod-20353-0-45-bk",
+    "slug": "borne-exterieure-jardin-lamelles-0-45m-noire-20353-0-45-bk",
+    "reference": "20353-0.45-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Lamelles 0.45m Noire",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0628\u062D\u0644\u0642\u0627\u062A 0.45 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure de jardin \xE0 lamelles 45 cm finition noire.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u062D\u0644\u0642\u0627\u062A \u062D\u062C\u0628 \u0627\u0644\u062A\u0648\u0647\u062C 45 \u0633\u0645 \u0623\u0633\u0648\u062F."
+    },
+    "detailedDescription": {
+      "fr": "Potelet d'\xE9clairage ext\xE9rieur hauteur 0.45m en m\xE9tal noir avec diffuseur \xE0 lamelles id\xE9al pour balisage de jardin.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 0.45 \u0645\u062A\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0639 \u062D\u0644\u0642\u0627\u062A \u0645\u0639\u062F\u0646\u064A\u0629 \u0645\u062B\u0627\u0644\u064A \u0644\u0625\u0636\u0627\u0621\u0629 \u0645\u0645\u0631\u0627\u062A \u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_65.jpg",
+    "galleryImages": [
+      "/assets/products/img_65.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 199,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "0.45M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "0.45 m",
+          "ar": "0.45 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin 0.45m Noire 20353-(0,45)-BK",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 0.45\u0645 \u0623\u0633\u0648\u062F 20353-(0,45)-BK"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20353-(0,45)-BK hauteur 0.45m noire \xE0 199 DH.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20353-(0,45)-BK \u0628\u0627\u0631\u062A\u0641\u0627\u0639 45 \u0633\u0645 \u0628\u0640 199 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-0229-wh",
+    "slug": "suspension-porcelaine-texturee-blanche-cloche-e27-0229-wh",
+    "reference": "0229/WH",
+    "categoryId": "suspensions-modernes",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Porcelaine Textur\xE9e Blanche Cloche E27",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0645\u0632\u062E\u0631\u0641 \u0623\u0628\u064A\u0636 \u0634\u0643\u0644 \u062C\u0631\u0633 E27"
+    },
+    "shortDescription": {
+      "fr": "Suspension haute en porcelaine textur\xE9e blanche douille E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0627\u0644\u0623\u0628\u064A\u0636 \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu Best Mark 0229/WH en porcelaine blanche textur\xE9e forme cloche allong\xE9e id\xE9ale pour \xEElot ou caf\xE9.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0229/WH \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u062A\u0635\u0645\u064A\u0645 \u0623\u0646\u064A\u0642 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0645\u0637\u0627\u0628\u062E \u0648\u0627\u0644\u0645\u0642\u0627\u0647\u064A."
+    },
+    "image": "/assets/products/img_66.jpg",
+    "galleryImages": [
+      "/assets/products/img_66.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 359,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Porcelaine",
+          "ar": "\u0628\u0648\u0631\u0633\u0644\u064A\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark",
+          "ar": "Best Mark"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Porcelaine Blanche 0229/WH | Best Mark",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0623\u0628\u064A\u0636 0229/WH | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Suspension Best Mark 0229/WH en porcelaine textur\xE9e blanche \xE9l\xE9gante et durable \xE0 359 DH.",
+      "ar": "\u062B\u0631\u064A\u0627 Best Mark \u0645\u0648\u062F\u064A\u0644 0229/WH \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u0640 359 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-20111-bk",
+    "slug": "piquet-jardin-exterieur-noir-mat-20111-bk",
+    "reference": "20111-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Piquet Jardin Ext\xE9rieur Noir Mat",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+    },
+    "shortDescription": {
+      "fr": "Borne piquet de jardin \xE0 planter finition noire et diffuseur blanc.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062D\u062F\u064A\u0642\u0629 \u0628\u063A\u0631\u0633 \u0623\u0631\u0636\u064A \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0631\u0623\u0633 \u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Piquet d'\xE9clairage ext\xE9rieur biseaut\xE9 en m\xE9tal noir avec diffuseur cylindrique opalin facile \xE0 planter en terre.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u063A\u0631\u0633 \u0641\u064A \u0627\u0644\u062A\u0631\u0628\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u063A\u0637\u0627\u0621 \u0625\u0636\u0627\u0621\u0629 \u0623\u0628\u064A\u0636 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_67.jpg",
+    "galleryImages": [
+      "/assets/products/img_67.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 120,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Installation",
+          "ar": "\u0627\u0644\u062A\u0631\u0643\u064A\u0628"
+        },
+        "value": {
+          "fr": "\xC0 piquer",
+          "ar": "\u063A\u0631\u0633 \u0623\u0631\u0636\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "15 pi\xE8ces",
+          "ar": "15 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Piquet Jardin Noir 20111-BK | \xC9clairage Ext\xE9rieur",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u062D\u062F\u0627\u0626\u0642 \u0623\u0633\u0648\u062F 20111-BK | \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A\u0629"
+    },
+    "seoDescription": {
+      "fr": "Piquet de jardin 20111-BK noir pratique et r\xE9sistant pour \xE9clairage ext\xE9rieur \xE0 120 DH.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u0644\u0644\u062D\u062F\u0627\u0626\u0642 20111-BK \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u0640 120 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-qd-7-bk-pvc",
+    "slug": "support-spot-encastrable-double-carre-pvc-noir-qd-7-bk-pvc",
+    "reference": "QD-7-BK-PVC",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Double Carr\xE9 PVC Noir",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A \u0645\u0631\u0628\u0639 PVC \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Support spot double orientable en PVC noir mat.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rectangulaire 2 t\xEAtes QD-7 en PVC noir l\xE9ger et r\xE9sistant pour faux plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0633\u062A\u0637\u064A\u0644 \u0628\u0641\u062A\u062D\u062A\u064A\u0646 QD-7 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u062A\u064A\u0646 \u0648\u0627\u0644\u062E\u0641\u064A\u0641 \u0644\u0644\u0623\u0633\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0642\u0629."
+    },
+    "image": "/assets/products/img_68.jpg",
+    "galleryImages": [
+      "/assets/products/img_68.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2 T\xEAtes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "50 pi\xE8ces",
+          "ar": "50 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Double PVC Noir QD-7",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A PVC \u0623\u0633\u0648\u062F QD-7"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable double QD-7 en PVC noir design moderne et \xE9conomique.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A QD-7 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0648\u0627\u0642\u062A\u0635\u0627\u062F\u064A."
+    }
+  },
+  {
+    "id": "prod-20121-2-1-00-sn",
+    "slug": "borne-exterieure-jardin-cylindrique-1-00m-inox-sn-20121-2-1-00-sn",
+    "reference": "20121-2-1.00-SN",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Cylindrique 1.00m Inox (SN)",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 1.00 \u0645\u062A\u0631 \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure de jardin hauteur 1 m\xE8tre en acier inoxydable.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1 \u0645\u062A\u0631 \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644."
+    },
+    "detailedDescription": {
+      "fr": "Potelet lumineux cylindrique hauteur 1.00m en inox bross\xE9 (SN) avec diffuseur blanc r\xE9sistant \xE0 la rouille.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1.00 \u0645\u062A\u0631 \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u0635\u0642\u0648\u0644 \u0627\u0644\u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0635\u062F\u0623."
+    },
+    "image": "/assets/products/img_69.jpg",
+    "galleryImages": [
+      "/assets/products/img_69.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "1.00M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "1.00 m",
+          "ar": "1.00 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Inox (SN)",
+          "ar": "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin 1.00m Inox 20121-2(1,00)-SN",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062D\u062F\u064A\u0642\u0629 1.00\u0645 \u0633\u062A\u0627\u0646\u0644\u0633 20121-2(1,00)-SN"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20121-2(1,00)-SN en inox hauteur 1m pour all\xE9es et espaces verts.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20121-2(1,00)-SN \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 \u0645\u062A\u0631 \u0648\u0627\u062D\u062F."
+    }
+  },
+  {
+    "id": "prod-q007",
+    "slug": "lampe-de-table-classique-abat-jour-dore-3-couleurs-q007",
+    "reference": "Q007",
+    "categoryId": "lampes-bureau-table",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lampe de Table Classique Abat-Jour Dor\xE9 (3 Couleurs)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0628\u062D\u0627\u0641\u0629 \u0630\u0647\u0628\u064A\u0629 (3 \u0623\u0644\u0648\u0627\u0646)"
+    },
+    "shortDescription": {
+      "fr": "Lampe de chevet \xE9l\xE9gante avec abat-jour bordure dor\xE9e disponible en 3 coloris.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0623\u0646\u064A\u0642 \u0628\u063A\u0637\u0627\u0621 \u0642\u0645\u0627\u0634\u064A \u0648\u062D\u0627\u0641\u0629 \u0630\u0647\u0628\u064A\u0629 \u0645\u062A\u0648\u0641\u0631 \u0628\u0640 3 \u0623\u0644\u0648\u0627\u0646."
+    },
+    "detailedDescription": {
+      "fr": "Lampe de table d\xE9corative Q007 \xE0 pied conique et abat-jour tissu liser\xE9 dor\xE9 id\xE9ale pour table de nuit ou bureau.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u062A\u0632\u064A\u064A\u0646\u064A Q007 \u0628\u0642\u0627\u0639\u062F\u0629 \u0623\u0646\u064A\u0642\u0629 \u0648\u063A\u0637\u0627\u0621 \u0642\u0645\u0627\u0634\u064A \u0645\u0632\u064A\u0646 \u0628\u062D\u0627\u0641\u0629 \u0630\u0647\u0628\u064A\u0629 \u0645\u062B\u0627\u0644\u064A \u0644\u063A\u0631\u0641 \u0627\u0644\u0646\u0648\u0645 \u0648\u0627\u0644\u0635\u0627\u0644\u0648\u0646\u0627\u062A."
+    },
+    "image": "/assets/products/img_70.jpg",
+    "galleryImages": [
+      "/assets/products/img_70.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 150,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Marron",
+      "Dor\xE9",
+      "Noir"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleurs",
+          "ar": "\u0627\u0644\u0623\u0644\u0648\u0627\u0646"
+        },
+        "value": {
+          "fr": "Marron, Dor\xE9, Noir",
+          "ar": "\u0628\u0646\u064A\u060C \u0630\u0647\u0628\u064A\u060C \u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "12 pi\xE8ces",
+          "ar": "12 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lampe de Table Q007 | Marron, Dor\xE9 & Noir",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 Q007 | \u0628\u0646\u064A\u060C \u0630\u0647\u0628\u064A \u0648\u0623\u0633\u0648\u062F"
+    },
+    "seoDescription": {
+      "fr": "Lampe de table Q007 \xE9l\xE9gante avec finitions dor\xE9es disponible en 3 couleurs \xE0 150 DH.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0623\u0646\u064A\u0642 Q007 \u0628\u0644\u0645\u0633\u0627\u062A \u0630\u0647\u0628\u064A\u0629 \u0645\u062A\u0648\u0641\u0631 \u0628\u0640 3 \u0623\u0644\u0648\u0627\u0646 \u0628\u0640 150 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-0229-bk",
+    "slug": "suspension-porcelaine-texturee-noire-cloche-e27-0229-bk",
+    "reference": "0229/BK",
+    "categoryId": "suspensions-modernes",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Porcelaine Textur\xE9e Noire Cloche E27",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0645\u0632\u062E\u0631\u0641 \u0623\u0633\u0648\u062F \u0634\u0643\u0644 \u062C\u0631\u0633 E27"
+    },
+    "shortDescription": {
+      "fr": "Suspension haute en porcelaine textur\xE9e noire douille E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu Best Mark 0229/BK en porcelaine noire textur\xE9e forme cloche allong\xE9e id\xE9ale pour d\xE9coration moderne.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0229/BK \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u062A\u0635\u0645\u064A\u0645 \u0631\u0627\u0642\u064A \u0644\u0644\u062F\u064A\u0643\u0648\u0631 \u0627\u0644\u0639\u0635\u0631\u064A."
+    },
+    "image": "/assets/products/img_71.jpg",
+    "galleryImages": [
+      "/assets/products/img_71.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 359,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Porcelaine",
+          "ar": "\u0628\u0648\u0631\u0633\u0644\u064A\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark",
+          "ar": "Best Mark"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Porcelaine Noire 0229/BK | Best Mark",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0623\u0633\u0648\u062F 0229/BK | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Suspension Best Mark 0229/BK en porcelaine textur\xE9e noire design contemporain \xE0 359 DH.",
+      "ar": "\u062B\u0631\u064A\u0627 Best Mark \u0645\u0648\u062F\u064A\u0644 0229/BK \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u0640 359 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-c13-bk-6000k",
+    "slug": "suspension-led-hexagonale-noire-6000k-c13-bk-6000k",
+    "reference": "C13-BK-6000K",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Hexagonale Noire 6000K",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u0633\u062F\u0627\u0633\u064A\u0629 \u0627\u0644\u0634\u0643\u0644 \u0633\u0648\u062F\u0627\u0621 6000K"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED g\xE9om\xE9trique hexagonale noire lumi\xE8re blanche 6000K.",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u0647\u0646\u062F\u0633\u064A\u0629 \u0633\u062F\u0627\u0633\u064A\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0625\u0636\u0627\u0621\u0629 \u0628\u064A\u0636\u0627\u0621 6000K."
+    },
+    "detailedDescription": {
+      "fr": "Lustre suspendu moderne forme hexagone finition noire avec \xE9clairage LED int\xE9gr\xE9 6000K pour bureau salon ou magasin.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0639\u0635\u0631\u064A\u0629 \u0628\u0634\u0643\u0644 \u0633\u062F\u0627\u0633\u064A \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0639 \u0625\u0636\u0627\u0621\u0629 LED \u0645\u062F\u0645\u062C\u0629 6000K \u0644\u0644\u0645\u0643\u0627\u062A\u0628 \u0648\u0627\u0644\u0645\u062D\u0644\u0627\u062A \u0648\u0627\u0644\u0635\u0627\u0644\u0648\u0646\u0627\u062A."
+    },
+    "image": "/assets/products/img_72.jpg",
+    "galleryImages": [
+      "/assets/products/img_72.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "6000K"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Forme",
+          "ar": "\u0627\u0644\u0634\u0643\u0644"
+        },
+        "value": {
+          "fr": "Hexagonale",
+          "ar": "\u0633\u062F\u0627\u0633\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Temp\xE9rature",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "6000K",
+          "ar": "6000K"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "10 pi\xE8ces",
+          "ar": "10 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension LED Hexagonale Noire C13 6000K",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u0633\u062F\u0627\u0633\u064A\u0629 \u0633\u0648\u062F\u0627\u0621 C13 6000K"
+    },
+    "seoDescription": {
+      "fr": "Suspension LED hexagonale C13 noire 6000K au design g\xE9om\xE9trique contemporain.",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u0633\u062F\u0627\u0633\u064A\u0629 C13 \u0633\u0648\u062F\u0627\u0621 6000K \u0628\u062A\u0635\u0645\u064A\u0645 \u0647\u0646\u062F\u0633\u064A \u0639\u0635\u0631\u064A."
+    }
+  },
+  {
+    "id": "prod-6881-2-bg",
+    "slug": "suspension-double-lanterne-vintage-dore-antique-6881-2-bg",
+    "reference": "6881-2/BG",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Double Lanterne Vintage Dor\xE9 Antique",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0632\u062F\u0648\u062C\u0629 \u0641\u0627\u0646\u0648\u0633 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "shortDescription": {
+      "fr": "Lustre suspendu 2 lanternes vintage finition dor\xE9 antique douilles E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0641\u0627\u0646\u0648\u0633\u064A\u0646 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u064A\u0646 \u0628\u0644\u0648\u0646 \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642 \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Suspension rustique et vintage \xE0 2 lanternes en m\xE9tal dor\xE9 antique et verre transparent cha\xEEnes r\xE9glables 220-240V.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u0629 \u0628\u0641\u0627\u0646\u0648\u0633\u064A\u0646 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0639\u062A\u064A\u0642 \u0648\u0627\u0644\u0632\u062C\u0627\u062C \u0627\u0644\u0634\u0641\u0627\u0641 \u0645\u0639 \u0633\u0644\u0627\u0633\u0644 \u062A\u0639\u0644\u064A\u0642 \u0645\u062A\u064A\u0646\u0629 \u062A\u0639\u0645\u0644 \u0639\u0644\u0649 220-240 \u0641\u0648\u0644\u062A."
+    },
+    "image": "/assets/products/img_73.jpg",
+    "galleryImages": [
+      "/assets/products/img_73.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "2\xD7E27",
+          "ar": "2\xD7E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Verre",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0632\u062C\u0627\u062C"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9 Antique",
+          "ar": "\u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Double Lanterne 6881-2/BG | Dor\xE9 Antique",
+      "ar": "\u062B\u0631\u064A\u0627 \u0641\u0627\u0646\u0648\u0633\u064A\u0646 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u0629 6881-2/BG | \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "seoDescription": {
+      "fr": "Suspension 2 lanternes vintage 6881-2/BG en m\xE9tal dor\xE9 antique id\xE9ale pour salon caf\xE9 et restaurant.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0641\u0627\u0646\u0648\u0633\u064A\u0646 6881-2/BG \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0639\u062A\u064A\u0642 \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u0627\u0644\u0645\u0642\u0627\u0647\u064A \u0648\u0627\u0644\u0645\u0637\u0627\u0639\u0645."
+    }
+  },
+  {
+    "id": "prod-qd-1-wh-pvc",
+    "slug": "support-spot-encastrable-rond-profond-pvc-blanc-qd-1-wh-pvc",
+    "reference": "QD-1-WH-PVC",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond Profond PVC Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0639\u0645\u064A\u0642 PVC \u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond profond anti-\xE9blouissement en PVC blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0639\u0645\u064A\u0642 \u0645\u0627\u0646\u0639 \u0644\u0644\u062A\u0648\u0647\u062C \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond QD-1 en PVC blanc mat \xE0 bord profond offrant une int\xE9gration discr\xE8te au plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-1 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0637\u0641\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0645\u064A\u0642 \u0648\u0645\u0631\u064A\u062D \u0644\u0644\u0639\u064A\u0646."
+    },
+    "image": "/assets/products/img_74.jpg",
+    "galleryImages": [
+      "/assets/products/img_74.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "200 pi\xE8ces",
+          "ar": "200 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond PVC Blanc QD-1",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0628\u064A\u0636 QD-1"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond QD-1 en PVC blanc design profond anti-\xE9blouissement.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-1 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0645\u064A\u0642 \u0645\u0627\u0646\u0639 \u0644\u0644\u062A\u0648\u0647\u062C."
+    }
+  },
+  {
+    "id": "prod-20121-2-0-45-sn",
+    "slug": "borne-exterieure-jardin-cylindrique-0-45m-inox-sn-20121-2-0-45-sn",
+    "reference": "20121-2-0.45-SN",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Cylindrique 0.45m Inox (SN)",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 0.45 \u0645\u062A\u0631 \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure de jardin hauteur 45 cm en acier inoxydable.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 45 \u0633\u0645 \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644."
+    },
+    "detailedDescription": {
+      "fr": "Potelet lumineux cylindrique hauteur 0.45m en inox bross\xE9 (SN) avec diffuseur opalin blanc pour all\xE9es et terrasses.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 0.45 \u0645\u062A\u0631 \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u0635\u0642\u0648\u0644 \u0645\u0639 \u0631\u0623\u0633 \u0623\u0628\u064A\u0636 \u0644\u0644\u0645\u0645\u0631\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_75.jpg",
+    "galleryImages": [
+      "/assets/products/img_75.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "0.45M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "0.45 m",
+          "ar": "0.45 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Inox (SN)",
+          "ar": "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin 0.45m Inox 20121-2(0,45)-SN",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 0.45\u0645 \u0633\u062A\u0627\u0646\u0644\u0633 20121-2(0,45)-SN"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20121-2(0,45)-SN en inox hauteur 45 cm r\xE9sistante \xE0 la corrosion.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20121-2(0,45)-SN \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 45 \u0633\u0645."
+    }
+  },
+  {
+    "id": "prod-qd-3-bk-gold",
+    "slug": "support-spot-encastrable-rond-pvc-noir-or-uv-qd-3-bk-gold",
+    "reference": "QD-3-BK-GOLD",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond PVC Noir & Or UV",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A \u0644\u0627\u0645\u0639"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond PVC noir avec r\xE9flecteur int\xE9rieur dor\xE9 UV.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F \u0645\u0639 \u0639\u0627\u0643\u0633 \u062F\u0627\u062E\u0644\u064A \u0630\u0647\u0628\u064A \u0644\u0627\u0645\u0639."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond QD-3 en PVC noir mat avec anneau int\xE9rieur finition or brillant cr\xE9ant un reflet chaleureux.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-3 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0639 \u062D\u0644\u0642\u0629 \u062F\u0627\u062E\u0644\u064A\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0644\u0627\u0645\u0639."
+    },
+    "image": "/assets/products/img_76.jpg",
+    "galleryImages": [
+      "/assets/products/img_76.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 15,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Or UV",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond Noir & Or UV QD-3",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A QD-3"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond QD-3 noir et or UV en PVC \xE9l\xE9gant \xE0 15 DH.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-3 \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A \u0645\u0646 \u0627\u0644\u0640 PVC \u0628\u0640 15 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-sbt-6849-ip44",
+    "slug": "support-spot-etanche-ip44-rond-noir-mat-sbt-6849-ip44",
+    "reference": "SBT-6849-IP44",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot \xC9tanche IP44 Rond Noir Mat",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0631\u0637\u0648\u0628\u0629 IP44 \u062F\u0627\u0626\u0631\u064A \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Support spot encastrable \xE9tanche IP44 noir id\xE9al pour salle de bain.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP44 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u062D\u0645\u0627\u0645\u0627\u062A."
+    },
+    "detailedDescription": {
+      "fr": "Support spot profond \xE9tanche IP44 SBT-6849 noir mat con\xE7u pour pi\xE8ces humides salles de bain et ext\xE9rieurs abrit\xE9s.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0639\u0645\u064A\u0642 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 \u0648\u0627\u0644\u0631\u0637\u0648\u0628\u0629 IP44 \u0645\u0648\u062F\u064A\u0644 SBT-6849 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u062D\u0645\u0627\u0645\u0627\u062A \u0648\u0627\u0644\u0645\u0637\u0627\u0628\u062E."
+    },
+    "image": "/assets/products/img_77.jpg",
+    "galleryImages": [
+      "/assets/products/img_77.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 49,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Protection",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP44",
+          "ar": "IP44"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot \xC9tanche IP44 Noir SBT-6849",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP44 \u0623\u0633\u0648\u062F SBT-6849"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable \xE9tanche IP44 SBT-6849 noir id\xE9al pour salle de bain \xE0 49 DH.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0631\u0637\u0648\u0628\u0629 IP44 SBT-6849 \u0623\u0633\u0648\u062F \u0644\u0644\u062D\u0645\u0627\u0645\u0627\u062A \u0628\u0640 49 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-mx-5066-3000k-wh",
+    "slug": "applique-murale-up-down-led-ip65-blanche-3000k-mx-5066-3000k-wh",
+    "reference": "MX-5066/3000K-WH",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Up & Down LED IP65 Blanche 3000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0645\u0632\u062F\u0648\u062C \u0627\u0644\u0625\u0636\u0627\u0621\u0629 LED IP65 \u0623\u0628\u064A\u0636 3000K"
+    },
+    "shortDescription": {
+      "fr": "Applique murale moderne double faisceau Up & Down blanche lumi\xE8re chaude 3000K IP65.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0628\u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644 \u0623\u0628\u064A\u0636 \u062F\u0627\u0641\u0626 3000K \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale LED 3\xD73W \xE9tanche IP65 finition blanche diffusant une lumi\xE8re chaude 3000K vers le haut et le bas.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0628\u0642\u0648\u0629 3\xD73 \u0648\u0627\u0637 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u064A\u0648\u0632\u0639 \u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 3000K \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644."
+    },
+    "image": "/assets/products/img_78.jpg",
+    "galleryImages": [
+      "/assets/products/img_78.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3000K Blanc"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "3\xD73W",
+          "ar": "3\xD73 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur lumi\xE8re",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "3000K",
+          "ar": "3000K \u062F\u0627\u0641\u0626"
+        }
+      },
+      {
+        "label": {
+          "fr": "Protection",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP65",
+          "ar": "IP65"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique LED Up & Down IP65 Blanche 3000K MX-5066",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0645\u0632\u062F\u0648\u062C \u0623\u0628\u064A\u0636 3000K MX-5066"
+    },
+    "seoDescription": {
+      "fr": "Applique murale moderne Best Mark MX-5066 blanche IP65 3000K pour fa\xE7ade et terrasse.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 MX-5066 \u0623\u0628\u064A\u0636 IP65 3000K \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u0634\u0631\u0641\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-20354-sn",
+    "slug": "applique-murale-exterieure-boule-inox-sn-20354-sn",
+    "reference": "20354-SN",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Ext\xE9rieure Boule Inox (SN)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 (SN)"
+    },
+    "shortDescription": {
+      "fr": "Applique murale ext\xE9rieure en inox avec globe opalin blanc.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0645\u0639 \u0643\u0631\u0629 \u0625\u0636\u0627\u0621\u0629 \u0628\u064A\u0636\u0627\u0621."
+    },
+    "detailedDescription": {
+      "fr": "Applique ext\xE9rieure en acier inoxydable bross\xE9 (SN) surmont\xE9e d'une sph\xE8re blanche diffusante r\xE9sistante aux intemp\xE9ries.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u0635\u0642\u0648\u0644 \u0645\u0639 \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0645\u0648\u0632\u0639\u0629 \u0644\u0644\u0636\u0648\u0621 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0639\u0648\u0627\u0645\u0644 \u0627\u0644\u062C\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_79.jpg",
+    "galleryImages": [
+      "/assets/products/img_79.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Inox (SN)",
+          "ar": "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Diffuseur",
+          "ar": "\u0627\u0644\u063A\u0637\u0627\u0621"
+        },
+        "value": {
+          "fr": "Globe blanc",
+          "ar": "\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "4 pi\xE8ces",
+          "ar": "4 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Boule Inox 20354-SN",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0643\u0631\u0629 \u0633\u062A\u0627\u0646\u0644\u0633 20354-SN"
+    },
+    "seoDescription": {
+      "fr": "Applique murale ext\xE9rieure 20354-SN en inox avec globe blanc pour fa\xE7ade et jardin.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A 20354-SN \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0628\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    }
+  },
+  {
+    "id": "prod-0232-wh",
+    "slug": "suspension-porcelaine-texturee-blanche-e27-0232-wh",
+    "reference": "0232/WH",
+    "categoryId": "suspensions-modernes",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Porcelaine Textur\xE9e Blanche E27",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0645\u0632\u062E\u0631\u0641 \u0623\u0628\u064A\u0636 E27"
+    },
+    "shortDescription": {
+      "fr": "Suspension moderne en gypse/porcelaine textur\xE9e blanche douille E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu Best Mark 0232/WH fini textur\xE9 blanc apportant douceur et touche naturelle \xE0 votre salle \xE0 manger.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0232/WH \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u062A\u0645\u0646\u062D \u0644\u0645\u0633\u0629 \u0637\u0628\u064A\u0639\u064A\u0629 \u0648\u0623\u0646\u064A\u0642\u0629 \u0644\u0645\u0627\u0626\u062F\u0629 \u0627\u0644\u0637\u0639\u0627\u0645."
+    },
+    "image": "/assets/products/img_80.jpg",
+    "galleryImages": [
+      "/assets/products/img_80.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Porcelaine / Gypse",
+          "ar": "\u0628\u0648\u0631\u0633\u0644\u064A\u0646 / \u062C\u0628\u0633"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Porcelaine Blanche 0232/WH | Best Mark",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0623\u0628\u064A\u0636 0232/WH | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Suspension Best Mark 0232/WH blanche textur\xE9e avec douille E27 pour cuisine et salon.",
+      "ar": "\u062B\u0631\u064A\u0627 Best Mark \u0645\u0648\u062F\u064A\u0644 0232/WH \u0628\u064A\u0636\u0627\u0621 \u0645\u0632\u062E\u0631\u0641\u0629 \u0628\u0645\u0642\u0628\u0633 E27 \u0644\u0644\u0645\u0637\u0628\u062E \u0648\u0627\u0644\u0635\u0627\u0644\u0648\u0646."
+    }
+  },
+  {
+    "id": "prod-mx-804-48w-bk",
+    "slug": "suspension-led-anneau-rond-noir-48w-mx-804-48w-bk",
+    "reference": "MX-804/48W-BK",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Anneau Rond Noir 48W",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u062F\u0627\u0626\u0631\u064A\u0629 \u0633\u0648\u062F\u0627\u0621 48 \u0648\u0627\u0637"
+    },
+    "shortDescription": {
+      "fr": "Lustre suspendu anneau rond LED noir puissance 48W.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u062F\u0627\u0626\u0631\u064A\u0629 LED \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u0642\u0648\u0629 48 \u0648\u0627\u0637."
+    },
+    "detailedDescription": {
+      "fr": "Suspension moderne circulaire en m\xE9tal noir mat avec diffuseur acrylique haute luminosit\xE9 LED 48W.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0639\u0644\u0649 \u0634\u0643\u0644 \u062D\u0644\u0642\u0629 \u062F\u0627\u0626\u0631\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0648\u0625\u0636\u0627\u0621\u0629 LED \u0645\u062F\u0645\u062C\u0629 \u0628\u0642\u0648\u0629 48 \u0648\u0627\u0637."
+    },
+    "image": "/assets/products/img_81.jpg",
+    "galleryImages": [
+      "/assets/products/img_81.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "48W"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "48W",
+          "ar": "48 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "5 pi\xE8ces",
+          "ar": "5 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension LED Anneau 48W Noir MX-804",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u062F\u0627\u0626\u0631\u064A\u0629 48 \u0648\u0627\u0637 \u0623\u0633\u0648\u062F MX-804"
+    },
+    "seoDescription": {
+      "fr": "Suspension LED circulaire MX-804/48W-BK noire au design minimaliste pour salon ou bureau.",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u062F\u0627\u0626\u0631\u064A\u0629 MX-804/48W-BK \u0633\u0648\u062F\u0627\u0621 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0628\u0633\u064A\u0637 \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0623\u0648 \u0627\u0644\u0645\u0643\u062A\u0628."
+    }
+  },
+  {
+    "id": "prod-mx-5066-6000k-gy",
+    "slug": "applique-murale-up-down-led-ip65-grise-6000k-mx-5066-6000k-gy",
+    "reference": "MX-5066/6000K-GY",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Up & Down LED IP65 Grise 6000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0645\u0632\u062F\u0648\u062C \u0627\u0644\u0625\u0636\u0627\u0621\u0629 LED IP65 \u0631\u0645\u0627\u062F\u064A 6000K"
+    },
+    "shortDescription": {
+      "fr": "Applique murale moderne double faisceau Up & Down grise lumi\xE8re froide 6000K IP65.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0628\u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644 \u0631\u0645\u0627\u062F\u064A \u0623\u0628\u064A\u0636 \u0628\u0627\u0631\u062F 6000K \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale LED 3\xD73W \xE9tanche IP65 finition gris anthracite diffusant une lumi\xE8re blanche 6000K haut et bas.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0628\u0642\u0648\u0629 3\xD73 \u0648\u0627\u0637 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0631\u0645\u0627\u062F\u064A \u064A\u0648\u0632\u0639 \u0625\u0636\u0627\u0621\u0629 \u0628\u064A\u0636\u0627\u0621 6000K \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644."
+    },
+    "image": "/assets/products/img_82.jpg",
+    "galleryImages": [
+      "/assets/products/img_82.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "6000K Gris"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "3\xD73W",
+          "ar": "3\xD73 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur lumi\xE8re",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "6000K",
+          "ar": "6000K \u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Protection",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP65",
+          "ar": "IP65"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique LED Up & Down IP65 Grise 6000K MX-5066",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0645\u0632\u062F\u0648\u062C \u0631\u0645\u0627\u062F\u064A 6000K MX-5066"
+    },
+    "seoDescription": {
+      "fr": "Applique murale Best Mark MX-5066 grise IP65 6000K pour fa\xE7ade mur et jardin.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 MX-5066 \u0631\u0645\u0627\u062F\u064A IP65 6000K \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062C\u062F\u0631\u0627\u0646."
+    }
+  },
+  {
+    "id": "prod-ec-2",
+    "slug": "suspension-cylindre-cristal-or-5-tailles-ec-2",
+    "reference": "EC-2",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Cylindre Cristal & Or (5 Tailles)",
+      "ar": "\u062B\u0631\u064A\u0627 \u0623\u0633\u0637\u0648\u0627\u0646\u064A\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A (5 \u0645\u0642\u0627\u0633\u0627\u062A)"
+    },
+    "shortDescription": {
+      "fr": "Suspension cylindrique luxe en m\xE9tal dor\xE9 et cristaux taill\xE9s (D12 \xE0 D30cm).",
+      "ar": "\u062B\u0631\u064A\u0627 \u0623\u0633\u0637\u0648\u0627\u0646\u064A\u0629 \u0641\u0627\u062E\u0631\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0648\u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 (\u0645\u0646 12 \u0625\u0644\u0649 30 \u0633\u0645)."
+    },
+    "detailedDescription": {
+      "fr": "Suspension \xE9l\xE9gante en cristal scintillant avec armature dor\xE9e disponible en plusieurs diam\xE8tres 12cm 15cm 20cm 25cm et 30cm.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0623\u0646\u064A\u0642\u0629 \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0627\u0644\u0644\u0627\u0645\u0639 \u0645\u0639 \u0647\u064A\u0643\u0644 \u0630\u0647\u0628\u064A \u0645\u062A\u0648\u0641\u0631\u0629 \u0628\u0639\u062F\u0629 \u0645\u0642\u0627\u0633\u0627\u062A \u0645\u0646 12 \u0633\u0645 \u062D\u062A\u0649 30 \u0633\u0645 \u0644\u062A\u0646\u0627\u0633\u0628 \u062C\u0645\u064A\u0639 \u0627\u0644\u0645\u0633\u0627\u062D\u0627\u062A."
+    },
+    "image": "/assets/products/img_83.jpg",
+    "galleryImages": [
+      "/assets/products/img_83.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "D12",
+      "D15",
+      "D20",
+      "D25",
+      "D30"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Diam\xE8tres",
+          "ar": "\u0627\u0644\u0623\u0642\u0637\u0627\u0631"
+        },
+        "value": {
+          "fr": "12 / 15 / 20 / 25 / 30 cm",
+          "ar": "12 / 15 / 20 / 25 / 30 \u0633\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Finition",
+          "ar": "\u0627\u0644\u062A\u0634\u0637\u064A\u0628"
+        },
+        "value": {
+          "fr": "Or & Cristal",
+          "ar": "\u0630\u0647\u0628\u064A \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Cristal & Or EC 2 | Multi-Dimensions",
+      "ar": "\u062B\u0631\u064A\u0627 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A EC 2 | \u0639\u062F\u0629 \u0645\u0642\u0627\u0633\u0627\u062A"
+    },
+    "seoDescription": {
+      "fr": "Suspension cylindrique en cristal et or EC 2 disponible en plusieurs diam\xE8tres pour salon et couloir.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0623\u0633\u0637\u0648\u0627\u0646\u064A\u0629 \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0627\u0644\u0630\u0647\u0628 EC 2 \u0628\u0639\u062F\u0629 \u0645\u0642\u0627\u0633\u0627\u062A \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u0627\u0644\u0645\u0645\u0631\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-dp-48v-6-25a-300w",
+    "slug": "transformateur-led-slim-48v-6-25a-300w-dp-48v-6-25a-300w",
+    "reference": "DP-48V-6.25A-300W",
+    "categoryId": "materiel-electrique",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Transformateur LED Slim 48V 6.25A 300W",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED \u0633\u0644\u064A\u0645 48 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631 300 \u0648\u0627\u0637"
+    },
+    "shortDescription": {
+      "fr": "Alimentation LED ventil\xE9e 48V DC 6.25A 300W.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A LED \u0645\u0647\u0648\u0649 48 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631 300 \u0648\u0627\u0637."
+    },
+    "detailedDescription": {
+      "fr": "Transformateur Best Mark DP-300W-48V entr\xE9e 180-240V sortie 48V DC 6.25A puissance 300W pour rails et installations 48V.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 DP-300W-48V \u062F\u062E\u0644 180-240 \u0641\u0648\u0644\u062A \u0648\u062E\u0631\u062C 48 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631 \u0628\u0642\u0648\u0629 300 \u0648\u0627\u0637."
+    },
+    "image": "/assets/products/img_84.jpg",
+    "galleryImages": [
+      "/assets/products/img_84.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "300W 48V"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u062F\u0631\u0629"
+        },
+        "value": {
+          "fr": "300W",
+          "ar": "300 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Sortie",
+          "ar": "\u0627\u0644\u062E\u0631\u062C"
+        },
+        "value": {
+          "fr": "48V 6.25A",
+          "ar": "48 \u0641\u0648\u0644\u062A 6.25 \u0623\u0645\u0628\u064A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "65 pi\xE8ces",
+          "ar": "65 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Transformateur LED 48V 300W | Best Mark",
+      "ar": "\u0645\u062D\u0648\u0644 LED 48 \u0641\u0648\u0644\u062A 300 \u0648\u0627\u0637 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Alimentation LED 48V 6.25A 300W Best Mark robuste et ventil\xE9e pour \xE9clairage 48V.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED 48 \u0641\u0648\u0644\u062A 300 \u0648\u0627\u0637 \u0645\u0646 Best Mark \u0645\u062A\u064A\u0646 \u0648\u0645\u0647\u0648\u0649."
+    }
+  },
+  {
+    "id": "prod-20121-2-0-45-bk",
+    "slug": "borne-exterieure-jardin-cylindrique-0-45m-noire-20121-2-0-45-bk",
+    "reference": "20121-2-0.45-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Cylindrique 0.45m Noire",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 0.45 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure de jardin hauteur 45 cm finition noire.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 45 \u0633\u0645 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F."
+    },
+    "detailedDescription": {
+      "fr": "Potelet lumineux cylindrique hauteur 0.45m en m\xE9tal noir avec diffuseur blanc id\xE9al pour jardins all\xE9es et bordures.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 0.45 \u0645\u062A\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0631\u0623\u0633 \u0623\u0628\u064A\u0636 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0648\u0627\u0644\u0645\u0645\u0631\u0627\u062A."
+    },
+    "image": "/assets/products/img_85.jpg",
+    "galleryImages": [
+      "/assets/products/img_85.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 159,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "0.45M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "0.45 m",
+          "ar": "0.45 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin 0.45m Noire 20121-2(0,45)-BK",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 0.45\u0645 \u0623\u0633\u0648\u062F 20121-2(0,45)-BK"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20121-2(0,45)-BK hauteur 45 cm noire \xE0 159 DH.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20121-2(0,45)-BK \u0628\u0627\u0631\u062A\u0641\u0627\u0639 45 \u0633\u0645 \u0628\u0640 159 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-0232-gy",
+    "slug": "suspension-porcelaine-texturee-grise-e27-0232-gy",
+    "reference": "0232/GY",
+    "categoryId": "suspensions-modernes",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Porcelaine Textur\xE9e Grise E27",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0645\u0632\u062E\u0631\u0641 \u0631\u0645\u0627\u062F\u064A E27"
+    },
+    "shortDescription": {
+      "fr": "Suspension moderne en porcelaine textur\xE9e grise douille E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0631\u0645\u0627\u062F\u064A \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu Best Mark 0232/GY en porcelaine grise textur\xE9e finition min\xE9rale \xE9l\xE9gante compatible ampoule E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0232/GY \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0631\u0645\u0627\u062F\u064A \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0647\u0627\u062F\u0626."
+    },
+    "image": "/assets/products/img_86.jpg",
+    "galleryImages": [
+      "/assets/products/img_86.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 299,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Porcelaine",
+          "ar": "\u0628\u0648\u0631\u0633\u0644\u064A\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Gris",
+          "ar": "\u0631\u0645\u0627\u062F\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark",
+          "ar": "Best Mark"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Porcelaine Grise 0232/GY | Best Mark",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0631\u0645\u0627\u062F\u064A 0232/GY | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Suspension Best Mark 0232/GY en porcelaine textur\xE9e grise \xE0 299 DH pour salon et cuisine.",
+      "ar": "\u062B\u0631\u064A\u0627 Best Mark \u0645\u0648\u062F\u064A\u0644 0232/GY \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0631\u0645\u0627\u062F\u064A \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u0640 299 \u062F\u0631\u0647\u0645."
+    }
+  },
+  {
+    "id": "prod-c12-bk-6000k",
+    "slug": "suspension-led-ronde-noire-6000k-c12-bk-6000k",
+    "reference": "C12-BK-6000K",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Ronde Noire 6000K",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u062F\u0627\u0626\u0631\u064A\u0629 \u0633\u0648\u062F\u0627\u0621 6000K"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED circulaire noire lumi\xE8re blanche 6000K.",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u062F\u0627\u0626\u0631\u064A\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0625\u0636\u0627\u0621\u0629 \u0628\u064A\u0636\u0627\u0621 6000K."
+    },
+    "detailedDescription": {
+      "fr": "Plafonnier suspendu rond noir mat avec \xE9clairage LED int\xE9gr\xE9 6000K id\xE9al pour bureaux commerces et pi\xE8ces de vie.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u062F\u0627\u0626\u0631\u064A\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0639 \u0625\u0636\u0627\u0621\u0629 LED \u0645\u062F\u0645\u062C\u0629 6000K \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0645\u0643\u0627\u062A\u0628 \u0648\u0627\u0644\u0645\u062D\u0644\u0627\u062A."
+    },
+    "image": "/assets/products/img_87.jpg",
+    "galleryImages": [
+      "/assets/products/img_87.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "6000K"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Forme",
+          "ar": "\u0627\u0644\u0634\u0643\u0644"
+        },
+        "value": {
+          "fr": "Ronde",
+          "ar": "\u062F\u0627\u0626\u0631\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Temp\xE9rature",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "6000K",
+          "ar": "6000K"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "10 pi\xE8ces",
+          "ar": "10 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension LED Ronde Noire C12 6000K",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u062F\u0627\u0626\u0631\u064A\u0629 \u0633\u0648\u062F\u0627\u0621 C12 6000K"
+    },
+    "seoDescription": {
+      "fr": "Suspension LED ronde C12 noire 6000K sobre et performante pour \xE9clairage moderne.",
+      "ar": "\u062B\u0631\u064A\u0627 LED \u062F\u0627\u0626\u0631\u064A\u0629 C12 \u0633\u0648\u062F\u0627\u0621 6000K \u0628\u062A\u0635\u0645\u064A\u0645 \u0623\u0646\u064A\u0642 \u0648\u0625\u0636\u0627\u0621\u0629 \u0642\u0648\u064A\u0629."
+    }
+  },
+  {
+    "id": "prod-20341-sn",
+    "slug": "applique-murale-exterieure-haute-inox-sn-20341-sn",
+    "reference": "20341-SN",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Ext\xE9rieure Haute Inox (SN)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0637\u0648\u064A\u0644 \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 (SN)"
+    },
+    "shortDescription": {
+      "fr": "Applique murale ext\xE9rieure cylindrique longue en acier inoxydable.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0637\u0648\u064A\u0644 \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644."
+    },
+    "detailedDescription": {
+      "fr": "Applique ext\xE9rieure verticale en inox bross\xE9 (SN) avec long diffuseur opalin blanc id\xE9ale pour fa\xE7ades et piliers.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0639\u0645\u0648\u062F\u064A \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u0635\u0642\u0648\u0644 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0623\u0628\u064A\u0636 \u0637\u0648\u064A\u0644 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0623\u0639\u0645\u062F\u0629 \u0648\u0627\u0644\u0648\u0627\u062C\u0647\u0627\u062A."
+    },
+    "image": "/assets/products/img_88.jpg",
+    "galleryImages": [
+      "/assets/products/img_88.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Inox (SN)",
+          "ar": "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "8 pi\xE8ces",
+          "ar": "8 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Ext\xE9rieure Inox 20341-SN | Design Cylindrique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0633\u062A\u0627\u0646\u0644\u0633 20341-SN | \u062A\u0635\u0645\u064A\u0645 \u0623\u0633\u0637\u0648\u0627\u0646\u064A"
+    },
+    "seoDescription": {
+      "fr": "Applique murale ext\xE9rieure 20341-SN en acier inoxydable durable pour entr\xE9e et fa\xE7ade.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A 20341-SN \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u062A\u064A\u0646 \u0644\u0644\u0645\u062F\u0627\u062E\u0644 \u0648\u0627\u0644\u0648\u0627\u062C\u0647\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-20128-0-45-ag-sv",
+    "slug": "borne-exterieure-jardin-carree-gris-anthracite-0-45m-20128-0-45-ag-sv",
+    "reference": "20128-0.45-AG-SV",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Carr\xE9e Gris Anthracite 0.45m",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0645\u0631\u0628\u0639 \u0631\u0645\u0627\u062F\u064A 0.45 \u0645\u062A\u0631"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure carr\xE9e moderne gris anthracite 45 cm.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0645\u0631\u0628\u0639 \u0639\u0635\u0631\u064A \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0631\u0645\u0627\u062F\u064A \u0627\u0644\u062F\u0627\u0643\u0646 45 \u0633\u0645."
+    },
+    "detailedDescription": {
+      "fr": "Potelet de jardin carr\xE9 hauteur 0.45m finition gris anthracite avec diffuseur blanc carr\xE9 au design architectural.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0645\u0631\u0628\u0639 \u0639\u0635\u0631\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 0.45 \u0645\u062A\u0631 \u0648\u0644\u0648\u0646 \u0631\u0645\u0627\u062F\u064A \u062F\u0627\u0643\u0646 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0625\u0636\u0627\u0621\u0629 \u0623\u0628\u064A\u0636."
+    },
+    "image": "/assets/products/img_89.jpg",
+    "galleryImages": [
+      "/assets/products/img_89.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "0.45M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "0.45 m",
+          "ar": "0.45 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Forme",
+          "ar": "\u0627\u0644\u0634\u0643\u0644"
+        },
+        "value": {
+          "fr": "Carr\xE9e",
+          "ar": "\u0645\u0631\u0628\u0639"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Gris Anthracite",
+          "ar": "\u0631\u0645\u0627\u062F\u064A \u062F\u0627\u0643\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin Carr\xE9e 0.45m 20128-(0,45)-AG-SV",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 \u0645\u0631\u0628\u0639 0.45\u0645 20128-(0,45)-AG-SV"
+    },
+    "seoDescription": {
+      "fr": "Borne de jardin carr\xE9e 20128-(0,45)-AG-SV gris anthracite design moderne pour ext\xE9rieur.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062D\u062F\u0627\u0626\u0642 \u0645\u0631\u0628\u0639 20128-(0,45)-AG-SV \u0631\u0645\u0627\u062F\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A."
+    }
+  },
+  {
+    "id": "prod-susp-barre-anneaux-bk",
+    "slug": "suspension-lineaire-led-noire-2-anneaux-3000k-susp-barre-anneaux-bk",
+    "reference": "SUSP-BARRE-ANNEAUX-BK",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Lin\xE9aire LED Noire & 2 Anneaux 3000K",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 LED \u0633\u0648\u062F\u0627\u0621 \u0645\u0639 \u062D\u0644\u0642\u062A\u064A\u0646 \u0625\u0636\u0627\u0621\u0629 3000K"
+    },
+    "shortDescription": {
+      "fr": "Lustre lin\xE9aire minimaliste noir avec barre LED et 2 anneaux 3000K.",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 \u0639\u0635\u0631\u064A\u0629 \u0633\u0648\u062F\u0627\u0621 \u0628\u0642\u0636\u064A\u0628 \u0625\u0636\u0627\u0621\u0629 LED \u0648\u062D\u0644\u0642\u062A\u064A\u0646 \u0645\u0636\u064A\u0626\u062A\u064A\u0646 3000K."
+    },
+    "detailedDescription": {
+      "fr": "Suspension design contemporain noir mat combinant une barre lumineuse LED et 2 anneaux suspendus c\xE2bles ajustables lumi\xE8re chaude 3000K.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0641\u062E\u0645\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u062A\u062C\u0645\u0639 \u0628\u064A\u0646 \u062E\u0637 \u0625\u0636\u0627\u0621\u0629 LED \u0648\u062D\u0644\u0642\u062A\u064A\u0646 \u0628\u0623\u0633\u0644\u0627\u0643 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0639\u062F\u064A\u0644 \u0648\u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 3000K."
+    },
+    "image": "/assets/products/img_90.jpg",
+    "galleryImages": [
+      "/assets/products/img_90.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir Mat",
+          "ar": "\u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Temp\xE9rature",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "3000K",
+          "ar": "3000K \u062F\u0627\u0641\u0626"
+        }
+      },
+      {
+        "label": {
+          "fr": "C\xE2bles",
+          "ar": "\u0627\u0644\u0623\u0633\u0644\u0627\u0643"
+        },
+        "value": {
+          "fr": "Acier ajustables",
+          "ar": "\u0641\u0648\u0644\u0627\u0630 \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0639\u062F\u064A\u0644"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Lin\xE9aire LED & 2 Anneaux Noire 3000K",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 LED \u0648\u062D\u0644\u0642\u062A\u064A\u0646 \u0633\u0648\u062F\u0627\u0621 3000K"
+    },
+    "seoDescription": {
+      "fr": "Suspension lin\xE9aire LED noire avec 2 anneaux lumineux 3000K id\xE9ale au-dessus d'une table \xE0 manger.",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 LED \u0633\u0648\u062F\u0627\u0621 \u0628\u062D\u0644\u0642\u062A\u064A\u0646 \u0645\u0636\u064A\u0626\u062A\u064A\u0646 3000K \u0645\u062B\u0627\u0644\u064A\u0629 \u0641\u0648\u0642 \u0645\u0627\u0626\u062F\u0629 \u0627\u0644\u0637\u0639\u0627\u0645."
+    }
+  },
+  {
+    "id": "prod-dp-12v-25a-300w",
+    "slug": "transformateur-led-slim-12v-25a-300w-dp-12v-25a-300w",
+    "reference": "DP-12V-25A-300W",
+    "categoryId": "materiel-electrique",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Transformateur LED Slim 12V 25A 300W",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED \u0633\u0644\u064A\u0645 12 \u0641\u0648\u0644\u062A 25 \u0623\u0645\u0628\u064A\u0631 300 \u0648\u0627\u0637"
+    },
+    "shortDescription": {
+      "fr": "Alimentation LED haute puissance 12V DC 25A 300W.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A LED \u0639\u0627\u0644\u064A \u0627\u0644\u0642\u062F\u0631\u0629 12 \u0641\u0648\u0644\u062A 25 \u0623\u0645\u0628\u064A\u0631 300 \u0648\u0627\u0637."
+    },
+    "detailedDescription": {
+      "fr": "Transformateur Best Mark DP-300W-12V entr\xE9e 100-240V sortie 12V 25A puissance 300W avec bo\xEEtier ventil\xE9 norme CE.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 DP-300W-12V \u062F\u062E\u0644 100-240 \u0641\u0648\u0644\u062A \u0648\u062E\u0631\u062C 12 \u0641\u0648\u0644\u062A 25 \u0623\u0645\u0628\u064A\u0631 \u0628\u0642\u0648\u0629 300 \u0648\u0627\u0637."
+    },
+    "image": "/assets/products/img_91.jpg",
+    "galleryImages": [
+      "/assets/products/img_91.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "300W 12V"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u062F\u0631\u0629"
+        },
+        "value": {
+          "fr": "300W",
+          "ar": "300 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Sortie",
+          "ar": "\u0627\u0644\u062E\u0631\u062C"
+        },
+        "value": {
+          "fr": "12V 25A",
+          "ar": "12 \u0641\u0648\u0644\u062A 25 \u0623\u0645\u0628\u064A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Transformateur LED 12V 25A 300W | Best Mark",
+      "ar": "\u0645\u062D\u0648\u0644 LED 12 \u0641\u0648\u0644\u062A 25 \u0623\u0645\u0628\u064A\u0631 300 \u0648\u0627\u0637 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Alimentation LED 12V 25A 300W Best Mark puissante et fiable pour rubans LED.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED 12 \u0641\u0648\u0644\u062A 25 \u0623\u0645\u0628\u064A\u0631 300 \u0648\u0627\u0637 \u0645\u0646 Best Mark \u0644\u0634\u0631\u0627\u0626\u0637 \u0627\u0644\u0644\u064A\u062F."
+    }
+  },
+  {
+    "id": "prod-ec-3",
+    "slug": "suspension-cylindre-cristal-or-filigrane-5-tailles-ec-3",
+    "reference": "EC-3",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Cylindre Cristal & Or Filigrane (5 Tailles)",
+      "ar": "\u062B\u0631\u064A\u0627 \u0623\u0633\u0637\u0648\u0627\u0646\u064A\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A \u0645\u0646\u0642\u0648\u0634 (5 \u0645\u0642\u0627\u0633\u0627\u062A)"
+    },
+    "shortDescription": {
+      "fr": "Suspension cylindrique en m\xE9tal dor\xE9 ajour\xE9 et cristal (D12 \xE0 D30cm).",
+      "ar": "\u062B\u0631\u064A\u0627 \u0623\u0633\u0637\u0648\u0627\u0646\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0645\u0646\u0642\u0648\u0634 \u0648\u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 (\u0645\u0646 12 \u0625\u0644\u0649 30 \u0633\u0645)."
+    },
+    "detailedDescription": {
+      "fr": "Suspension luxueuse EC 3 associant rang\xE9es de cristal taill\xE9 et bande centrale en m\xE9tal dor\xE9 ajour\xE9 disponible en 5 diam\xE8tres.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0641\u0627\u062E\u0631\u0629 EC 3 \u062A\u062C\u0645\u0639 \u0628\u064A\u0646 \u0635\u0641\u0648\u0641 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0627\u0644\u0644\u0627\u0645\u0639 \u0648\u0634\u0631\u064A\u0637 \u0648\u0633\u0637 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0645\u062A\u0648\u0641\u0631\u0629 \u0628\u0640 5 \u0645\u0642\u0627\u0633\u0627\u062A."
+    },
+    "image": "/assets/products/img_92.jpg",
+    "galleryImages": [
+      "/assets/products/img_92.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "D12",
+      "D15",
+      "D20",
+      "D25",
+      "D30"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Diam\xE8tres",
+          "ar": "\u0627\u0644\u0623\u0642\u0637\u0627\u0631"
+        },
+        "value": {
+          "fr": "12 / 15 / 20 / 25 / 30 cm",
+          "ar": "12 / 15 / 20 / 25 / 30 \u0633\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Finition",
+          "ar": "\u0627\u0644\u062A\u0634\u0637\u064A\u0628"
+        },
+        "value": {
+          "fr": "Or Ajour\xE9 & Cristal",
+          "ar": "\u0630\u0647\u0628\u064A \u0645\u0646\u0642\u0648\u0634 \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Cristal & Or EC 3 | Multi-Dimensions",
+      "ar": "\u062B\u0631\u064A\u0627 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A EC 3 | \u0639\u062F\u0629 \u0645\u0642\u0627\u0633\u0627\u062A"
+    },
+    "seoDescription": {
+      "fr": "Suspension cylindrique luxe EC 3 en cristal et m\xE9tal dor\xE9 ajour\xE9 pour salon et entr\xE9e.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0623\u0633\u0637\u0648\u0627\u0646\u064A\u0629 \u0641\u0627\u062E\u0631\u0629 EC 3 \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0645\u0646\u0642\u0648\u0634 \u0644\u0644\u0635\u0627\u0644\u0648\u0646."
+    }
+  },
+  {
+    "id": "prod-xf101-60",
+    "slug": "borne-exterieure-jardin-sanilum-e27-noir-gris-xf101-60",
+    "reference": "XF101/60",
+    "categoryId": "eclairage-led",
+    "brandId": "brand-sanilum",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Sanilum E27 (Noir & Gris)",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0633\u0627\u0646\u064A\u0644\u0648\u0645 E27 (\u0623\u0633\u0648\u062F \u0648\u0631\u0645\u0627\u062F\u064A)"
+    },
+    "shortDescription": {
+      "fr": "Poteau de jardin Sanilum XF101/60 douille E27 disponible en noir et gris.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0633\u0627\u0646\u064A\u0644\u0648\u0645 XF101/60 \u0628\u0645\u0642\u0628\u0633 E27 \u0645\u062A\u0648\u0641\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0631\u0645\u0627\u062F\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Borne ext\xE9rieure Sanilum hauteur 60 cm avec diffuseur \xE0 lamelles transparent douille E27 disponible en finition noir ou gris.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0645\u0646 Sanilum \u0628\u0627\u0631\u062A\u0641\u0627\u0639 60 \u0633\u0645 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0634\u0641\u0627\u0641 \u0630\u0648 \u062D\u0644\u0642\u0627\u062A \u0648\u0645\u0642\u0628\u0633 E27 \u0645\u062A\u0648\u0641\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0623\u0648 \u0627\u0644\u0631\u0645\u0627\u062F\u064A."
+    },
+    "image": "/assets/products/img_94.jpg",
+    "galleryImages": [
+      "/assets/products/img_94.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Noir",
+      "Gris"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "60 cm",
+          "ar": "60 \u0633\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Sanilum",
+          "ar": "Sanilum"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "10 pi\xE8ces",
+          "ar": "10 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin Sanilum XF101/60 E27 | Noir & Gris",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 \u0633\u0627\u0646\u064A\u0644\u0648\u0645 XF101/60 E27 | \u0623\u0633\u0648\u062F \u0648\u0631\u0645\u0627\u062F\u064A"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin Sanilum XF101/60 E27 \xE9l\xE9gante et robuste en noir ou gris.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 Sanilum XF101/60 \u0628\u0645\u0642\u0628\u0633 E27 \u0645\u062A\u0648\u0641\u0631 \u0628\u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0631\u0645\u0627\u062F\u064A."
+    }
+  },
+  {
+    "id": "prod-6881-2-bk",
+    "slug": "suspension-double-lanterne-vintage-noir-mat-6881-2-bk",
+    "reference": "6881-2/BK",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Double Lanterne Vintage Noir Mat",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0632\u062F\u0648\u062C\u0629 \u0641\u0627\u0646\u0648\u0633 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+    },
+    "shortDescription": {
+      "fr": "Lustre suspendu 2 lanternes vintage finition noir mat douilles E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0641\u0627\u0646\u0648\u0633\u064A\u0646 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u064A\u0646 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Suspension industrielle et vintage \xE0 2 lanternes en m\xE9tal noir mat et verre transparent avec cha\xEEnes solides 220-240V.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u0629 \u0628\u0641\u0627\u0646\u0648\u0633\u064A\u0646 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0648\u0627\u0644\u0632\u062C\u0627\u062C \u0627\u0644\u0634\u0641\u0627\u0641 \u0648\u0633\u0644\u0627\u0633\u0644 \u062A\u0639\u0644\u064A\u0642 \u0645\u062A\u064A\u0646\u0629 \u062A\u0639\u0645\u0644 \u0639\u0644\u0649 220-240 \u0641\u0648\u0644\u062A."
+    },
+    "image": "/assets/products/img_95.jpg",
+    "galleryImages": [
+      "/assets/products/img_95.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "2\xD7E27",
+          "ar": "2\xD7E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Verre",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0632\u062C\u0627\u062C"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Double Lanterne 6881-2/BK | Noir Mat",
+      "ar": "\u062B\u0631\u064A\u0627 \u0641\u0627\u0646\u0648\u0633\u064A\u0646 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u0629 6881-2/BK | \u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+    },
+    "seoDescription": {
+      "fr": "Suspension 2 lanternes vintage 6881-2/BK en m\xE9tal noir mat id\xE9ale pour salon caf\xE9 et restaurant.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0641\u0627\u0646\u0648\u0633\u064A\u0646 6881-2/BK \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u0627\u0644\u0645\u0642\u0627\u0647\u064A \u0648\u0627\u0644\u0645\u0637\u0627\u0639\u0645."
+    }
+  },
+  {
+    "id": "prod-dp-12v-8-3a-100w",
+    "slug": "transformateur-led-slim-12v-8-3a-100w-dp-12v-8-3a-100w",
+    "reference": "DP-12V-8.3A-100W",
+    "categoryId": "materiel-electrique",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Transformateur LED Slim 12V 8.3A 100W",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED \u0633\u0644\u064A\u0645 12 \u0641\u0648\u0644\u062A 8.3 \u0623\u0645\u0628\u064A\u0631 100 \u0648\u0627\u0637"
+    },
+    "shortDescription": {
+      "fr": "Alimentation LED ventil\xE9e 12V DC 8.3A 100W format slim.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A LED \u0645\u0647\u0648\u0649 12 \u0641\u0648\u0644\u062A 8.3 \u0623\u0645\u0628\u064A\u0631 100 \u0648\u0627\u0637."
+    },
+    "detailedDescription": {
+      "fr": "Transformateur Best Mark DP-100W-12V entr\xE9e 100-240V sortie 12V 8.3A puissance 100W avec grille de ventilation norme CE.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 DP-100W-12V \u062F\u062E\u0644 100-240 \u0641\u0648\u0644\u062A \u0648\u062E\u0631\u062C 12 \u0641\u0648\u0644\u062A 8.3 \u0623\u0645\u0628\u064A\u0631 \u0628\u0642\u0648\u0629 100 \u0648\u0627\u0637."
+    },
+    "image": "/assets/products/img_96.jpg",
+    "galleryImages": [
+      "/assets/products/img_96.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "100W 12V"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u062F\u0631\u0629"
+        },
+        "value": {
+          "fr": "100W",
+          "ar": "100 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Sortie",
+          "ar": "\u0627\u0644\u062E\u0631\u062C"
+        },
+        "value": {
+          "fr": "12V 8.3A",
+          "ar": "12 \u0641\u0648\u0644\u062A 8.3 \u0623\u0645\u0628\u064A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "150 pi\xE8ces",
+          "ar": "150 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Transformateur LED 12V 8.3A 100W | Best Mark",
+      "ar": "\u0645\u062D\u0648\u0644 LED 12 \u0641\u0648\u0644\u062A 8.3 \u0623\u0645\u0628\u064A\u0631 100 \u0648\u0627\u0637 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Alimentation LED 12V 8.3A 100W Best Mark fiable et ventil\xE9e pour rubans LED.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED 12 \u0641\u0648\u0644\u062A 8.3 \u0623\u0645\u0628\u064A\u0631 100 \u0648\u0627\u0637 \u0645\u0646 Best Mark \u0644\u0634\u0631\u0627\u0626\u0637 \u0627\u0644\u0644\u064A\u062F."
+    }
+  },
+  {
+    "id": "prod-20353-1-00-bk",
+    "slug": "borne-exterieure-jardin-lamelles-1-00m-noire-20353-1-00-bk",
+    "reference": "20353-1.00-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Lamelles 1.00m Noire",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0628\u062D\u0644\u0642\u0627\u062A 1.00 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure de jardin \xE0 lamelles hauteur 1 m\xE8tre finition noire.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u062D\u0644\u0642\u0627\u062A \u062D\u062C\u0628 \u0627\u0644\u062A\u0648\u0647\u062C 1 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F."
+    },
+    "detailedDescription": {
+      "fr": "Potelet d'\xE9clairage ext\xE9rieur hauteur 1.00m en m\xE9tal noir avec diffuseur \xE0 lamelles id\xE9al pour all\xE9es et jardins.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1.00 \u0645\u062A\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0639 \u062D\u0644\u0642\u0627\u062A \u0645\u0639\u062F\u0646\u064A\u0629 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0645\u0645\u0631\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_97.jpg",
+    "galleryImages": [
+      "/assets/products/img_97.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "1.00M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "1.00 m",
+          "ar": "1.00 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin 1.00m Noire 20353(1,00)-BK",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 1.00\u0645 \u0623\u0633\u0648\u062F 20353(1,00)-BK"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20353(1,00)-BK hauteur 1m noire robuste pour \xE9clairage ext\xE9rieur.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20353(1,00)-BK \u0628\u0627\u0631\u062A\u0641\u0627\u0639 \u0645\u062A\u0631 \u0648\u0627\u062D\u062F \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F."
+    }
+  },
+  {
+    "id": "prod-20354-bk",
+    "slug": "applique-murale-exterieure-boule-noire-20354-bk",
+    "reference": "20354-BK",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Ext\xE9rieure Boule Noire",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0633\u0627\u0642 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Applique murale ext\xE9rieure noire avec globe opalin blanc.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0639 \u0643\u0631\u0629 \u0625\u0636\u0627\u0621\u0629 \u0628\u064A\u0636\u0627\u0621."
+    },
+    "detailedDescription": {
+      "fr": "Applique ext\xE9rieure en m\xE9tal noir mat surmont\xE9e d'une sph\xE8re blanche diffusante r\xE9sistante aux intemp\xE9ries.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0639 \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0645\u0648\u0632\u0639\u0629 \u0644\u0644\u0636\u0648\u0621 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0639\u0648\u0627\u0645\u0644 \u0627\u0644\u062C\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_98.jpg",
+    "galleryImages": [
+      "/assets/products/img_98.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Diffuseur",
+          "ar": "\u0627\u0644\u063A\u0637\u0627\u0621"
+        },
+        "value": {
+          "fr": "Globe blanc",
+          "ar": "\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "4 pi\xE8ces",
+          "ar": "4 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Boule Noire 20354-BK",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0643\u0631\u0629 \u0633\u0648\u062F\u0627\u0621 20354-BK"
+    },
+    "seoDescription": {
+      "fr": "Applique murale ext\xE9rieure 20354-BK noire avec globe blanc pour fa\xE7ade et jardin.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A 20354-BK \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    }
+  },
+  {
+    "id": "prod-b1-bk-wh",
+    "slug": "lampe-de-table-sculpturale-platre-noire-blanche-b1-bk-wh",
+    "reference": "B1-BK+WH",
+    "categoryId": "lampes-bureau-table",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lampe de Table Sculpturale Pl\xE2tre Noire & Blanche",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A \u0645\u0646 \u0627\u0644\u062C\u0628\u0633 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Lampe sculpturale artisanale en pl\xE2tre textur\xE9 noir et blanc globe G9.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A \u0628\u0642\u0627\u0639\u062F\u0629 \u062C\u0628\u0633 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636 \u0648\u0643\u0631\u0629 \u0632\u062C\u0627\u062C\u064A\u0629 G9."
+    },
+    "detailedDescription": {
+      "fr": "Lampe d\xE9corative Best Mark B1-BK+WH fabriqu\xE9e en pl\xE2tre \xE0 texture artistique noir et blanc avec boule lumineuse G9.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062F\u064A\u0643\u0648\u0631 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 B1-BK+WH \u0645\u0635\u0646\u0648\u0639 \u0645\u0646 \u0627\u0644\u062C\u0628\u0633 \u0627\u0644\u0641\u0646\u064A \u0628\u0627\u0644\u0644\u0648\u0646\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0623\u0628\u064A\u0636 \u0645\u0639 \u0643\u0631\u0629 \u0645\u0636\u064A\u0626\u0629 G9."
+    },
+    "image": "/assets/products/img_99.jpg",
+    "galleryImages": [
+      "/assets/products/img_99.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Pl\xE2tre (Bourdonel)",
+          "ar": "\u062C\u0628\u0633 \u0641\u0646\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "G9",
+          "ar": "G9"
+        }
+      },
+      {
+        "label": {
+          "fr": "Dimensions",
+          "ar": "\u0627\u0644\u0623\u0628\u0639\u0627\u062F"
+        },
+        "value": {
+          "fr": "18\xD712\xD716 cm",
+          "ar": "18\xD712\xD716 \u0633\u0645"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lampe Sculpturale Pl\xE2tre Noir & Blanc B1-BK+WH | Best Mark",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636 B1-BK+WH | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Lampe sculpturale Best Mark B1-BK+WH en pl\xE2tre textur\xE9 noir et blanc pour d\xE9coration moderne.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0641\u0646\u064A B1-BK+WH \u0645\u0646 Best Mark \u0628\u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0623\u0628\u064A\u0636 \u0644\u0644\u062F\u064A\u0643\u0648\u0631 \u0627\u0644\u0639\u0635\u0631\u064A."
+    }
+  },
+  {
+    "id": "prod-mx-5066-3000k-gy",
+    "slug": "applique-murale-up-down-led-ip65-grise-3000k-mx-5066-3000k-gy",
+    "reference": "MX-5066/3000K-GY",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Up & Down LED IP65 Grise 3000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0645\u0632\u062F\u0648\u062C \u0627\u0644\u0625\u0636\u0627\u0621\u0629 LED IP65 \u0631\u0645\u0627\u062F\u064A 3000K"
+    },
+    "shortDescription": {
+      "fr": "Applique murale moderne double faisceau Up & Down grise lumi\xE8re chaude 3000K IP65.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0628\u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644 \u0631\u0645\u0627\u062F\u064A \u062F\u0627\u0641\u0626 3000K \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale LED \xE9tanche IP65 finition grise diffusant un faisceau lumineux chaud 3000K haut et bas AC 85-265V.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0631\u0645\u0627\u062F\u064A \u064A\u0648\u0632\u0639 \u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 3000K \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644 \u0648\u064A\u0639\u0645\u0644 \u0639\u0644\u0649 85-265 \u0641\u0648\u0644\u062A."
+    },
+    "image": "/assets/products/img_100.jpg",
+    "galleryImages": [
+      "/assets/products/img_100.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3000K Gris"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Tension",
+          "ar": "\u0627\u0644\u062C\u0647\u062F"
+        },
+        "value": {
+          "fr": "85-265V",
+          "ar": "85-265 \u0641\u0648\u0644\u062A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur lumi\xE8re",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "3000K",
+          "ar": "3000K \u062F\u0627\u0641\u0626"
+        }
+      },
+      {
+        "label": {
+          "fr": "Protection",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP65",
+          "ar": "IP65"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique LED Up & Down IP65 Grise 3000K MX-5066",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0645\u0632\u062F\u0648\u062C \u0631\u0645\u0627\u062F\u064A 3000K MX-5066"
+    },
+    "seoDescription": {
+      "fr": "Applique murale Best Mark MX-5066 grise IP65 3000K pour fa\xE7ade mur et terrasse.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 MX-5066 \u0631\u0645\u0627\u062F\u064A IP65 3000K \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u0634\u0631\u0641\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-dp-12v-33-3a-400w",
+    "slug": "transformateur-led-slim-12v-33-3a-400w-dp-12v-33-3a-400w",
+    "reference": "DP-12V-33.3A-400W",
+    "categoryId": "materiel-electrique",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Transformateur LED Slim 12V 33.3A 400W",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED \u0633\u0644\u064A\u0645 12 \u0641\u0648\u0644\u062A 33.3 \u0623\u0645\u0628\u064A\u0631 400 \u0648\u0627\u0637"
+    },
+    "shortDescription": {
+      "fr": "Alimentation LED tr\xE8s haute puissance 12V DC 33.3A 400W.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A LED \u0639\u0627\u0644\u064A \u0627\u0644\u0642\u062F\u0631\u0629 12 \u0641\u0648\u0644\u062A 33.3 \u0623\u0645\u0628\u064A\u0631 400 \u0648\u0627\u0637."
+    },
+    "detailedDescription": {
+      "fr": "Transformateur Best Mark DP-400W-12V entr\xE9e 175-265V sortie 12V 33.3A puissance 400W avec ch\xE2ssis aluminium ventil\xE9.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 DP-400W-12V \u062F\u062E\u0644 175-265 \u0641\u0648\u0644\u062A \u0648\u062E\u0631\u062C 12 \u0641\u0648\u0644\u062A 33.3 \u0623\u0645\u0628\u064A\u0631 \u0628\u0642\u0648\u0629 400 \u0648\u0627\u0637."
+    },
+    "image": "/assets/products/img_101.jpg",
+    "galleryImages": [
+      "/assets/products/img_101.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "400W 12V"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u062F\u0631\u0629"
+        },
+        "value": {
+          "fr": "400W",
+          "ar": "400 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Sortie",
+          "ar": "\u0627\u0644\u062E\u0631\u062C"
+        },
+        "value": {
+          "fr": "12V 33.3A",
+          "ar": "12 \u0641\u0648\u0644\u062A 33.3 \u0623\u0645\u0628\u064A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "80 pi\xE8ces",
+          "ar": "80 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Transformateur LED 12V 33.3A 400W | Best Mark",
+      "ar": "\u0645\u062D\u0648\u0644 LED 12 \u0641\u0648\u0644\u062A 33.3 \u0623\u0645\u0628\u064A\u0631 400 \u0648\u0627\u0637 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Alimentation LED 12V 33.3A 400W Best Mark haute puissance pour installations professionnelles.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED 12 \u0641\u0648\u0644\u062A 33.3 \u0623\u0645\u0628\u064A\u0631 400 \u0648\u0627\u0637 \u0645\u0646 Best Mark \u0644\u0644\u0645\u0634\u0627\u0631\u064A\u0639 \u0627\u0644\u0643\u0628\u064A\u0631\u0629."
+    }
+  },
+  {
+    "id": "prod-20353-1-00-sn",
+    "slug": "borne-exterieure-jardin-lamelles-1-00m-inox-sn-20353-1-00-sn",
+    "reference": "20353-1.00-SN",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Lamelles 1.00m Inox (SN)",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0628\u062D\u0644\u0642\u0627\u062A 1.00 \u0645\u062A\u0631 \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+    },
+    "shortDescription": {
+      "fr": "Borne ext\xE9rieure de jardin \xE0 lamelles 1 m\xE8tre en acier inoxydable.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u062D\u0644\u0642\u0627\u062A \u062D\u062C\u0628 \u0627\u0644\u062A\u0648\u0647\u062C 1 \u0645\u062A\u0631 \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644."
+    },
+    "detailedDescription": {
+      "fr": "Potelet d'\xE9clairage ext\xE9rieur hauteur 1.00m en inox bross\xE9 (SN) avec diffuseur \xE0 lamelles anti-\xE9blouissement.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1.00 \u0645\u062A\u0631 \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u0635\u0642\u0648\u0644 \u0645\u0639 \u062D\u0644\u0642\u0627\u062A \u0645\u0639\u062F\u0646\u064A\u0629 \u0645\u0627\u0646\u0639\u0629 \u0644\u0644\u062A\u0648\u0647\u062C."
+    },
+    "image": "/assets/products/img_102.jpg",
+    "galleryImages": [
+      "/assets/products/img_102.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "1.00M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "1.00 m",
+          "ar": "1.00 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Inox (SN)",
+          "ar": "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin 1.00m Inox 20353(1,00)-SN",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 1.00\u0645 \u0633\u062A\u0627\u0646\u0644\u0633 20353(1,00)-SN"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20353(1,00)-SN en inox hauteur 1m pour all\xE9es et jardins.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20353(1,00)-SN \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 \u0645\u062A\u0631 \u0648\u0627\u062D\u062F."
+    }
+  },
+  {
+    "id": "prod-qd-6-wh-pvc",
+    "slug": "support-spot-encastrable-carre-pvc-blanc-qd-6-wh-pvc",
+    "reference": "QD-6-WH-PVC",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Carr\xE9 PVC Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 PVC \u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot carr\xE9 orientable en PVC blanc mat.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0637\u0641\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable carr\xE9 QD-6 en PVC blanc mat l\xE9ger et durable avec anneau orientable.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 QD-6 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0637\u0641\u064A \u062E\u0641\u064A\u0641 \u0648\u0645\u062A\u064A\u0646 \u0645\u0639 \u062D\u0644\u0642\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647."
+    },
+    "image": "/assets/products/img_103.jpg",
+    "galleryImages": [
+      "/assets/products/img_103.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Carr\xE9 PVC Blanc QD-6",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 PVC \u0623\u0628\u064A\u0636 QD-6"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable carr\xE9 QD-6 en PVC blanc pratique et \xE9conomique pour faux plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 QD-6 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636 \u0639\u0645\u0644\u064A \u0648\u0627\u0642\u062A\u0635\u0627\u062F\u064A \u0644\u0644\u0623\u0633\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0642\u0629."
+    }
+  },
+  {
+    "id": "prod-9838-1-bk",
+    "slug": "suspension-cage-metallique-noire-cone-blanc-9838-1-bk",
+    "reference": "9838/1-BK",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Cage M\xE9tallique Noire C\xF4ne Blanc",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0642\u0641\u0635 \u0645\u0639\u062F\u0646\u064A \u0623\u0633\u0648\u062F \u0648\u0645\u062E\u0631\u0648\u0637 \u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Suspension cage filaire noire avec abat-jour conique int\xE9rieur blanc.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0642\u0641\u0635 \u0645\u0639\u062F\u0646\u064A \u0623\u0633\u0648\u062F \u0648\u063A\u0637\u0627\u0621 \u0645\u062E\u0631\u0648\u0637\u064A \u0623\u0628\u064A\u0636 \u062F\u0627\u062E\u0644\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu design industriel chic en fil d'acier noir formant une cage g\xE9om\xE9trique autour d'un c\xF4ne blanc.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0623\u0646\u064A\u0642 \u0645\u0646 \u0627\u0644\u0623\u0633\u0644\u0627\u0643 \u0627\u0644\u0645\u0639\u062F\u0646\u064A\u0629 \u0627\u0644\u0633\u0648\u062F\u0627\u0621 \u062A\u062D\u064A\u0637 \u0628\u0645\u062E\u0631\u0648\u0637 \u0623\u0628\u064A\u0636 \u0644\u0625\u0636\u0627\u0621\u0629 \u0645\u0631\u064A\u062D\u0629."
+    },
+    "image": "/assets/products/img_104.jpg",
+    "galleryImages": [
+      "/assets/products/img_104.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal",
+          "ar": "\u0645\u0639\u062F\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "1 pi\xE8ce",
+          "ar": "1 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Cage M\xE9tallique Noire 9838/1-BK",
+      "ar": "\u062B\u0631\u064A\u0627 \u0642\u0641\u0635 \u0645\u0639\u062F\u0646\u064A \u0623\u0633\u0648\u062F 9838/1-BK"
+    },
+    "seoDescription": {
+      "fr": "Suspension cage filaire noire 9838/1-BK au style moderne pour cuisine salle \xE0 manger et caf\xE9.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0642\u0641\u0635 \u0645\u0639\u062F\u0646\u064A \u0623\u0633\u0648\u062F 9838/1-BK \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0644\u0644\u0645\u0637\u0628\u062E \u0648\u0645\u0627\u0626\u062F\u0629 \u0627\u0644\u0637\u0639\u0627\u0645 \u0648\u0627\u0644\u0645\u0642\u0627\u0647\u064A."
+    }
+  },
+  {
+    "id": "prod-0145-wh",
+    "slug": "suspension-porcelaine-texturee-blanche-organique-e27-0145-wh",
+    "reference": "0145/WH",
+    "categoryId": "suspensions-modernes",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Porcelaine Textur\xE9e Blanche Organique E27",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0645\u0632\u062E\u0631\u0641 \u0623\u0628\u064A\u0636 \u062A\u0635\u0645\u064A\u0645 \u0645\u0645\u0648\u062C E27"
+    },
+    "shortDescription": {
+      "fr": "Suspension sculpturale en porcelaine textur\xE9e blanche forme ondul\xE9e E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u062A\u0635\u0645\u064A\u0645 \u0645\u0645\u0648\u062C \u0645\u0642\u0628\u0633 E27."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu Best Mark 0145/WH en porcelaine blanche \xE0 texture organique et silhouette naturelle \xE9vas\xE9e.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0145/WH \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u0634\u0643\u0644 \u0627\u0646\u0633\u064A\u0627\u0628\u064A \u0645\u0633\u062A\u0648\u062D\u0649 \u0645\u0646 \u0627\u0644\u0637\u0628\u064A\u0639\u0629."
+    },
+    "image": "/assets/products/img_105.jpg",
+    "galleryImages": [
+      "/assets/products/img_105.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Porcelaine",
+          "ar": "\u0628\u0648\u0631\u0633\u0644\u064A\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark",
+          "ar": "Best Mark"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Porcelaine Blanche 0145/WH | Best Mark",
+      "ar": "\u062B\u0631\u064A\u0627 \u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0623\u0628\u064A\u0636 0145/WH | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Suspension design Best Mark 0145/WH en porcelaine blanche textur\xE9e avec douille E27.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 0145/WH \u0645\u0646 \u0627\u0644\u0628\u0648\u0631\u0633\u0644\u064A\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u0632\u062E\u0631\u0641 \u0628\u0645\u0642\u0628\u0633 E27."
+    }
+  },
+  {
+    "id": "prod-20355-1-00-bk",
+    "slug": "borne-exterieure-jardin-boule-1-00m-noire-20355-1-00-bk",
+    "reference": "20355-1.00-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Boule 1.00m Noire",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 1.00 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Borne de jardin hauteur 1 m\xE8tre m\xE2t noir et globe opalin blanc.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u0644\u0644\u062D\u062F\u064A\u0642\u0629 \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1 \u0645\u062A\u0631 \u0628\u0633\u0627\u0642 \u0623\u0633\u0648\u062F \u0648\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621."
+    },
+    "detailedDescription": {
+      "fr": "Potelet d'\xE9clairage ext\xE9rieur hauteur 1.00m en m\xE9tal noir avec grand globe blanc opalin id\xE9al pour all\xE9es et jardins.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1.00 \u0645\u062A\u0631 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0639 \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0645\u0645\u0631\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_106.jpg",
+    "galleryImages": [
+      "/assets/products/img_106.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "1.00M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "1.00 m",
+          "ar": "1.00 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "4 pi\xE8ces",
+          "ar": "4 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin Boule 1.00m 20355-(1,00)-BK",
+      "ar": "\u0639\u0645\u0648\u062F \u062D\u062F\u064A\u0642\u0629 \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 1.00\u0645 20355-(1,00)-BK"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20355-(1,00)-BK hauteur 1m noire avec globe blanc.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20355-(1,00)-BK \u0628\u0627\u0631\u062A\u0641\u0627\u0639 1 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F \u0628\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621."
+    }
+  },
+  {
+    "id": "prod-qd-5-bk-gold",
+    "slug": "support-spot-encastrable-carre-pvc-noir-or-uv-qd-5-bk-gold",
+    "reference": "QD-5-BK-GOLD",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Carr\xE9 PVC Noir & Or UV",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 PVC \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A \u0644\u0627\u0645\u0639"
+    },
+    "shortDescription": {
+      "fr": "Support spot carr\xE9 PVC noir avec r\xE9flecteur int\xE9rieur dor\xE9 UV.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 PVC \u0623\u0633\u0648\u062F \u0645\u0639 \u0639\u0627\u0643\u0633 \u062F\u0627\u062E\u0644\u064A \u0630\u0647\u0628\u064A \u0644\u0627\u0645\u0639."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable carr\xE9 QD-5 en PVC noir mat dot\xE9 d'un r\xE9flecteur dor\xE9 UV brillant pour un \xE9clairage \xE9l\xE9gant.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 QD-5 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0639 \u0639\u0627\u0643\u0633 \u062F\u0627\u062E\u0644\u064A \u0630\u0647\u0628\u064A \u0644\u0627\u0645\u0639 \u0644\u0625\u0636\u0627\u0621\u0629 \u0631\u0627\u0642\u064A\u0629."
+    },
+    "image": "/assets/products/img_107.jpg",
+    "galleryImages": [
+      "/assets/products/img_107.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Or UV",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Carr\xE9 Noir & Or UV QD-5",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A QD-5"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable carr\xE9 QD-5 noir et or UV en PVC design moderne et \xE9conomique.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 QD-5 \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A \u0645\u0646 \u0627\u0644\u0640 PVC \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0648\u0627\u0642\u062A\u0635\u0627\u062F\u064A."
+    }
+  },
+  {
+    "id": "prod-qd-2-bk-pvc",
+    "slug": "support-spot-encastrable-rond-double-anneau-pvc-noir-qd-2-bk-pvc",
+    "reference": "QD-2-BK-PVC",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond Double Anneau PVC Noir",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0628\u062D\u0644\u0642\u0629 \u0645\u0632\u062F\u0648\u062C\u0629 PVC \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond PVC noir double anneau orientable.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F \u0628\u062D\u0644\u0642\u0629 \u0645\u0632\u062F\u0648\u062C\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond QD-2 en PVC noir mat avec double bague int\xE9rieure orientable et clips orange robustes.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-2 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0628\u062D\u0644\u0642\u0629 \u062F\u0627\u062E\u0644\u064A\u0629 \u0645\u0632\u062F\u0648\u062C\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0648\u0645\u0634\u0627\u0628\u0643 \u062A\u062B\u0628\u064A\u062A \u0642\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_108.jpg",
+    "galleryImages": [
+      "/assets/products/img_108.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond PVC Noir QD-2",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F QD-2"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond QD-2 en PVC noir orientable pratique et \xE9conomique.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-2 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0648\u0627\u0642\u062A\u0635\u0627\u062F\u064A."
+    }
+  },
+  {
+    "id": "prod-lustre-cristal-01",
+    "slug": "lustre-cascade-cristal-led-blanc-emeraude-lustre-cristal-01",
+    "reference": "LUSTRE-CRISTAL-01",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lustre Cascade Cristal LED Blanc & \xC9meraude",
+      "ar": "\u062B\u0631\u064A\u0627 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0634\u0644\u0627\u0644 LED \u0623\u0628\u064A\u0636 \u0648\u0623\u062E\u0636\u0631 \u0632\u0645\u0631\u062F\u064A"
+    },
+    "shortDescription": {
+      "fr": "Lustre cascade design avec cristaux transparents et vert \xE9meraude.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0634\u0644\u0627\u0644 \u0641\u0627\u062E\u0631\u0629 \u0628\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0634\u0641\u0627\u0641 \u0648\u0623\u062E\u0636\u0631 \u0632\u0645\u0631\u062F\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Suspension moderne en cascade avec base chrom\xE9e LED int\xE9gr\xE9e et pampilles en cristal taill\xE9 blanc et \xE9meraude id\xE9ale pour salons et escaliers.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0634\u0644\u0627\u0644 \u0648\u0642\u0627\u0639\u062F\u0629 \u0643\u0631\u0648\u0645 \u0628\u0625\u0636\u0627\u0621\u0629 LED \u0645\u062F\u0645\u062C\u0629 \u0645\u0639 \u0623\u062D\u062C\u0627\u0631 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0628\u064A\u0636\u0627\u0621 \u0648\u062E\u0636\u0631\u0627\u0621 \u0632\u0645\u0631\u062F\u064A\u0629 \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0635\u0627\u0644\u0648\u0646\u0627\u062A \u0648\u0627\u0644\u0633\u0644\u0627\u0644\u0645."
+    },
+    "image": "/assets/products/img_01.jpg",
+    "galleryImages": [
+      "/assets/products/img_01.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "\xC9clairage",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "LED int\xE9gr\xE9",
+          "ar": "LED \u0645\u062F\u0645\u062C"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Chrome, Cristal Blanc & Vert",
+          "ar": "\u0643\u0631\u0648\u0645\u060C \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0623\u0628\u064A\u0636 \u0648\u0623\u062E\u0636\u0631"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lustre Cascade Cristal LED Moderne | \xC9clairage Salon",
+      "ar": "\u062B\u0631\u064A\u0627 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0634\u0644\u0627\u0644 LED \u0639\u0635\u0631\u064A\u0629 | \u0625\u0646\u0627\u0631\u0629 \u0627\u0644\u0635\u0627\u0644\u0648\u0646"
+    },
+    "seoDescription": {
+      "fr": "D\xE9couvrez ce lustre cascade en cristal blanc et \xE9meraude avec \xE9clairage LED int\xE9gr\xE9 pour un salon \xE9l\xE9gant.",
+      "ar": "\u0627\u0643\u062A\u0634\u0641 \u062B\u0631\u064A\u0627 \u0627\u0644\u0634\u0644\u0627\u0644 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u0648\u0627\u0644\u0623\u062E\u0636\u0631 \u0627\u0644\u0632\u0645\u0631\u062F\u064A \u0645\u0639 \u0625\u0636\u0627\u0621\u0629 LED \u0645\u062F\u0645\u062C\u0629 \u0644\u0623\u0646\u0627\u0642\u0629 \u0635\u0627\u0644\u0648\u0646\u0643."
+    }
+  },
+  {
+    "id": "prod-6202-w-bg",
+    "slug": "applique-murale-exterieure-vintage-dore-antique-6202-w-bg",
+    "reference": "6202/W-BG",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Ext\xE9rieure Vintage Dor\xE9 Antique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "shortDescription": {
+      "fr": "Applique murale style lanterne vintage finition or antique.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0641\u0627\u0646\u0648\u0633 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0628\u0644\u0648\u0646 \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale ext\xE9rieure robuste au design lanterne feuille et cage m\xE9tallique id\xE9ale pour fa\xE7ades jardins et terrasses.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0645\u062A\u064A\u0646 \u0628\u062A\u0635\u0645\u064A\u0645 \u0641\u0627\u0646\u0648\u0633 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0648\u0642\u0641\u0635 \u0645\u0639\u062F\u0646\u064A \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642 \u0648\u0627\u0644\u0634\u0631\u0641\u0627\u062A."
+    },
+    "image": "/assets/products/img_02.jpg",
+    "galleryImages": [
+      "/assets/products/img_02.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 250,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Finition",
+          "ar": "\u0627\u0644\u062A\u0634\u0637\u064A\u0628"
+        },
+        "value": {
+          "fr": "Dor\xE9 Antique",
+          "ar": "\u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "12 pi\xE8ces",
+          "ar": "12 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Vintage 6202/W-BG | \xC9clairage Ext\xE9rieur",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0643\u0644\u0627\u0633\u064A\u0643\u064A 6202/W-BG | \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A\u0629"
+    },
+    "seoDescription": {
+      "fr": "Applique murale ext\xE9rieure vintage 6202/W-BG en dor\xE9 antique robuste et \xE9l\xE9gante pour fa\xE7ade et jardin.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0643\u0644\u0627\u0633\u064A\u0643\u064A 6202/W-BG \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0639\u062A\u064A\u0642 \u0645\u062A\u064A\u0646 \u0648\u0623\u0646\u064A\u0642 \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    }
+  },
+  {
+    "id": "prod-20bg-1-200w",
+    "slug": "alimentation-rail-magnetique-200w-lux-20bg-1-200w",
+    "reference": "20BG-1-200W",
+    "categoryId": "materiel-electrique",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Alimentation Rail Magn\xE9tique 200W LUX",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 200 \u0648\u0627\u0637 LUX"
+    },
+    "shortDescription": {
+      "fr": "Power supply 200W pour syst\xE8me de rail magn\xE9tique LED.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0628\u0642\u0648\u0629 200 \u0648\u0627\u0637 \u0644\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 LED."
+    },
+    "detailedDescription": {
+      "fr": "Alimentation encastrable pour rail magn\xE9tique 220-240V puissance max 200W avec protection int\xE9gr\xE9e norme CE.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0645\u062F\u0645\u062C \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u064A\u0639\u0645\u0644 \u0639\u0644\u0649 220-240 \u0641\u0648\u0644\u062A \u0628\u0642\u0648\u0629 \u0642\u0635\u0648\u0649 200 \u0648\u0627\u0637 \u0648\u0645\u0639\u064A\u0627\u0631 \u0627\u0644\u062C\u0648\u062F\u0629 CE."
+    },
+    "image": "/assets/products/img_03.jpg",
+    "galleryImages": [
+      "/assets/products/img_03.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 0,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "200W"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "200W",
+          "ar": "200 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Tension",
+          "ar": "\u0627\u0644\u062C\u0647\u062F"
+        },
+        "value": {
+          "fr": "220-240V",
+          "ar": "220-240 \u0641\u0648\u0644\u062A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Indice",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP20",
+          "ar": "IP20"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Alimentation Rail Magn\xE9tique 200W 20BG-1 | LUX",
+      "ar": "\u0645\u062D\u0648\u0644 \u0633\u0643\u0629 \u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 200 \u0648\u0627\u0637 20BG-1 | LUX"
+    },
+    "seoDescription": {
+      "fr": "Achetez votre alimentation 200W 20BG-1 pour rail magn\xE9tique LED haute performance au meilleur prix.",
+      "ar": "\u0627\u062D\u0635\u0644 \u0639\u0644\u0649 \u0645\u062D\u0648\u0644 \u0627\u0644\u0637\u0627\u0642\u0629 200 \u0648\u0627\u0637 20BG-1 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u0628\u0623\u0639\u0644\u0649 \u062C\u0648\u062F\u0629 \u0648\u0623\u0641\u0636\u0644 \u062B\u0645\u0646."
+    }
+  },
+  {
+    "id": "prod-sbt-101-wh",
+    "slug": "support-spot-encastrable-carre-aluminium-blanc-sbt-101-wh",
+    "reference": "SBT-101-WH",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Carr\xE9 Aluminium Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot carr\xE9 orientable en aluminium blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Support de spot encastrable 1 t\xEAte en aluminium blanc durable et r\xE9sistant avec ressorts de fixation.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0628\u0641\u062A\u062D\u0629 \u0648\u0627\u062D\u062F\u0629 \u0645\u0635\u0646\u0648\u0639 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636 \u0627\u0644\u0645\u062A\u064A\u0646 \u0645\u0639 \u0645\u0634\u0627\u0628\u0643 \u062A\u062B\u0628\u064A\u062A \u0642\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_04.jpg",
+    "galleryImages": [
+      "/assets/products/img_04.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 55,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "50 pi\xE8ces",
+          "ar": "50 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Carr\xE9 Aluminium Blanc SBT 101",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0628\u064A\u0636 SBT 101"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable carr\xE9 en aluminium blanc SBT 101 orientable et robuste pour faux plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636 SBT 101 \u0639\u0645\u0644\u064A \u0648\u0645\u062A\u064A\u0646 \u0644\u0644\u0623\u0633\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0642\u0629."
+    }
+  },
+  {
+    "id": "prod-bm-app-chg-g",
+    "slug": "applique-murale-moderne-led-chargeur-sans-fil-usb-spot-gauche-bm-app-chg-g",
+    "reference": "BM-APP-CHG-G",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Moderne LED Chargeur Sans Fil & USB (Spot Gauche)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A LED \u0645\u0639 \u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648USB (\u0633\u0628\u0648\u062A \u064A\u0633\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Applique murale noir mat avec chargeur sans fil port USB et spot orientable.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A \u0645\u0639 \u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0645\u0646\u0641\u0630 USB \u0648\u0633\u0628\u0648\u062A \u0645\u0648\u062C\u0647."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale multifonction de chevet noir mat \xE9quip\xE9e d'un chargeur induction sans fil port USB commandes tactiles et spot LED orientable \xE0 gauche.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0644\u063A\u0631\u0641 \u0627\u0644\u0646\u0648\u0645 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0632\u0648\u062F \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0645\u0646\u0641\u0630 USB \u0648\u0623\u0632\u0631\u0627\u0631 \u062A\u062D\u0643\u0645 \u0648\u0633\u0628\u0648\u062A LED \u0645\u0648\u062C\u0647 \u0639\u0644\u0649 \u0627\u0644\u064A\u0633\u0627\u0631."
+    },
+    "image": "/assets/products/img_05.jpg",
+    "galleryImages": [
+      "/assets/products/img_05.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 380,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Spot Gauche"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir Mat",
+          "ar": "\u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Tension",
+          "ar": "\u0627\u0644\u062C\u0647\u062F"
+        },
+        "value": {
+          "fr": "220-240V",
+          "ar": "220-240 \u0641\u0648\u0644\u062A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Options",
+          "ar": "\u0627\u0644\u0645\u0632\u0627\u064A\u0627"
+        },
+        "value": {
+          "fr": "Chargeur sans fil, USB, Tactile",
+          "ar": "\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A\u060C USB\u060C \u062A\u062D\u0643\u0645 \u0644\u0645\u0633\u064A"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale LED Chargeur Sans Fil & USB | Best Mark",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648USB | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Applique murale moderne Best Mark avec chargeur sans fil port USB et spot LED id\xE9ale pour chambre et h\xF4tel.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0645\u0646\u0641\u0630 USB \u0645\u062B\u0627\u0644\u064A \u0644\u063A\u0631\u0641 \u0627\u0644\u0646\u0648\u0645 \u0648\u0627\u0644\u0641\u0646\u0627\u062F\u0642."
+    }
+  },
+  {
+    "id": "prod-833-2",
+    "slug": "suspension-moderne-doree-2-boules-verre-opalin-833-2",
+    "reference": "833/2",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Moderne Dor\xE9e 2 Boules Verre Opalin",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0643\u0631\u062A\u064A\u0646 \u0645\u0646 \u0627\u0644\u0632\u062C\u0627\u062C \u0627\u0644\u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Suspension \xE9l\xE9gante finition dor\xE9e avec 2 globes en verre blanc.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0623\u0646\u064A\u0642\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0645\u0639 \u0643\u0631\u062A\u064A\u0646 \u0632\u062C\u0627\u062C\u064A\u062A\u064A\u0646."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu design minimaliste en m\xE9tal dor\xE9 bross\xE9 et deux diffuseurs sph\xE9riques en verre opalin offrant une lumi\xE8re douce.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0628\u0633\u064A\u0637 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0648\u0643\u0631\u062A\u064A\u0646 \u0645\u0646 \u0627\u0644\u0632\u062C\u0627\u062C \u0627\u0644\u0645\u062B\u0644\u062C \u0644\u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 \u0648\u0645\u0631\u064A\u062D\u0629."
+    },
+    "image": "/assets/products/img_06.jpg",
+    "galleryImages": [
+      "/assets/products/img_06.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 280,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Diffuseur",
+          "ar": "\u0627\u0644\u063A\u0637\u0627\u0621"
+        },
+        "value": {
+          "fr": "Verre opalin",
+          "ar": "\u0632\u062C\u0627\u062C \u0645\u062B\u0644\u062C"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre de lampes",
+          "ar": "\u0639\u062F\u062F \u0627\u0644\u0645\u0635\u0627\u0628\u064A\u062D"
+        },
+        "value": {
+          "fr": "2",
+          "ar": "2"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Dor\xE9e 2 Boules Verre 833/2 | Luminaire Moderne",
+      "ar": "\u062B\u0631\u064A\u0627 \u0630\u0647\u0628\u064A\u0629 \u0643\u0631\u062A\u064A\u0646 \u0632\u062C\u0627\u062C 833/2 | \u0625\u0636\u0627\u0621\u0629 \u0639\u0635\u0631\u064A\u0629"
+    },
+    "seoDescription": {
+      "fr": "Apportez une touche raffin\xE9e \xE0 votre chambre ou salon avec cette suspension dor\xE9e \xE0 2 boules en verre.",
+      "ar": "\u0623\u0636\u0641 \u0644\u0645\u0633\u0629 \u0631\u0627\u0642\u064A\u0629 \u0644\u063A\u0631\u0641\u062A\u0643 \u0645\u0639 \u0647\u0630\u0647 \u0627\u0644\u062B\u0631\u064A\u0627 \u0627\u0644\u0630\u0647\u0628\u064A\u0629 \u0627\u0644\u0639\u0635\u0631\u064A\u0629 \u0630\u0627\u062A \u0627\u0644\u0643\u0631\u062A\u064A\u0646 \u0627\u0644\u0632\u062C\u0627\u062C\u064A\u062A\u064A\u0646."
+    }
+  },
+  {
+    "id": "prod-a01-bk",
+    "slug": "support-spot-encastrable-rond-aluminium-noir-a01-bk",
+    "reference": "A01-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond Aluminium Noir",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond en aluminium finition noir et chrome.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0643\u0631\u0648\u0645."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond \xE9l\xE9gant A01 finition noire avec anneau int\xE9rieur chrom\xE9 et clips de fixation solides.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u063A\u0627\u0637\u0633 A01 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0639 \u062D\u0644\u0642\u0629 \u062F\u0627\u062E\u0644\u064A\u0629 \u0643\u0631\u0648\u0645 \u0648\u0645\u0634\u0627\u0628\u0643 \u062A\u062B\u0628\u064A\u062A \u0642\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_07.jpg",
+    "galleryImages": [
+      "/assets/products/img_07.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 12,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir / Chrome",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0643\u0631\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Encastrable Rond Noir A01 | Aluminium",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0623\u0633\u0648\u062F A01 | \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond A01 en aluminium noir r\xE9sistant et design moderne pour plafonds.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u063A\u0627\u0637\u0633 A01 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0648\u0645\u062A\u064A\u0646 \u0644\u0644\u0623\u0633\u0642\u0641."
+    }
+  },
+  {
+    "id": "prod-857-3",
+    "slug": "suspension-moderne-doree-3-boules-verre-opalin-857-3",
+    "reference": "857/3",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Moderne Dor\xE9e 3 Boules Verre Opalin",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629"
+    },
+    "shortDescription": {
+      "fr": "Suspension dor\xE9e design contemporain \xE0 3 globes en verre opalin.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0630\u0647\u0628\u064A\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u06483 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 \u0628\u064A\u0636\u0627\u0621."
+    },
+    "detailedDescription": {
+      "fr": "Lustre suspendu dor\xE9 \xE0 3 sph\xE8res en verre d\xE9poli offrant un \xE9clairage chaleureux parfait pour chambre ou salon.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 3 \u0643\u0631\u0627\u062A \u0645\u0646 \u0627\u0644\u0632\u062C\u0627\u062C \u0627\u0644\u0645\u062B\u0644\u062C \u062A\u0645\u0646\u062D \u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u063A\u0631\u0641 \u0627\u0644\u0646\u0648\u0645 \u0648\u0627\u0644\u0635\u0627\u0644\u0648\u0646\u0627\u062A."
+    },
+    "image": "/assets/products/img_08.jpg",
+    "galleryImages": [
+      "/assets/products/img_08.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 350,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Verre",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0632\u062C\u0627\u062C"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre de lampes",
+          "ar": "\u0639\u062F\u062F \u0627\u0644\u0645\u0635\u0627\u0628\u064A\u062D"
+        },
+        "value": {
+          "fr": "3",
+          "ar": "3"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Dor\xE9e 3 Boules Verre 857/3 | \xC9clairage Design",
+      "ar": "\u062B\u0631\u064A\u0627 \u0630\u0647\u0628\u064A\u0629 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C 857/3 | \u0625\u0646\u0627\u0631\u0629 \u0639\u0635\u0631\u064A\u0629"
+    },
+    "seoDescription": {
+      "fr": "Suspension moderne 857/3 finition dor\xE9e avec 3 globes en verre pour une d\xE9coration int\xE9rieure \xE9l\xE9gante.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 857/3 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0645\u0639 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 \u0644\u062F\u064A\u0643\u0648\u0631 \u062F\u0627\u062E\u0644\u064A \u0623\u0646\u064A\u0642."
+    }
+  },
+  {
+    "id": "prod-mg-48v-200w",
+    "slug": "transformateur-led-driver-48v-200w-rail-magnetique-mg-48v-200w",
+    "reference": "MG-48V/200W",
+    "categoryId": "materiel-electrique",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Transformateur LED Driver 48V 200W Rail Magn\xE9tique",
+      "ar": "\u0645\u062D\u0648\u0644 LED \u062F\u0631\u0627\u064A\u0641\u0631 48 \u0641\u0648\u0644\u062A 200 \u0648\u0627\u0637 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629"
+    },
+    "shortDescription": {
+      "fr": "Driver LED 48V DC 200W 4A pour syst\xE8me rail magn\xE9tique.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED 48 \u0641\u0648\u0644\u062A 200 \u0648\u0627\u0637 4 \u0623\u0645\u0628\u064A\u0631 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Alimentation Best Mark mod\xE8le 48V 200W con\xE7ue pour rails magn\xE9tiques entr\xE9e 185-265V sortie 48V DC 4A.",
+      "ar": "\u0645\u062D\u0648\u0644 LED \u0645\u0646 Best Mark \u0628\u0642\u062F\u0631\u0629 200 \u0648\u0627\u0637 \u0648\u062C\u0647\u062F 48 \u0641\u0648\u0644\u062A \u0645\u0635\u0645\u0645 \u0644\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629."
+    },
+    "image": "/assets/products/img_09.jpg",
+    "galleryImages": [
+      "/assets/products/img_09.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 180,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "48V 200W"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u062F\u0631\u0629"
+        },
+        "value": {
+          "fr": "200W",
+          "ar": "200 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Sortie",
+          "ar": "\u0627\u0644\u062E\u0631\u062C"
+        },
+        "value": {
+          "fr": "48V DC 4A",
+          "ar": "48 \u0641\u0648\u0644\u062A 4 \u0623\u0645\u0628\u064A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Entr\xE9e",
+          "ar": "\u0627\u0644\u062F\u062E\u0644"
+        },
+        "value": {
+          "fr": "185-265V",
+          "ar": "185-265 \u0641\u0648\u0644\u062A"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "LED Driver 48V 200W MG-48V/200W | Best Mark",
+      "ar": "\u0645\u062D\u0648\u0644 LED \u062F\u0631\u0627\u064A\u0641\u0631 48 \u0641\u0648\u0644\u062A 200 \u0648\u0627\u0637 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "LED Driver 48V 200W haute fiabilit\xE9 pour rail magn\xE9tique Best Mark disponible au Maroc.",
+      "ar": "\u0645\u062D\u0648\u0644 LED \u062F\u0631\u0627\u064A\u0641\u0631 48 \u0641\u0648\u0644\u062A 200 \u0648\u0627\u0637 \u0639\u0627\u0644\u064A \u0627\u0644\u0643\u0641\u0627\u0621\u0629 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u0645\u062A\u0648\u0641\u0631 \u0627\u0644\u0622\u0646."
+    }
+  },
+  {
+    "id": "prod-811c",
+    "slug": "lampe-de-bureau-articulee-e27-4-couleurs-811c",
+    "reference": "811C",
+    "categoryId": "lampes-bureau-table",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lampe de Bureau Articul\xE9e E27 (4 Couleurs)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0645\u0643\u062A\u0628 \u0645\u0641\u0635\u0644\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0639\u062F\u064A\u0644 E27 (4 \u0623\u0644\u0648\u0627\u0646)"
+    },
+    "shortDescription": {
+      "fr": "Lampe de bureau \xE0 bras articul\xE9 r\xE9glable douille E27 base stable.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0645\u0643\u062A\u0628 \u0628\u0630\u0631\u0627\u0639 \u0645\u0641\u0635\u0644\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0639\u062F\u064A\u0644 \u0648\u0642\u0627\u0639\u062F\u0629 \u062B\u0627\u0628\u062A\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Lampe de table pratique avec bras articul\xE9 orientable base stable interrupteur sur c\xE2ble et douille standard E27 disponible en 4 couleurs.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0645\u0643\u062A\u0628 \u0648\u0637\u0627\u0648\u0644\u0629 \u0639\u0645\u0644\u064A \u0628\u0630\u0631\u0627\u0639 \u0645\u062A\u062D\u0631\u0643 \u0648\u0642\u0627\u0639\u062F\u0629 \u062B\u0627\u0628\u062A\u0629 \u0645\u0639 \u0645\u0641\u062A\u0627\u062D \u062A\u0634\u063A\u064A\u0644 \u0639\u0644\u0649 \u0627\u0644\u0633\u0644\u0643 \u0648\u0645\u0642\u0628\u0633 E27 \u0645\u062A\u0648\u0641\u0631 \u0628\u0640 4 \u0623\u0644\u0648\u0627\u0646."
+    },
+    "image": "/assets/products/img_10.jpg",
+    "galleryImages": [
+      "/assets/products/img_10.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 180,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Blanc",
+      "Noir",
+      "Rose",
+      "Rouge"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Douille",
+          "ar": "\u0627\u0644\u0645\u0642\u0628\u0633"
+        },
+        "value": {
+          "fr": "E27",
+          "ar": "E27"
+        }
+      },
+      {
+        "label": {
+          "fr": "Bras",
+          "ar": "\u0627\u0644\u0630\u0631\u0627\u0639"
+        },
+        "value": {
+          "fr": "Articul\xE9 r\xE9glable",
+          "ar": "\u0645\u0641\u0635\u0644\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0639\u062F\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "12 pi\xE8ces",
+          "ar": "12 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lampe de Bureau Articul\xE9e E27 811C | 4 Couleurs",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0645\u0643\u062A\u0628 \u0645\u0641\u0635\u0644\u064A E27 \u0645\u0648\u062F\u064A\u0644 811C | 4 \u0623\u0644\u0648\u0627\u0646"
+    },
+    "seoDescription": {
+      "fr": "Lampe de bureau articul\xE9e 811C avec douille E27 et base stable id\xE9ale pour \xE9tude et travail.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0645\u0643\u062A\u0628 \u0645\u0641\u0635\u0644\u064A 811C \u0639\u0645\u0644\u064A \u0628\u0642\u0627\u0639\u062F\u0629 \u062B\u0627\u0628\u062A\u0629 \u0648\u0645\u0642\u0628\u0633 E27 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u062F\u0631\u0627\u0633\u0629 \u0648\u0627\u0644\u0639\u0645\u0644."
+    }
+  },
+  {
+    "id": "prod-a01-wh",
+    "slug": "support-spot-encastrable-rond-aluminium-chrome-blanc-a01-wh",
+    "reference": "A01-WH",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond Aluminium Chrome/Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0643\u0631\u0648\u0645 \u0648\u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond en aluminium finition argent et chrome.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0628\u0644\u0648\u0646 \u0641\u0636\u064A \u0648\u0643\u0631\u0648\u0645."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond A01 finition argent\xE9e chrom\xE9e avec ressorts de fixation robustes.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u063A\u0627\u0637\u0633 A01 \u0628\u062A\u0634\u0637\u064A\u0628 \u0641\u0636\u064A \u0648\u0643\u0631\u0648\u0645 \u0644\u0627\u0645\u0639 \u0645\u0639 \u0645\u0634\u0627\u0628\u0643 \u062A\u062B\u0628\u064A\u062A \u0642\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_11.jpg",
+    "galleryImages": [
+      "/assets/products/img_11.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 12,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Argent / Chrome",
+          "ar": "\u0641\u0636\u064A \u0648\u0643\u0631\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Encastrable Rond A01-WH | Aluminium",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A A01-WH | \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond A01-WH en aluminium finition chrome brillant pour plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u063A\u0627\u0637\u0633 A01-WH \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0628\u062A\u0634\u0637\u064A\u0628 \u0643\u0631\u0648\u0645 \u0644\u0627\u0645\u0639 \u0644\u0644\u0623\u0633\u0642\u0641."
+    }
+  },
+  {
+    "id": "prod-sbt-103-wh",
+    "slug": "support-spot-encastrable-triple-aluminium-blanc-sbt-103-wh",
+    "reference": "SBT-103-WH",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Triple Aluminium Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0644\u0627\u062B\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot triple orientable en aluminium blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0644\u0627\u062B\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Support de spot encastrable rectangulaire \xE0 3 t\xEAtes orientables en aluminium blanc pour un \xE9clairage cibl\xE9 et puissant.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0633\u062A\u0637\u064A\u0644 \u0628\u0640 3 \u0641\u062A\u062D\u0627\u062A \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636 \u0644\u0625\u0636\u0627\u0621\u0629 \u0642\u0648\u064A\u0629 \u0648\u0645\u0648\u062C\u0647\u0629."
+    },
+    "image": "/assets/products/img_12.jpg",
+    "galleryImages": [
+      "/assets/products/img_12.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 95,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 T\xEAtes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "25 pi\xE8ces",
+          "ar": "25 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Triple Aluminium Blanc SBT 103",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0644\u0627\u062B\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0628\u064A\u0636 SBT 103"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable triple SBT 103 en aluminium blanc id\xE9al pour salons cuisines et magasins.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0644\u0627\u062B\u064A SBT 103 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0635\u0627\u0644\u0648\u0646\u0627\u062A \u0648\u0627\u0644\u0645\u0637\u0627\u0628\u062E \u0648\u0627\u0644\u0645\u062D\u0644\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-led-2835-120d",
+    "slug": "rouleau-ruban-led-2835-120d-haute-luminosite-led-2835-120d",
+    "reference": "LED-2835-120D",
+    "categoryId": "eclairage-led",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Rouleau Ruban LED 2835 120D Haute Luminosit\xE9",
+      "ar": "\u0634\u0631\u064A\u0637 \u0644\u064A\u062F LED 2835 120D \u0639\u0627\u0644\u064A \u0627\u0644\u0625\u0636\u0627\u0621\u0629 (\u0644\u0644\u0645\u062A\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Ruban LED flexible 2835 haute densit\xE9 120 LED/m (prix au m\xE8tre).",
+      "ar": "\u0634\u0631\u064A\u0637 \u0625\u0636\u0627\u0621\u0629 LED \u0645\u0631\u0646 2835 \u0628\u0643\u062B\u0627\u0641\u0629 120 \u0644\u0645\u0628\u0629 \u0641\u064A \u0627\u0644\u0645\u062A\u0631 (\u0627\u0644\u062B\u0645\u0646 \u0644\u0644\u0645\u062A\u0631)."
+    },
+    "detailedDescription": {
+      "fr": "Bande LED flexible professionnelle sous gaine protectrice transparente type 2835-120D pour d\xE9coration et \xE9clairage indirect vendue au m\xE8tre.",
+      "ar": "\u0634\u0631\u064A\u0637 LED \u0645\u0631\u0646 \u0627\u062D\u062A\u0631\u0627\u0641\u064A \u0628\u063A\u0644\u0627\u0641 \u0634\u0641\u0627\u0641 \u0648\u0627\u0642\u064A \u0645\u0646 \u0646\u0648\u0639 2835-120D \u0644\u0644\u062F\u064A\u0643\u0648\u0631 \u0648\u0627\u0644\u0625\u0636\u0627\u0621\u0629 \u0627\u0644\u0645\u062E\u0641\u064A\u0629 \u064A\u0628\u0627\u0639 \u0628\u0627\u0644\u0645\u062A\u0631."
+    },
+    "image": "/assets/products/img_13.jpg",
+    "galleryImages": [
+      "/assets/products/img_13.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 15,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "m\xE8tre",
+      "ar": "\u0645\u062A\u0631"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Type",
+          "ar": "\u0627\u0644\u0646\u0648\u0639"
+        },
+        "value": {
+          "fr": "SMD 2835",
+          "ar": "SMD 2835"
+        }
+      },
+      {
+        "label": {
+          "fr": "Densit\xE9",
+          "ar": "\u0627\u0644\u0643\u062B\u0627\u0641\u0629"
+        },
+        "value": {
+          "fr": "120 LED/m",
+          "ar": "120 LED/\u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark / Sinolit",
+          "ar": "Best Mark / Sinolit"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Ruban LED 2835-120D au M\xE8tre | \xC9clairage Architectural",
+      "ar": "\u0634\u0631\u064A\u0637 LED 2835-120D \u0628\u0627\u0644\u0645\u062A\u0631 | \u0625\u0636\u0627\u0621\u0629 \u0645\u0639\u0645\u0627\u0631\u064A\u0629"
+    },
+    "seoDescription": {
+      "fr": "Ruban LED 2835-120D haute luminosit\xE9 \xE0 15 DH/m pour corniches profil\xE9s et fa\xE7ades.",
+      "ar": "\u0634\u0631\u064A\u0637 \u0625\u0636\u0627\u0621\u0629 LED 2835-120D \u0639\u0627\u0644\u064A \u0627\u0644\u0633\u0637\u0648\u0639 \u0628\u0640 15 \u062F\u0631\u0647\u0645 \u0644\u0644\u0645\u062A\u0631 \u0644\u0644\u062C\u0628\u0633 \u0648\u0627\u0644\u0628\u0631\u0648\u0641\u064A\u0644\u064A\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-prof-2010-1-3m",
+    "slug": "profile-aluminium-led-dore-2010-1-3-metres-prof-2010-1-3m",
+    "reference": "PROF-2010-1-3M",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Profil\xE9 Aluminium LED Dor\xE9 2010-1 (3 M\xE8tres)",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0644\u064A\u062F LED \u0630\u0647\u0628\u064A 2010-1 (3 \u0623\u0645\u062A\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Profil\xE9 aluminium gold pour ruban LED barre de 3 m\xE8tres.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0630\u0647\u0628\u064A \u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u0644\u064A\u062F \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631."
+    },
+    "detailedDescription": {
+      "fr": "Profil\xE9 en aluminium anodis\xE9 dor\xE9 mod\xE8le 2010-1 avec diffuseur opale assurant dissipation thermique et finition esth\xE9tique.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0630\u0647\u0628\u064A \u0645\u0648\u062F\u064A\u0644 2010-1 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0646\u0627\u0634\u0631 \u0644\u0644\u0636\u0648\u0621 \u0644\u062A\u0634\u062A\u064A\u062A \u0627\u0644\u062D\u0631\u0627\u0631\u0629 \u0648\u0645\u0646\u062D \u062A\u0634\u0637\u064A\u0628 \u0623\u0646\u064A\u0642."
+    },
+    "image": "/assets/products/img_14.jpg",
+    "galleryImages": [
+      "/assets/products/img_14.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 75,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Or (Gold)",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Longueur",
+          "ar": "\u0627\u0644\u0637\u0648\u0644"
+        },
+        "value": {
+          "fr": "3 m\xE8tres",
+          "ar": "3 \u0623\u0645\u062A\u0627\u0631"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Profil\xE9 LED Aluminium Gold 2010-1 / 3M",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u0630\u0647\u0628\u064A 2010-1 / 3M"
+    },
+    "seoDescription": {
+      "fr": "Profil\xE9 LED en aluminium dor\xE9 2010-1 longueur 3m avec diffuseur pour ruban LED.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u0630\u0647\u0628\u064A 2010-1 \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0639\u0627\u0632\u0644 \u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u0644\u064A\u062F."
+    }
+  },
+  {
+    "id": "prod-faz-4x4",
+    "slug": "echelle-aluminium-multi-positions-4-4-faz-4x4",
+    "reference": "FAZ-4x4",
+    "categoryId": "quincaillerie",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "\xC9chelle Aluminium Multi-Positions 4\xD74",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645\u0627\u062A 4\xD74"
+    },
+    "shortDescription": {
+      "fr": "\xC9chelle articul\xE9e multifonction en aluminium haute r\xE9sistance 4\xD74.",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0623\u0648\u0636\u0627\u0639 \u0642\u0627\u0628\u0644 \u0644\u0644\u0637\u064A \u0628\u0645\u062A\u0627\u0646\u0629 \u0639\u0627\u0644\u064A\u0629 4\xD74."
+    },
+    "detailedDescription": {
+      "fr": "\xC9chelle pliante polyvalente 4\xD74 en aluminium avec articulations renforc\xE9es barres stabilisatrices et grande capacit\xE9 de charge.",
+      "ar": "\u0633\u0644\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645\u0627\u062A 4\xD74 \u0645\u0646 \u0627\u0644\u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u062E\u0641\u064A\u0641 \u0648\u0627\u0644\u0645\u062A\u064A\u0646 \u0645\u0639 \u0645\u0641\u0635\u0644\u0627\u062A \u0642\u0648\u064A\u0629 \u0648\u0642\u0648\u0627\u0639\u062F \u062A\u062B\u0628\u064A\u062A \u0622\u0645\u0646\u0629."
+    },
+    "image": "/assets/products/img_15.jpg",
+    "galleryImages": [
+      "/assets/products/img_15.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 1800,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "4x4"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Structure",
+          "ar": "\u0627\u0644\u0647\u064A\u0643\u0644"
+        },
+        "value": {
+          "fr": "4\xD74 articul\xE9e",
+          "ar": "4\xD74 \u0645\u0641\u0635\u0644\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u0637\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Pieds",
+          "ar": "\u0627\u0644\u0642\u0648\u0627\u0639\u062F"
+        },
+        "value": {
+          "fr": "Antid\xE9rapants",
+          "ar": "\u0645\u0627\u0646\u0639\u0629 \u0644\u0644\u0627\u0646\u0632\u0644\u0627\u0642"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "\xC9chelle Aluminium Multi-Positions FAZ-4\xD74 | Quincaillerie",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0648\u0636\u0639\u064A\u0627\u062A FAZ-4\xD74 | \u0639\u062F\u0629 \u0645\u0647\u0646\u064A\u0629"
+    },
+    "seoDescription": {
+      "fr": "\xC9chelle aluminium multi-positions FAZ-4\xD74 robuste s\xFBre et facile \xE0 transporter pour tous travaux.",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0648\u0636\u0639\u064A\u0627\u062A FAZ-4\xD74 \u0645\u062A\u064A\u0646 \u0648\u0622\u0645\u0646 \u0648\u0633\u0647\u0644 \u0627\u0644\u0646\u0642\u0644 \u0644\u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0634\u063A\u0627\u0644."
+    }
+  },
+  {
+    "id": "prod-218-12",
+    "slug": "lustre-spoutnik-dore-12-lampes-cristal-218-12",
+    "reference": "218/12",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lustre Spoutnik Dor\xE9 12 Lampes Cristal",
+      "ar": "\u062B\u0631\u064A\u0627 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0630\u0647\u0628\u064A\u0629 12 \u0645\u0635\u0628\u0627\u062D \u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+    },
+    "shortDescription": {
+      "fr": "Lustre contemporain dor\xE9 12 bras avec coupelles cristal textur\xE9.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 12 \u0630\u0631\u0627\u0639 \u0648\u0623\u0642\u0631\u0627\u0635 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u0632\u062E\u0631\u0641\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Lustre spectaculaire style Spoutnik en m\xE9tal dor\xE9 brillant dot\xE9 de 12 diffuseurs en cristal textur\xE9 cr\xE9ant un effet lumineux luxueux.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0641\u0627\u062E\u0631\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0644\u0627\u0645\u0639 \u0645\u0632\u0648\u062F\u0629 \u0628\u0640 12 \u0642\u0637\u0639\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u0632\u062E\u0631\u0641\u0629 \u0644\u0625\u0636\u0627\u0621\u0629 \u0641\u062E\u0645\u0629."
+    },
+    "image": "/assets/products/img_16.jpg",
+    "galleryImages": [
+      "/assets/products/img_16.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 850,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "12 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre de t\xEAtes",
+          "ar": "\u0639\u062F\u062F \u0627\u0644\u0645\u0635\u0627\u0628\u064A\u062D"
+        },
+        "value": {
+          "fr": "12",
+          "ar": "12"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Cristal",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lustre Spoutnik Dor\xE9 12 Lampes Cristal 218/12",
+      "ar": "\u062B\u0631\u064A\u0627 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0630\u0647\u0628\u064A\u0629 12 \u0644\u0645\u0628\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 218/12"
+    },
+    "seoDescription": {
+      "fr": "Lustre design 218/12 \xE0 12 lampes en cristal et m\xE9tal dor\xE9 id\xE9al pour salon salle \xE0 manger et restaurant.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0641\u0627\u062E\u0631\u0629 218/12 \u0628\u0640 12 \u0645\u0635\u0628\u0627\u062D \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u0627\u0644\u0645\u0637\u0627\u0639\u0645."
+    }
+  },
+  {
+    "id": "prod-x3771-3",
+    "slug": "suspension-lineaire-doree-3-boules-verre-x3771-3",
+    "reference": "X3771/3",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Lin\xE9aire Dor\xE9e 3 Boules Verre",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629"
+    },
+    "shortDescription": {
+      "fr": "Suspension barre lin\xE9aire dor\xE9e avec 3 globes en verre blanc.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 \u062E\u0637\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0645\u0639 3 \u0643\u0631\u0627\u062A \u0645\u0646 \u0627\u0644\u0632\u062C\u0627\u062C \u0627\u0644\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu horizontal finition laiton dor\xE9 avec 3 boules en verre opalin id\xE9al au-dessus d'une table \xE0 manger ou \xEElot.",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 \u0623\u0646\u064A\u0642\u0629 \u0628\u062A\u0634\u0637\u064A\u0628 \u0630\u0647\u0628\u064A \u06483 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 \u0628\u064A\u0636\u0627\u0621 \u0645\u062B\u0627\u0644\u064A\u0629 \u0641\u0648\u0642 \u0645\u0627\u0626\u062F\u0629 \u0627\u0644\u0637\u0639\u0627\u0645 \u0623\u0648 \u0637\u0627\u0648\u0644\u0629 \u0627\u0644\u0645\u0637\u0628\u062E."
+    },
+    "image": "/assets/products/img_17.jpg",
+    "galleryImages": [
+      "/assets/products/img_17.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 600,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Diffuseur",
+          "ar": "\u0627\u0644\u063A\u0637\u0627\u0621"
+        },
+        "value": {
+          "fr": "Verre opalin",
+          "ar": "\u0632\u062C\u0627\u062C \u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre de lampes",
+          "ar": "\u0639\u062F\u062F \u0627\u0644\u0645\u0635\u0627\u0628\u064A\u062D"
+        },
+        "value": {
+          "fr": "3",
+          "ar": "3"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Lin\xE9aire Dor\xE9e 3 Boules X3771/3",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 3 \u0643\u0631\u0627\u062A X3771/3"
+    },
+    "seoDescription": {
+      "fr": "Suspension lin\xE9aire dor\xE9e X3771/3 \xE0 3 boules en verre opalin pour salle \xE0 manger moderne.",
+      "ar": "\u062B\u0631\u064A\u0627 \u062E\u0637\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 X3771/3 \u0628\u0640 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 \u0644\u0625\u0636\u0627\u0621\u0629 \u0623\u0646\u064A\u0642\u0629 \u0644\u0645\u0627\u0626\u062F\u0629 \u0627\u0644\u0637\u0639\u0627\u0645."
+    }
+  },
+  {
+    "id": "prod-prof-1210-2-3m",
+    "slug": "profile-aluminium-led-encastrable-dore-1210-2-3-metres-prof-1210-2-3m",
+    "reference": "PROF-1210-2-3M",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Profil\xE9 Aluminium LED Encastrable Dor\xE9 1210-2 (3 M\xE8tres)",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0644\u064A\u062F LED \u063A\u0627\u0637\u0633 \u0630\u0647\u0628\u064A 1210-2 (3 \u0623\u0645\u062A\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Profil\xE9 LED encastrable en U dor\xE9 longueur 3 m\xE8tres.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0644\u064A\u062F LED \u063A\u0627\u0637\u0633 \u0639\u0644\u0649 \u0634\u0643\u0644 U \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631."
+    },
+    "detailedDescription": {
+      "fr": "Profil\xE9 encastrable en aluminium dor\xE9 \xE0 ailettes mod\xE8le 1210-2 avec diffuseur opale pour faux plafonds et meubles.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u063A\u0627\u0637\u0633 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0623\u062C\u0646\u062D\u0629 \u062A\u062B\u0628\u064A\u062A \u0645\u0648\u062F\u064A\u0644 1210-2 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0646\u0627\u0634\u0631 \u0644\u0644\u0636\u0648\u0621 \u0644\u0644\u0623\u0633\u0642\u0641 \u0648\u0627\u0644\u0623\u062B\u0627\u062B."
+    },
+    "image": "/assets/products/img_18.jpg",
+    "galleryImages": [
+      "/assets/products/img_18.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 75,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Or (Gold)",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Type",
+          "ar": "\u0627\u0644\u0646\u0648\u0639"
+        },
+        "value": {
+          "fr": "Encastrable 3M",
+          "ar": "\u063A\u0627\u0637\u0633 \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Profil\xE9 LED Encastrable Gold 1210-2 / 3M",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u063A\u0627\u0637\u0633 \u0630\u0647\u0628\u064A 1210-2 / 3M"
+    },
+    "seoDescription": {
+      "fr": "Profil\xE9 aluminium LED encastrable dor\xE9 1210-2 barre de 3m finition professionnelle.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u063A\u0627\u0637\u0633 \u0630\u0647\u0628\u064A 1210-2 \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631 \u0628\u062A\u0634\u0637\u064A\u0628 \u0627\u062D\u062A\u0631\u0627\u0641\u064A."
+    }
+  },
+  {
+    "id": "prod-bm-app-chg-d",
+    "slug": "applique-murale-moderne-led-chargeur-sans-fil-usb-spot-droit-bm-app-chg-d",
+    "reference": "BM-APP-CHG-D",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Moderne LED Chargeur Sans Fil & USB (Spot Droit)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A LED \u0645\u0639 \u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648USB (\u0633\u0628\u0648\u062A \u064A\u0645\u064A\u0646)"
+    },
+    "shortDescription": {
+      "fr": "Applique de chevet noire avec chargeur sans fil USB et spot orientable droit.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0623\u0633\u0648\u062F \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0645\u0646\u0641\u0630 USB \u0648\u0633\u0628\u0648\u062A \u0645\u0648\u062C\u0647 \u0639\u0644\u0649 \u0627\u0644\u064A\u0645\u064A\u0646."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale moderne Best Mark noir mat avec plateau chargeur sans fil int\xE9gr\xE9 port USB boutons tactiles et spot LED orientable \xE0 droite.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0632\u0648\u062F \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0645\u0646\u0641\u0630 USB \u0648\u0623\u0632\u0631\u0627\u0631 \u0644\u0645\u0633 \u0648\u0633\u0628\u0648\u062A \u0645\u0648\u062C\u0647 \u0639\u0644\u0649 \u0627\u0644\u064A\u0645\u064A\u0646."
+    },
+    "image": "/assets/products/img_19.jpg",
+    "galleryImages": [
+      "/assets/products/img_19.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 380,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Spot Droit"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir Mat",
+          "ar": "\u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Tension",
+          "ar": "\u0627\u0644\u062C\u0647\u062F"
+        },
+        "value": {
+          "fr": "220-240V",
+          "ar": "220-240 \u0641\u0648\u0644\u062A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Options",
+          "ar": "\u0627\u0644\u0645\u0632\u0627\u064A\u0627"
+        },
+        "value": {
+          "fr": "Chargeur sans fil, USB, Tactile",
+          "ar": "\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A\u060C USB\u060C \u0623\u0632\u0631\u0627\u0631 \u0644\u0645\u0633"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale LED Chargeur Sans Fil Spot Droit | Best Mark",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0633\u0628\u0648\u062A \u064A\u0645\u064A\u0646 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Applique murale moderne Best Mark avec chargeur sans fil et USB spot orientable droit pour chambre.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0645\u0646\u0641\u0630 USB \u0648\u0633\u0628\u0648\u062A \u064A\u0645\u064A\u0646 \u0644\u063A\u0631\u0641 \u0627\u0644\u0646\u0648\u0645."
+    }
+  },
+  {
+    "id": "prod-sbt-102-bw",
+    "slug": "support-spot-encastrable-double-aluminium-noir-blanc-sbt-102-bw",
+    "reference": "SBT-102-BW",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Double Aluminium Noir & Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot double orientable en aluminium cadre noir int\xE9rieur blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable 2 t\xEAtes orientables en aluminium finition bicolore noir et blanc pour \xE9clairage architectural.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0628\u0641\u062A\u062D\u062A\u064A\u0646 \u0642\u0627\u0628\u0644\u062A\u064A\u0646 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0628\u0627\u0644\u0644\u0648\u0646\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0623\u0628\u064A\u0636."
+    },
+    "image": "/assets/products/img_20.jpg",
+    "galleryImages": [
+      "/assets/products/img_20.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 65,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2 T\xEAtes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "50 pi\xE8ces",
+          "ar": "50 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Double Noir & Blanc SBT 102 BW",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636 SBT 102 BW"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable double SBT 102 BW en aluminium robuste et design moderne bicolore.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A SBT 102 BW \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0645\u062A\u064A\u0646 \u0628\u062A\u0635\u0645\u064A\u0645 \u062B\u0646\u0627\u0626\u064A \u0627\u0644\u0644\u0648\u0646."
+    }
+  },
+  {
+    "id": "prod-sd-202-bk",
+    "slug": "support-spot-encastrable-rond-pvc-noir-standard-sd-202-bk",
+    "reference": "SD-202-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond PVC Noir (Standard)",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F (\u0639\u0627\u062F\u064A)"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond \xE9conomique en PVC noir.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0627\u0642\u062A\u0635\u0627\u062F\u064A \u0645\u0646 PVC \u0627\u0644\u0623\u0633\u0648\u062F."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond en PVC noir mat l\xE9ger anti-corrosion avec clips de montage faciles.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u062E\u0641\u064A\u0641 \u0648\u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0631\u0637\u0648\u0628\u0629 \u0645\u0639 \u0645\u0634\u0627\u0628\u0643 \u062A\u062B\u0628\u064A\u062A \u0633\u0647\u0644\u0629."
+    },
+    "image": "/assets/products/img_22.jpg",
+    "galleryImages": [
+      "/assets/products/img_22.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 12,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond PVC Noir SD 202",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F SD 202"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond SD 202 en PVC noir pratique et \xE9conomique.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A SD 202 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0639\u0645\u0644\u064A \u0648\u0627\u0642\u062A\u0635\u0627\u062F\u064A."
+    }
+  },
+  {
+    "id": "prod-6122-w-bg",
+    "slug": "applique-murale-lanterne-vintage-dore-antique-6122-w-bg",
+    "reference": "6122/W-BG",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Lanterne Vintage Dor\xE9 Antique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0641\u0627\u0646\u0648\u0633 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "shortDescription": {
+      "fr": "Applique ext\xE9rieure lanterne cylindrique verre clair dor\xE9 antique.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0641\u0627\u0646\u0648\u0633 \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0628\u0632\u062C\u0627\u062C \u0634\u0641\u0627\u0641 \u0648\u0644\u0648\u0646 \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale ext\xE9rieure design lanterne classique finition or antique avec cylindre en verre transparent pour une diffusion optimale.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0641\u0627\u0646\u0648\u0633 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0648\u062A\u0634\u0637\u064A\u0628 \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642 \u0645\u0639 \u0632\u062C\u0627\u062C \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0634\u0641\u0627\u0641 \u0644\u0625\u0636\u0627\u0621\u0629 \u0645\u0645\u062A\u0627\u0632\u0629."
+    },
+    "image": "/assets/products/img_23.jpg",
+    "galleryImages": [
+      "/assets/products/img_23.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 250,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Finition",
+          "ar": "\u0627\u0644\u062A\u0634\u0637\u064A\u0628"
+        },
+        "value": {
+          "fr": "Dor\xE9 Antique",
+          "ar": "\u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+        }
+      },
+      {
+        "label": {
+          "fr": "Diffuseur",
+          "ar": "\u0627\u0644\u0632\u062C\u0627\u062C"
+        },
+        "value": {
+          "fr": "Verre clair",
+          "ar": "\u0634\u0641\u0627\u0641"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "12 pi\xE8ces",
+          "ar": "12 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Lanterne 6122/W-BG | Dor\xE9 Antique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0641\u0627\u0646\u0648\u0633 6122/W-BG | \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "seoDescription": {
+      "fr": "Applique murale ext\xE9rieure 6122/W-BG finition dor\xE9 antique r\xE9sistante pour entr\xE9e et jardin.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A 6122/W-BG \u0628\u0644\u0648\u0646 \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642 \u0645\u0642\u0627\u0648\u0645 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0645\u062F\u0627\u062E\u0644 \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    }
+  },
+  {
+    "id": "prod-a511-3color",
+    "slug": "applique-murale-cristal-or-led-3-couleurs-a511-3color",
+    "reference": "A511-3COLOR",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Cristal & Or LED 3 Couleurs",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A LED \u0628\u0640 3 \u0623\u0644\u0648\u0627\u0646"
+    },
+    "shortDescription": {
+      "fr": "Applique murale luxe en cristal taill\xE9 et m\xE9tal dor\xE9 3 temp\xE9ratures de couleur.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0641\u0627\u062E\u0631 \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0640 3 \u0623\u0644\u0648\u0627\u0646 \u0625\u0636\u0627\u0621\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale d\xE9corative haut de gamme avec globe en cristal facett\xE9 et bras dor\xE9 orn\xE9 de cristaux \xE9clairage LED 3 couleurs.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0641\u062E\u0645 \u0628\u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u0632\u062E\u0631\u0641\u0629 \u0648\u0630\u0631\u0627\u0639 \u0630\u0647\u0628\u064A \u0645\u0631\u0635\u0639 \u0628\u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u0639 \u0625\u0636\u0627\u0621\u0629 LED \u0628\u0640 3 \u0623\u0644\u0648\u0627\u0646."
+    },
+    "image": "/assets/products/img_24.jpg",
+    "galleryImages": [
+      "/assets/products/img_24.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 150,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 Couleurs LED"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal Dor\xE9 & Cristal",
+          "ar": "\u0645\u0639\u062F\u0646 \u0630\u0647\u0628\u064A \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "\xC9clairage",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "3 Couleurs",
+          "ar": "3 \u0623\u0644\u0648\u0627\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Cristal & Or A511 3 Couleurs",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A A511 \u062B\u0644\u0627\u062B\u064A \u0627\u0644\u0623\u0644\u0648\u0627\u0646"
+    },
+    "seoDescription": {
+      "fr": "Applique murale \xE9l\xE9gante A511 en cristal et m\xE9tal dor\xE9 avec LED 3 couleurs pour salon et couloir.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0623\u0646\u064A\u0642 A511 \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0625\u0636\u0627\u0621\u0629 3 \u0623\u0644\u0648\u0627\u0646 \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u0627\u0644\u0645\u0645\u0631\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-219-12",
+    "slug": "lustre-spoutnik-dore-12-tetes-verre-texture-219-12",
+    "reference": "219/12",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lustre Spoutnik Dor\xE9 12 T\xEAtes Verre Textur\xE9",
+      "ar": "\u062B\u0631\u064A\u0627 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0630\u0647\u0628\u064A\u0629 12 \u0631\u0623\u0633 \u0632\u062C\u0627\u062C \u0645\u0632\u062E\u0631\u0641"
+    },
+    "shortDescription": {
+      "fr": "Lustre design dor\xE9 \xE0 12 tulipes en verre cristal textur\xE9.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 12 \u0643\u0648\u0628 \u0632\u062C\u0627\u062C\u064A \u0645\u0632\u062E\u0631\u0641."
+    },
+    "detailedDescription": {
+      "fr": "Lustre moderne dor\xE9 style Spoutnik \xE9quip\xE9 de 12 abat-jours en verre textur\xE9 cr\xE9ant une ambiance lumineuse chaleureuse et prestigieuse.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0645\u0632\u0648\u062F\u0629 \u0628\u0640 12 \u063A\u0637\u0627\u0621 \u0632\u062C\u0627\u062C\u064A \u0645\u0632\u062E\u0631\u0641 \u0644\u0625\u0636\u0627\u0621\u0629 \u0641\u0627\u062E\u0631\u0629 \u0648\u062F\u0627\u0641\u0626\u0629."
+    },
+    "image": "/assets/products/img_25.jpg",
+    "galleryImages": [
+      "/assets/products/img_25.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 850,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "12 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre de t\xEAtes",
+          "ar": "\u0639\u062F\u062F \u0627\u0644\u0645\u0635\u0627\u0628\u064A\u062D"
+        },
+        "value": {
+          "fr": "12",
+          "ar": "12"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Verre textur\xE9",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0632\u062C\u0627\u062C \u0645\u0632\u062E\u0631\u0641"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lustre Spoutnik Dor\xE9 12 T\xEAtes 219/12 | Luminaire Luxe",
+      "ar": "\u062B\u0631\u064A\u0627 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0630\u0647\u0628\u064A\u0629 12 \u0631\u0623\u0633 219/12 | \u0625\u0636\u0627\u0621\u0629 \u0641\u0627\u062E\u0631\u0629"
+    },
+    "seoDescription": {
+      "fr": "Lustre 219/12 dor\xE9 \xE0 12 t\xEAtes en verre textur\xE9 pour salon moderne salle \xE0 manger et caf\xE9.",
+      "ar": "\u062B\u0631\u064A\u0627 219/12 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 12 \u0631\u0623\u0633 \u0632\u062C\u0627\u062C \u0645\u0632\u062E\u0631\u0641 \u0644\u0644\u0635\u0627\u0644\u0648\u0646\u0627\u062A \u0627\u0644\u0639\u0635\u0631\u064A\u0629 \u0648\u0627\u0644\u0645\u0642\u0627\u0647\u064A \u0627\u0644\u0631\u0627\u0642\u064A\u0629."
+    }
+  },
+  {
+    "id": "prod-zbph03",
+    "slug": "rail-magnetique-encastrable-noir-2m-3m-zbph03",
+    "reference": "ZBPH03",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Rail Magn\xE9tique Encastrable Noir (2M / 3M)",
+      "ar": "\u0633\u0643\u0629 \u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u063A\u0627\u0637\u0633\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F (2 \u0645\u062A\u0631 / 3 \u0623\u0645\u062A\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Profil\xE9 rail magn\xE9tique encastrable noir pour faux plafond.",
+      "ar": "\u0633\u0643\u0629 \u0625\u0636\u0627\u0621\u0629 \u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u063A\u0627\u0637\u0633\u0629 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0644\u0644\u0623\u0633\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0642\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Rail magn\xE9tique encastr\xE9 \xE0 ailettes en aluminium noir con\xE7u pour spots et barres LED magn\xE9tiques disponible en 2m et 3m.",
+      "ar": "\u0633\u0643\u0629 \u0625\u0636\u0627\u0621\u0629 \u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u063A\u0627\u0637\u0633\u0629 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u0623\u062C\u0646\u062D\u0629 \u062A\u062B\u0628\u064A\u062A \u0645\u062E\u0635\u0635\u0629 \u0644\u0633\u0628\u0648\u062A\u0627\u062A \u0627\u0644\u0644\u064A\u062F \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u0645\u062A\u0648\u0641\u0631\u0629 \u0628\u0637\u0648\u0644 2 \u06483 \u0623\u0645\u062A\u0627\u0631."
+    },
+    "image": "/assets/products/img_26.jpg",
+    "galleryImages": [
+      "/assets/products/img_26.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 220,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2M",
+      "3M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Montage",
+          "ar": "\u0627\u0644\u062A\u0631\u0643\u064A\u0628"
+        },
+        "value": {
+          "fr": "Encastr\xE9",
+          "ar": "\u063A\u0627\u0637\u0633"
+        }
+      },
+      {
+        "label": {
+          "fr": "Prix variantes",
+          "ar": "\u0623\u0633\u0639\u0627\u0631 \u0627\u0644\u0645\u0642\u0627\u0633\u0627\u062A"
+        },
+        "value": {
+          "fr": "2M (220.00 MAD) / 3M (280.00 MAD)",
+          "ar": "2 \u0645\u062A\u0631 (220.00 \u062F\u0631\u0647\u0645) / 3 \u0623\u0645\u062A\u0627\u0631 (280.00 \u062F\u0631\u0647\u0645)"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Rail Magn\xE9tique Encastrable Noir ZBPH03 | 2M & 3M",
+      "ar": "\u0633\u0643\u0629 \u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u063A\u0627\u0637\u0633\u0629 \u0633\u0648\u062F\u0627\u0621 ZBPH03 | 2 \u06483 \u0623\u0645\u062A\u0627\u0631"
+    },
+    "seoDescription": {
+      "fr": "Rail magn\xE9tique encastrable noir ZBPH03 en aluminium robuste pour \xE9clairage architectural moderne.",
+      "ar": "\u0633\u0643\u0629 \u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u063A\u0627\u0637\u0633\u0629 \u0633\u0648\u062F\u0627\u0621 ZBPH03 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0645\u062A\u064A\u0646 \u0644\u0644\u0625\u0646\u0627\u0631\u0629 \u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064A\u0629 \u0627\u0644\u062D\u062F\u064A\u062B\u0629."
+    }
+  },
+  {
+    "id": "prod-sd-202-bk-pro",
+    "slug": "support-spot-encastrable-rond-pvc-noir-anneau-givre-sd-202-bk-pro",
+    "reference": "SD-202-BK-PRO",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond PVC Noir Anneau Givr\xE9",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F \u0628\u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond PVC noir avec anneau diffuseur givr\xE9.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F \u0645\u0639 \u062D\u0644\u0642\u0629 \u062F\u0627\u062E\u0644\u064A\u0629 \u0645\u062B\u0644\u062C\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond en PVC noir dot\xE9 d'un anneau translucide diffusant pour un rendu lumineux doux.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0632\u0648\u062F \u0628\u062D\u0644\u0642\u0629 \u0639\u0627\u0643\u0633\u0629 \u0645\u062B\u0644\u062C\u0629 \u0644\u0625\u0636\u0627\u0621\u0629 \u0645\u0631\u064A\u062D\u0629 \u0644\u0644\u0639\u064A\u0646."
+    },
+    "image": "/assets/products/img_27.jpg",
+    "galleryImages": [
+      "/assets/products/img_27.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 18,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Anneau Givr\xE9",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond PVC Noir Anneau Givr\xE9 SD 202",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0623\u0633\u0648\u062F \u0628\u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629 SD 202"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond en PVC noir avec anneau givr\xE9 design moderne et durable.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0623\u0633\u0648\u062F \u0628\u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0635\u0631\u064A \u0648\u0645\u062A\u064A\u0646."
+    }
+  },
+  {
+    "id": "prod-20bg-1-100w",
+    "slug": "alimentation-rail-magnetique-100w-lux-20bg-1-100w",
+    "reference": "20BG-1-100W",
+    "categoryId": "materiel-electrique",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Alimentation Rail Magn\xE9tique 100W LUX",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 100 \u0648\u0627\u0637 LUX"
+    },
+    "shortDescription": {
+      "fr": "Power supply 100W pour rail magn\xE9tique LED.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0628\u0642\u0648\u0629 100 \u0648\u0627\u0637 \u0644\u0623\u0646\u0638\u0645\u0629 \u0627\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 LED."
+    },
+    "detailedDescription": {
+      "fr": "Alimentation compacte 100W pour rail magn\xE9tique 220-240V 50/60Hz IP20 avec protection int\xE9gr\xE9e norme CE.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0645\u062F\u0645\u062C \u0628\u0642\u0648\u0629 100 \u0648\u0627\u0637 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 220-240 \u0641\u0648\u0644\u062A \u062D\u0645\u0627\u064A\u0629 IP20 \u0648\u0645\u0639\u064A\u0627\u0631 CE."
+    },
+    "image": "/assets/products/img_28.jpg",
+    "galleryImages": [
+      "/assets/products/img_28.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 150,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "100W"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "100W",
+          "ar": "100 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Tension",
+          "ar": "\u0627\u0644\u062C\u0647\u062F"
+        },
+        "value": {
+          "fr": "220-240V",
+          "ar": "220-240 \u0641\u0648\u0644\u062A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Indice",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP20",
+          "ar": "IP20"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Alimentation Rail Magn\xE9tique 100W 20BG-1 | LUX",
+      "ar": "\u0645\u062D\u0648\u0644 \u0633\u0643\u0629 \u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 100 \u0648\u0627\u0637 20BG-1 | LUX"
+    },
+    "seoDescription": {
+      "fr": "Alimentation 100W 20BG-1 pour rail magn\xE9tique LED fiable et certifi\xE9e CE.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 100 \u0648\u0627\u0637 20BG-1 \u0644\u0644\u0633\u0643\u0629 \u0627\u0644\u0645\u063A\u0646\u0627\u0637\u064A\u0633\u064A\u0629 \u0639\u0627\u0644\u064A \u0627\u0644\u0645\u0648\u062B\u0648\u0642\u064A\u0629 \u0648\u0645\u0639\u062A\u0645\u062F \u0628\u0645\u0639\u064A\u0627\u0631 CE."
+    }
+  },
+  {
+    "id": "prod-a563-3color",
+    "slug": "applique-murale-cylindre-cristal-or-led-3-couleurs-a563-3color",
+    "reference": "A563-3COLOR",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Cylindre Cristal & Or LED 3 Couleurs",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A LED 3 \u0623\u0644\u0648\u0627\u0646"
+    },
+    "shortDescription": {
+      "fr": "Applique murale cylindre cristal et base dor\xE9e avec pampille LED 3 couleurs.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0642\u0627\u0639\u062F\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 3 \u0623\u0644\u0648\u0627\u0646."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale luxueuse avec tube en cristal bulles d'air socle dor\xE9 et pampille cristal suspendue 3 temp\xE9ratures d'\xE9clairage.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0641\u0627\u062E\u0631 \u0628\u0623\u0646\u0628\u0648\u0628 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u0632\u062E\u0631\u0641 \u0648\u0642\u0627\u0639\u062F\u0629 \u0630\u0647\u0628\u064A\u0629 \u0645\u0639 \u062D\u062C\u0631 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0645\u062A\u062F\u0644\u064A \u0648\u0625\u0636\u0627\u0621\u0629 3 \u0623\u0644\u0648\u0627\u0646."
+    },
+    "image": "/assets/products/img_29.jpg",
+    "galleryImages": [
+      "/assets/products/img_29.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 150,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 Couleurs LED"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal Dor\xE9 & Cristal",
+          "ar": "\u0645\u0639\u062F\u0646 \u0630\u0647\u0628\u064A \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "\xC9clairage",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "3 Couleurs",
+          "ar": "3 \u0623\u0644\u0648\u0627\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Cristal & Or A563 3 Couleurs",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0630\u0647\u0628\u064A A563 \u062B\u0644\u0627\u062B\u064A \u0627\u0644\u0623\u0644\u0648\u0627\u0646"
+    },
+    "seoDescription": {
+      "fr": "Applique murale luxe A563 en cristal cylindrique et m\xE9tal dor\xE9 avec LED 3 couleurs.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0641\u0627\u062E\u0631 A563 \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0648\u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0625\u0636\u0627\u0621\u0629 LED 3 \u0623\u0644\u0648\u0627\u0646."
+    }
+  },
+  {
+    "id": "prod-sd-202-wh-pro",
+    "slug": "support-spot-encastrable-rond-pvc-blanc-anneau-givre-sd-202-wh-pro",
+    "reference": "SD-202-WH-PRO",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond PVC Blanc Anneau Givr\xE9",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0628\u064A\u0636 \u0628\u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond PVC blanc avec anneau diffuseur givr\xE9.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0628\u064A\u0636 \u0645\u0639 \u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond en PVC blanc avec anneau diffuseur translucide et ressorts de fixation noirs.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636 \u0645\u0639 \u062D\u0644\u0642\u0629 \u062F\u0627\u062E\u0644\u064A\u0629 \u0645\u062B\u0644\u062C\u0629 \u0648\u0645\u0634\u0627\u0628\u0643 \u062A\u062B\u0628\u064A\u062A \u0642\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_30.jpg",
+    "galleryImages": [
+      "/assets/products/img_30.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 18,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc & Anneau Givr\xE9",
+          "ar": "\u0623\u0628\u064A\u0636 \u0648\u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond PVC Blanc SD 202 WH",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0628\u064A\u0636 SD 202 WH"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond SD 202 WH en PVC blanc avec anneau givr\xE9 pour faux plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A SD 202 WH \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0628\u064A\u0636 \u0628\u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629 \u0644\u0644\u0623\u0633\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0642\u0629."
+    }
+  },
+  {
+    "id": "prod-sd-202-bw-pro",
+    "slug": "support-spot-encastrable-rond-pvc-noir-blanc-sd-202-bw-pro",
+    "reference": "SD-202-BW-PRO",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond PVC Noir & Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond PVC bicolore noir et blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0628\u0627\u0644\u0644\u0648\u0646\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond en PVC cadre ext\xE9rieur noir et int\xE9rieur blanc avec anneau givr\xE9 esth\xE9tique.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0645\u0646 \u0627\u0644\u0640 PVC \u0628\u0625\u0637\u0627\u0631 \u062E\u0627\u0631\u062C\u064A \u0623\u0633\u0648\u062F \u0648\u062F\u0627\u062E\u0644 \u0623\u0628\u064A\u0636 \u0645\u0639 \u062D\u0644\u0642\u0629 \u0645\u062B\u0644\u062C\u0629."
+    },
+    "image": "/assets/products/img_31.jpg",
+    "galleryImages": [
+      "/assets/products/img_31.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 18,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond PVC Noir & Blanc SD 202 BW",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636 SD 202 BW"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond bicolore SD 202 BW en PVC robuste et design moderne.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u062B\u0646\u0627\u0626\u064A \u0627\u0644\u0644\u0648\u0646 SD 202 BW \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0645\u062A\u064A\u0646 \u0648\u0627\u0644\u0639\u0635\u0631\u064A."
+    }
+  },
+  {
+    "id": "prod-222-12",
+    "slug": "lustre-spoutnik-dore-12-boules-cristal-222-12",
+    "reference": "222/12",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lustre Spoutnik Dor\xE9 12 Boules Cristal",
+      "ar": "\u062B\u0631\u064A\u0627 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0630\u0647\u0628\u064A\u0629 12 \u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+    },
+    "shortDescription": {
+      "fr": "Lustre contemporain dor\xE9 avec 12 sph\xE8res en cristal textur\xE9.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 12 \u0643\u0631\u0629 \u0645\u0646 \u0627\u0644\u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0627\u0644\u0645\u0632\u062E\u0631\u0641."
+    },
+    "detailedDescription": {
+      "fr": "Lustre magistral style Spoutnik en finition dor\xE9e muni de 12 boules en cristal \xE9tincelant pour un \xE9clairage brillant.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0641\u062E\u0645\u0629 \u0628\u062A\u0635\u0645\u064A\u0645 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0645\u0632\u0648\u062F\u0629 \u0628\u0640 12 \u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0628\u0631\u0627\u0642\u0629 \u0644\u0625\u0636\u0627\u0621\u0629 \u0633\u0627\u062D\u0631\u0629."
+    },
+    "image": "/assets/products/img_32.jpg",
+    "galleryImages": [
+      "/assets/products/img_32.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 850,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "12 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre de boules",
+          "ar": "\u0639\u062F\u062F \u0627\u0644\u0643\u0631\u0627\u062A"
+        },
+        "value": {
+          "fr": "12",
+          "ar": "12"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Cristal",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0643\u0631\u064A\u0633\u062A\u0627\u0644"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lustre Spoutnik Dor\xE9 12 Boules Cristal 222/12",
+      "ar": "\u062B\u0631\u064A\u0627 \u0633\u0628\u0648\u062A\u0646\u064A\u0643 \u0630\u0647\u0628\u064A\u0629 12 \u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 222/12"
+    },
+    "seoDescription": {
+      "fr": "Lustre moderne 222/12 en m\xE9tal dor\xE9 \xE0 12 boules de cristal pour un int\xE9rieur luxueux.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 222/12 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0640 12 \u0643\u0631\u0629 \u0643\u0631\u064A\u0633\u062A\u0627\u0644 \u0644\u062F\u064A\u0643\u0648\u0631 \u0641\u0627\u062E\u0631."
+    }
+  },
+  {
+    "id": "prod-sbt-102-bk",
+    "slug": "support-spot-encastrable-double-aluminium-noir-sbt-102-bk",
+    "reference": "SBT-102-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Double Aluminium Noir",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Support spot double orientable en aluminium noir.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0633\u0648\u062F."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable 2 t\xEAtes orientables enti\xE8rement noir en aluminium de qualit\xE9 professionnelle.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0628\u0641\u062A\u062D\u062A\u064A\u0646 \u0642\u0627\u0628\u0644\u062A\u064A\u0646 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0628\u0627\u0644\u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0627\u062D\u062A\u0631\u0627\u0641\u064A."
+    },
+    "image": "/assets/products/img_33.jpg",
+    "galleryImages": [
+      "/assets/products/img_33.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 65,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2 T\xEAtes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "50 pi\xE8ces",
+          "ar": "50 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Double Aluminium Noir SBT 102 BK",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F SBT 102 BK"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable double SBT 102 BK en aluminium noir orientable pour plafond.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A SBT 102 BK \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0644\u0644\u0623\u0633\u0642\u0641."
+    }
+  },
+  {
+    "id": "prod-sbt-102-wh",
+    "slug": "support-spot-encastrable-double-aluminium-blanc-sbt-102-wh",
+    "reference": "SBT-102-WH",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Double Aluminium Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot double orientable en aluminium blanc/argent.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636 \u0648\u0627\u0644\u0641\u0636\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable 2 t\xEAtes orientables en aluminium finition blanc bross\xE9 pour un \xE9clairage homog\xE8ne.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0628\u0641\u062A\u062D\u062A\u064A\u0646 \u0642\u0627\u0628\u0644\u062A\u064A\u0646 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636 \u0644\u0625\u0636\u0627\u0621\u0629 \u0645\u062A\u0646\u0627\u0633\u0642\u0629."
+    },
+    "image": "/assets/products/img_34.jpg",
+    "galleryImages": [
+      "/assets/products/img_34.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 65,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "2 T\xEAtes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc / Argent",
+          "ar": "\u0623\u0628\u064A\u0636 / \u0641\u0636\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "50 pi\xE8ces",
+          "ar": "50 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Double Aluminium Blanc SBT 102 WH",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0646\u0627\u0626\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0628\u064A\u0636 SBT 102 WH"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable double SBT 102 WH en aluminium blanc solide et \xE9l\xE9gant.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0646\u0627\u0626\u064A SBT 102 WH \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0628\u064A\u0636 \u0645\u062A\u064A\u0646 \u0648\u0623\u0646\u064A\u0642."
+    }
+  },
+  {
+    "id": "prod-835-3",
+    "slug": "suspension-triple-metal-decoupe-laser-noir-or-motif-etoile-835-3",
+    "reference": "835/3",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Triple M\xE9tal D\xE9coup\xE9 Laser Noir & Or (Motif \xC9toile)",
+      "ar": "\u062B\u0631\u064A\u0627 \u062B\u0644\u0627\u062B\u064A\u0629 \u0645\u0639\u062F\u0646 \u0645\u0642\u0635\u0648\u0635 \u0628\u0627\u0644\u0644\u064A\u0632\u0631 \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A (\u0646\u0642\u0634 \u0646\u062C\u0648\u0645)"
+    },
+    "shortDescription": {
+      "fr": "Set de 3 suspensions coniques en m\xE9tal noir d\xE9coup\xE9 laser int\xE9rieur dor\xE9.",
+      "ar": "\u0637\u0642\u0645 \u0645\u0646 3 \u062B\u0631\u064A\u0627\u062A \u0645\u062E\u0631\u0648\u0637\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u0646\u0642\u0634 \u0627\u0644\u0644\u064A\u0632\u0631 \u0648\u062F\u0627\u062E\u0644 \u0630\u0647\u0628\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Suspension triple en m\xE9tal noir mat avec d\xE9coupe laser motif feu d'artifice et int\xE9rieur dor\xE9 refl\xE9tant une lumi\xE8re chaude.",
+      "ar": "\u062B\u0631\u064A\u0627 \u062B\u0644\u0627\u062B\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0628\u0646\u0642\u0634 \u0627\u0644\u0644\u064A\u0632\u0631 \u0648\u062F\u0627\u062E\u0644 \u0630\u0647\u0628\u064A \u064A\u0639\u0643\u0633 \u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 \u0648\u0633\u0627\u062D\u0631\u0629."
+    },
+    "image": "/assets/products/img_35.jpg",
+    "galleryImages": [
+      "/assets/products/img_35.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 450,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 Suspensions"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Int\xE9rieur Dor\xE9",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u062F\u0627\u062E\u0644 \u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal d\xE9coup\xE9 laser",
+          "ar": "\u0645\u0639\u062F\u0646 \u0645\u0642\u0635\u0648\u0635 \u0628\u0627\u0644\u0644\u064A\u0632\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre",
+          "ar": "\u0627\u0644\u0639\u062F\u062F"
+        },
+        "value": {
+          "fr": "3",
+          "ar": "3"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Triple M\xE9tal Noir & Or 835/3 | Motif Laser",
+      "ar": "\u062B\u0631\u064A\u0627 \u062B\u0644\u0627\u062B\u064A\u0629 \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A 835/3 | \u0646\u0642\u0634 \u0644\u064A\u0632\u0631"
+    },
+    "seoDescription": {
+      "fr": "Suspension triple 835/3 en m\xE9tal d\xE9coup\xE9 laser noir et dor\xE9 id\xE9ale pour salon et s\xE9jour.",
+      "ar": "\u062B\u0631\u064A\u0627 \u062B\u0644\u0627\u062B\u064A\u0629 835/3 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0646\u0642\u0634 \u0627\u0644\u0644\u064A\u0632\u0631 \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0635\u0627\u0644\u0648\u0646 \u0648\u063A\u0631\u0641 \u0627\u0644\u062C\u0644\u0648\u0633."
+    }
+  },
+  {
+    "id": "prod-sbt-9625-bk",
+    "slug": "support-spot-encastrable-rond-aluminium-noir-mat-sbt-9625-bk",
+    "reference": "SBT-9625-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond Aluminium Noir Mat",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond \xE9pais en aluminium noir mat.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0633\u0645\u064A\u0643 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond en aluminium massif finition noir mat anti-reflet avec ressorts de maintien.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0635\u0644\u0628 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0645\u0639 \u0645\u0634\u0627\u0628\u0643 \u062A\u062B\u0628\u064A\u062A \u0642\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_36.jpg",
+    "galleryImages": [
+      "/assets/products/img_36.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 35,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir Mat",
+          "ar": "\u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond Aluminium Noir Mat SBT 9625",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0645\u0637\u0641\u064A SBT 9625"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable SBT 9625 en aluminium noir mat robuste et finition haut de gamme.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 SBT 9625 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0628\u062A\u0634\u0637\u064A\u0628 \u0641\u0627\u062E\u0631 \u0648\u0645\u062A\u064A\u0646."
+    }
+  },
+  {
+    "id": "prod-faz-4x3",
+    "slug": "echelle-aluminium-multi-positions-4-3-faz-4x3",
+    "reference": "FAZ-4x3",
+    "categoryId": "quincaillerie",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "\xC9chelle Aluminium Multi-Positions 4\xD73",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0648\u0636\u0639\u064A\u0627\u062A 4\xD73"
+    },
+    "shortDescription": {
+      "fr": "\xC9chelle pliante multi-positions 4\xD73 en aluminium l\xE9ger et r\xE9sistant.",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0648\u0636\u0639\u064A\u0627\u062A 4\xD73 \u062E\u0641\u064A\u0641 \u0627\u0644\u0648\u0632\u0646 \u0648\u0645\u062A\u064A\u0646."
+    },
+    "detailedDescription": {
+      "fr": "\xC9chelle Best Mark FAZ-4\xD73 en aluminium \xE0 marches antid\xE9rapantes barres stabilisatrices et articulations verrouillables.",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 Best Mark FAZ-4\xD73 \u0628\u062F\u0631\u062C\u0627\u062A \u0645\u0642\u0627\u0648\u0645\u0629 \u0644\u0644\u0627\u0646\u0632\u0644\u0627\u0642 \u0648\u0642\u0648\u0627\u0639\u062F \u062A\u062B\u0628\u064A\u062A \u0622\u0645\u0646\u0629 \u0648\u0645\u0641\u0635\u0644\u0627\u062A \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u0637\u064A."
+    },
+    "image": "/assets/products/img_37.jpg",
+    "galleryImages": [
+      "/assets/products/img_37.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 1450,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "4x3"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Structure",
+          "ar": "\u0627\u0644\u0647\u064A\u0643\u0644"
+        },
+        "value": {
+          "fr": "4\xD73",
+          "ar": "4\xD73"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark",
+          "ar": "Best Mark"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "\xC9chelle Aluminium Multi-Positions FAZ-4\xD73 | Best Mark",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0648\u0636\u0639\u064A\u0627\u062A FAZ-4\xD73 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "\xC9chelle aluminium Best Mark FAZ-4\xD73 compacte s\xFBre et polyvalente pour maison et chantier.",
+      "ar": "\u0633\u0644\u0645 \u0623\u0644\u0645\u0646\u064A\u0648\u0645 Best Mark FAZ-4\xD73 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0648\u0636\u0639\u064A\u0627\u062A \u0622\u0645\u0646 \u0648\u0639\u0645\u0644\u064A \u0644\u0644\u0645\u0646\u0632\u0644 \u0648\u0627\u0644\u0623\u0648\u0631\u0627\u0634."
+    }
+  },
+  {
+    "id": "prod-bt-3401",
+    "slug": "lampe-de-table-intelligente-g-shape-rgb-chargeur-sans-fil-bluetooth-bt-3401",
+    "reference": "BT-3401",
+    "categoryId": "lampes-bureau-table",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Lampe de Table Intelligente G-Shape RGB Chargeur Sans Fil & Bluetooth",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0630\u0643\u064A \u062D\u0631\u0641 G \u0625\u0636\u0627\u0621\u0629 RGB \u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0628\u0644\u0648\u062A\u0648\u062B"
+    },
+    "shortDescription": {
+      "fr": "Lampe de chevet multifonction en forme de G avec chargeur sans fil horloge et RGB.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0645\u062A\u0639\u062F\u062F \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0639\u0644\u0649 \u0634\u0643\u0644 G \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0633\u0627\u0639\u0629 \u0631\u0642\u0645\u064A\u0629 \u0648\u0625\u0636\u0627\u0621\u0629 RGB."
+    },
+    "detailedDescription": {
+      "fr": "Lampe intelligente BT-3401 int\xE9grant chargeur sans fil rapide haut-parleur Bluetooth r\xE9veil digital et \xE9clairage d'ambiance LED RGB.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0630\u0643\u064A BT-3401 \u064A\u062C\u0645\u0639 \u0628\u064A\u0646 \u0627\u0644\u0634\u0627\u062D\u0646 \u0627\u0644\u0644\u0627\u0633\u0644\u0643\u064A \u0627\u0644\u0633\u0631\u064A\u0639 \u0648\u0645\u0643\u0628\u0631 \u0635\u0648\u062A \u0628\u0644\u0648\u062A\u0648\u062B \u0648\u0633\u0627\u0639\u0629 \u0645\u0646\u0628\u0647 \u0631\u0642\u0645\u064A\u0629 \u0648\u0625\u0636\u0627\u0621\u0629 LED RGB \u0645\u062A\u0639\u062F\u062F\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646."
+    },
+    "image": "/assets/products/img_38.jpg",
+    "galleryImages": [
+      "/assets/products/img_38.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 220,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Fonctions",
+          "ar": "\u0627\u0644\u0648\u0638\u0627\u0626\u0641"
+        },
+        "value": {
+          "fr": "Chargeur sans fil, Bluetooth, Horloge, LED RGB",
+          "ar": "\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A\u060C \u0628\u0644\u0648\u062A\u0648\u062B\u060C \u0633\u0627\u0639\u0629\u060C \u0625\u0636\u0627\u0621\u0629 RGB"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Blanc",
+          "ar": "\u0623\u0628\u064A\u0636"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Lampe Intelligente G-Shape RGB Chargeur Sans Fil BT-3401",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0630\u0643\u064A \u062D\u0631\u0641 G \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A BT-3401"
+    },
+    "seoDescription": {
+      "fr": "Lampe de table BT-3401 avec chargeur sans fil Bluetooth et r\xE9veil LED id\xE9ale comme cadeau ou veilleuse.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0637\u0627\u0648\u0644\u0629 \u0630\u0643\u064A BT-3401 \u0628\u0634\u0627\u062D\u0646 \u0644\u0627\u0633\u0644\u0643\u064A \u0648\u0628\u0644\u0648\u062A\u0648\u062B \u0648\u0633\u0627\u0639\u0629 \u0631\u0642\u0645\u064A\u0629 \u0645\u062B\u0627\u0644\u064A \u0644\u063A\u0631\u0641 \u0627\u0644\u0646\u0648\u0645."
+    }
+  },
+  {
+    "id": "prod-833-3",
+    "slug": "suspension-triple-metal-decoupe-laser-noir-or-motif-arbre-833-3",
+    "reference": "833/3",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Triple M\xE9tal D\xE9coup\xE9 Laser Noir & Or (Motif Arbre)",
+      "ar": "\u062B\u0631\u064A\u0627 \u062B\u0644\u0627\u062B\u064A\u0629 \u0645\u0639\u062F\u0646 \u0645\u0642\u0635\u0648\u0635 \u0628\u0627\u0644\u0644\u064A\u0632\u0631 \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A (\u0646\u0642\u0634 \u0623\u0634\u062C\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Set de 3 suspensions coniques en m\xE9tal noir motif branches et int\xE9rieur dor\xE9.",
+      "ar": "\u0637\u0642\u0645 \u0645\u0646 3 \u062B\u0631\u064A\u0627\u062A \u0645\u062E\u0631\u0648\u0637\u064A\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u0646\u0642\u0634 \u0627\u0644\u0623\u0634\u062C\u0627\u0631 \u0648\u062F\u0627\u062E\u0644 \u0630\u0647\u0628\u064A."
+    },
+    "detailedDescription": {
+      "fr": "Ensemble de 3 luminaires suspendus en m\xE9tal noir d\xE9coup\xE9 au laser motif nature avec int\xE9rieur dor\xE9 diffusant une lumi\xE8re chaleureuse.",
+      "ar": "\u0645\u062C\u0645\u0648\u0639\u0629 \u0645\u0646 3 \u062B\u0631\u064A\u0627\u062A \u0645\u0639\u0644\u0642\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u0646\u0642\u0634 \u0623\u063A\u0635\u0627\u0646 \u0627\u0644\u0623\u0634\u062C\u0627\u0631 \u0648\u062F\u0627\u062E\u0644 \u0630\u0647\u0628\u064A \u064A\u0628\u0639\u062B \u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629."
+    },
+    "image": "/assets/products/img_39.jpg",
+    "galleryImages": [
+      "/assets/products/img_39.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 450,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 Suspensions"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Int\xE9rieur Dor\xE9",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u062F\u0627\u062E\u0644 \u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal d\xE9coup\xE9 laser",
+          "ar": "\u0645\u0639\u062F\u0646 \u0645\u0642\u0635\u0648\u0635 \u0628\u0627\u0644\u0644\u064A\u0632\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre",
+          "ar": "\u0627\u0644\u0639\u062F\u062F"
+        },
+        "value": {
+          "fr": "3",
+          "ar": "3"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Triple M\xE9tal Noir & Or 833/3 | Motif Nature",
+      "ar": "\u062B\u0631\u064A\u0627 \u062B\u0644\u0627\u062B\u064A\u0629 \u0623\u0633\u0648\u062F \u0648\u0630\u0647\u0628\u064A 833/3 | \u0646\u0642\u0634 \u0623\u0634\u062C\u0627\u0631"
+    },
+    "seoDescription": {
+      "fr": "Suspension triple 833/3 au design nature d\xE9coup\xE9 laser noir et or pour salon et salle \xE0 manger.",
+      "ar": "\u062B\u0631\u064A\u0627 \u062B\u0644\u0627\u062B\u064A\u0629 833/3 \u0628\u062A\u0635\u0645\u064A\u0645 \u0637\u0628\u064A\u0639\u064A \u0645\u0642\u0635\u0648\u0635 \u0628\u0627\u0644\u0644\u064A\u0632\u0631 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0630\u0647\u0628\u064A \u0644\u0644\u0635\u0627\u0644\u0648\u0646."
+    }
+  },
+  {
+    "id": "prod-sbt-101-bw",
+    "slug": "support-spot-encastrable-carre-aluminium-noir-blanc-sbt-101-bw",
+    "reference": "SBT-101-BW",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Carr\xE9 Aluminium Noir & Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot carr\xE9 orientable en aluminium cadre noir et c\u0153ur blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable 1 t\xEAte orientable en aluminium finition bicolore noir et blanc \xE0 clips solides.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 \u0628\u0641\u062A\u062D\u0629 \u0648\u0627\u062D\u062F\u0629 \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0628\u0627\u0644\u0644\u0648\u0646\u064A\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0648\u0627\u0644\u0623\u0628\u064A\u0636."
+    },
+    "image": "/assets/products/img_40.jpg",
+    "galleryImages": [
+      "/assets/products/img_40.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 55,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "50 pi\xE8ces",
+          "ar": "50 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Carr\xE9 Noir & Blanc SBT 101 BW",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u0645\u0631\u0628\u0639 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636 SBT 101 BW"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable carr\xE9 SBT 101 BW en aluminium bicolore durable et \xE9l\xE9gant.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0645\u0631\u0628\u0639 SBT 101 BW \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u062B\u0646\u0627\u0626\u064A \u0627\u0644\u0644\u0648\u0646 \u0645\u062A\u064A\u0646 \u0648\u0623\u0646\u064A\u0642."
+    }
+  },
+  {
+    "id": "prod-prof-1707-1-3m",
+    "slug": "profile-aluminium-led-dore-1707-1-3-metres-prof-1707-1-3m",
+    "reference": "PROF-1707-1-3M",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Profil\xE9 Aluminium LED Dor\xE9 1707-1 (3 M\xE8tres)",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0644\u064A\u062F LED \u0630\u0647\u0628\u064A 1707-1 (3 \u0623\u0645\u062A\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Profil\xE9 aluminium fin dor\xE9 1707-1 pour ruban LED barre 3m.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0631\u0641\u064A\u0639 \u0630\u0647\u0628\u064A 1707-1 \u0644\u0634\u0631\u064A\u0637 \u0627\u0644\u0644\u064A\u062F \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631."
+    },
+    "detailedDescription": {
+      "fr": "Profil\xE9 LED plat en aluminium anodis\xE9 dor\xE9 mod\xE8le 1707-1 avec diffuseur opale facile \xE0 installer en saillie.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0644\u064A\u062F \u0645\u0633\u0637\u062D \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0630\u0647\u0628\u064A \u0645\u0648\u062F\u064A\u0644 1707-1 \u0645\u0639 \u063A\u0637\u0627\u0621 \u0646\u0627\u0634\u0631 \u0644\u0644\u0636\u0648\u0621 \u0633\u0647\u0644 \u0627\u0644\u062A\u0631\u0643\u064A\u0628."
+    },
+    "image": "/assets/products/img_41.jpg",
+    "galleryImages": [
+      "/assets/products/img_41.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 75,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Or (Gold)",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Longueur",
+          "ar": "\u0627\u0644\u0637\u0648\u0644"
+        },
+        "value": {
+          "fr": "3 m\xE8tres",
+          "ar": "3 \u0623\u0645\u062A\u0627\u0631"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Profil\xE9 LED Aluminium Gold 1707-1 / 3M",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u0630\u0647\u0628\u064A 1707-1 / 3M"
+    },
+    "seoDescription": {
+      "fr": "Profil\xE9 aluminium LED dor\xE9 1707-1 longueur 3m id\xE9al pour \xE9clairage d\xE9coratif et vitrines.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u0630\u0647\u0628\u064A 1707-1 \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0625\u0636\u0627\u0621\u0629 \u0627\u0644\u062A\u0632\u064A\u064A\u0646\u064A\u0629 \u0648\u0627\u0644\u0648\u0627\u062C\u0647\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-neon-flex-bm",
+    "slug": "rouleau-neon-flex-led-silicone-architecte-neon-flex-bm",
+    "reference": "NEON-FLEX-BM",
+    "categoryId": "eclairage-led",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Rouleau N\xE9on Flex LED Silicone Architecte",
+      "ar": "\u0646\u064A\u0648\u0646 \u0641\u0644\u064A\u0643\u0633 LED \u0633\u064A\u0644\u064A\u0643\u0648\u0646 \u0644\u0644\u062F\u064A\u0643\u0648\u0631 \u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064A (\u0644\u0644\u0645\u062A\u0631)"
+    },
+    "shortDescription": {
+      "fr": "N\xE9on LED flexible en gaine silicone blanche diffuse (prix au m\xE8tre).",
+      "ar": "\u0646\u064A\u0648\u0646 \u0641\u0644\u064A\u0643\u0633 LED \u0645\u0631\u0646 \u0628\u063A\u0644\u0627\u0641 \u0633\u064A\u0644\u064A\u0643\u0648\u0646 \u0623\u0628\u064A\u0636 \u0646\u0627\u0634\u0631 \u0644\u0644\u0636\u0648\u0621 (\u0627\u0644\u062B\u0645\u0646 \u0644\u0644\u0645\u062A\u0631)."
+    },
+    "detailedDescription": {
+      "fr": "N\xE9on LED architectural flexible en silicone haute r\xE9sistance offrant une lumi\xE8re continue sans points visibles vendu au m\xE8tre.",
+      "ar": "\u0646\u064A\u0648\u0646 \u0641\u0644\u064A\u0643\u0633 LED \u0645\u0639\u0645\u0627\u0631\u064A \u0645\u0631\u0646 \u0645\u0646 \u0627\u0644\u0633\u064A\u0644\u064A\u0643\u0648\u0646 \u0639\u0627\u0644\u064A \u0627\u0644\u062C\u0648\u062F\u0629 \u064A\u0645\u0646\u062D \u0625\u0636\u0627\u0621\u0629 \u0645\u062A\u062C\u0627\u0646\u0633\u0629 \u0628\u062F\u0648\u0646 \u0646\u0642\u0627\u0637 \u064A\u0628\u0627\u0639 \u0628\u0627\u0644\u0645\u062A\u0631."
+    },
+    "image": "/assets/products/img_42.jpg",
+    "galleryImages": [
+      "/assets/products/img_42.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 15,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "m\xE8tre",
+      "ar": "\u0645\u062A\u0631"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Silicone",
+          "ar": "\u0633\u064A\u0644\u064A\u0643\u0648\u0646"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "\u0627\u0644\u0639\u0644\u0627\u0645\u0629"
+        },
+        "value": {
+          "fr": "Best Mark / Sinolit",
+          "ar": "Best Mark / Sinolit"
+        }
+      },
+      {
+        "label": {
+          "fr": "Effet",
+          "ar": "\u0627\u0644\u062A\u0623\u062B\u064A\u0631"
+        },
+        "value": {
+          "fr": "Lumi\xE8re continue",
+          "ar": "\u0625\u0636\u0627\u0621\u0629 \u0645\u062A\u0635\u0644\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "N\xE9on Flex LED Silicone au M\xE8tre | Best Mark",
+      "ar": "\u0646\u064A\u0648\u0646 \u0641\u0644\u064A\u0643\u0633 LED \u0633\u064A\u0644\u064A\u0643\u0648\u0646 \u0628\u0627\u0644\u0645\u062A\u0631 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "N\xE9on Flex LED en silicone haute qualit\xE9 \xE0 15 DH/m pour \xE9clairage architectural continu.",
+      "ar": "\u0646\u064A\u0648\u0646 \u0641\u0644\u064A\u0643\u0633 LED \u0645\u0646 \u0627\u0644\u0633\u064A\u0644\u064A\u0643\u0648\u0646 \u0639\u0627\u0644\u064A \u0627\u0644\u062C\u0648\u062F\u0629 \u0628\u0640 15 \u062F\u0631\u0647\u0645 \u0644\u0644\u0645\u062A\u0631 \u0644\u0644\u0625\u0636\u0627\u0621\u0629 \u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064A\u0629."
+    }
+  },
+  {
+    "id": "prod-8106-3",
+    "slug": "suspension-moderne-doree-3-boules-verre-bras-courbes-8106-3",
+    "reference": "8106/3",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension Moderne Dor\xE9e 3 Boules Verre (Bras Courb\xE9s)",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 (\u0623\u0630\u0631\u0639 \u0645\u0646\u062D\u0646\u064A\u0629)"
+    },
+    "shortDescription": {
+      "fr": "Lustre dor\xE9 moderne \xE0 3 bras courb\xE9s et globes en verre blanc.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0630\u0647\u0628\u064A\u0629 \u0639\u0635\u0631\u064A\u0629 \u0628\u0640 3 \u0623\u0630\u0631\u0639 \u0645\u0646\u062D\u0646\u064A\u0629 \u0648\u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 \u0628\u064A\u0636\u0627\u0621."
+    },
+    "detailedDescription": {
+      "fr": "Suspension design 8106/3 en m\xE9tal dor\xE9 bross\xE9 avec 3 bras \xE9l\xE9gamment courb\xE9s et boules en verre opalin parfaite pour salon.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0645\u0639\u0644\u0642\u0629 8106/3 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0640 3 \u0623\u0630\u0631\u0639 \u0645\u0646\u062D\u0646\u064A\u0629 \u0623\u0646\u064A\u0642\u0629 \u0648\u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 \u0628\u064A\u0636\u0627\u0621 \u0645\u062B\u0627\u0644\u064A\u0629 \u0644\u0644\u0635\u0627\u0644\u0648\u0646."
+    },
+    "image": "/assets/products/img_43.jpg",
+    "galleryImages": [
+      "/assets/products/img_43.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 450,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 Lampes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Dor\xE9",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Nombre de boules",
+          "ar": "\u0639\u062F\u062F \u0627\u0644\u0643\u0631\u0627\u062A"
+        },
+        "value": {
+          "fr": "3",
+          "ar": "3"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Verre",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0632\u062C\u0627\u062C"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Suspension Dor\xE9e 3 Boules Verre 8106/3",
+      "ar": "\u062B\u0631\u064A\u0627 \u0630\u0647\u0628\u064A\u0629 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C 8106/3"
+    },
+    "seoDescription": {
+      "fr": "Suspension moderne 8106/3 dor\xE9e \xE0 3 globes en verre opalin pour sublimer votre salon.",
+      "ar": "\u062B\u0631\u064A\u0627 \u0639\u0635\u0631\u064A\u0629 8106/3 \u0630\u0647\u0628\u064A\u0629 \u0628\u0640 3 \u0643\u0631\u0627\u062A \u0632\u062C\u0627\u062C\u064A\u0629 \u0644\u062A\u0632\u064A\u064A\u0646 \u0627\u0644\u0635\u0627\u0644\u0648\u0646 \u0628\u0623\u0646\u0627\u0642\u0629."
+    }
+  },
+  {
+    "id": "prod-prof-2020-2-3m",
+    "slug": "profile-aluminium-led-encastrable-dore-2020-2-3-metres-prof-2020-2-3m",
+    "reference": "PROF-2020-2-3M",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Profil\xE9 Aluminium LED Encastrable Dor\xE9 2020-2 (3 M\xE8tres)",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0644\u064A\u062F LED \u063A\u0627\u0637\u0633 \u0630\u0647\u0628\u064A 2020-2 (3 \u0623\u0645\u062A\u0627\u0631)"
+    },
+    "shortDescription": {
+      "fr": "Profil\xE9 LED large encastrable en aluminium dor\xE9 2020-2 (3m).",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0644\u064A\u062F \u0639\u0631\u064A\u0636 \u063A\u0627\u0637\u0633 \u0630\u0647\u0628\u064A 2020-2 (3 \u0623\u0645\u062A\u0627\u0631)."
+    },
+    "detailedDescription": {
+      "fr": "Profil\xE9 encastrable large 20\xD720 mm en aluminium anodis\xE9 dor\xE9 avec ailettes et diffuseur opale pour \xE9clairage architectural puissant.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u063A\u0627\u0637\u0633 \u0639\u0631\u064A\u0636 20\xD720 \u0645\u0644\u0645 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0627\u0644\u0630\u0647\u0628\u064A \u0628\u0623\u062C\u0646\u062D\u0629 \u062A\u062B\u0628\u064A\u062A \u0648\u063A\u0637\u0627\u0621 \u0646\u0627\u0634\u0631 \u0644\u0625\u0636\u0627\u0621\u0629 \u0642\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_44.jpg",
+    "galleryImages": [
+      "/assets/products/img_44.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 75,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Or (Gold)",
+          "ar": "\u0630\u0647\u0628\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Dimensions",
+          "ar": "\u0627\u0644\u0645\u0642\u0627\u0633"
+        },
+        "value": {
+          "fr": "2020 / 3M",
+          "ar": "2020 / 3 \u0623\u0645\u062A\u0627\u0631"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Profil\xE9 LED Encastrable Gold 2020-2 / 3M",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u063A\u0627\u0637\u0633 \u0630\u0647\u0628\u064A 2020-2 / 3M"
+    },
+    "seoDescription": {
+      "fr": "Profil\xE9 aluminium LED encastrable dor\xE9 2020-2 barre de 3m pour faux plafond.",
+      "ar": "\u0628\u0631\u0648\u0641\u064A\u0644 \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 LED \u063A\u0627\u0637\u0633 \u0630\u0647\u0628\u064A 2020-2 \u0628\u0637\u0648\u0644 3 \u0623\u0645\u062A\u0627\u0631 \u0644\u0644\u0623\u0633\u0642\u0641 \u0627\u0644\u0645\u0639\u0644\u0642\u0629."
+    }
+  },
+  {
+    "id": "prod-sbt-103-bw",
+    "slug": "support-spot-encastrable-triple-aluminium-noir-blanc-sbt-103-bw",
+    "reference": "SBT-103-BW",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Triple Aluminium Noir & Blanc",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0644\u0627\u062B\u064A \u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+    },
+    "shortDescription": {
+      "fr": "Support spot triple orientable en aluminium noir et blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0644\u0627\u062B\u064A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable 3 t\xEAtes orientables en aluminium finition bicolore cadre noir et int\xE9rieur blanc.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u0628\u0640 3 \u0641\u062A\u062D\u0627\u062A \u0642\u0627\u0628\u0644\u0629 \u0644\u0644\u062A\u0648\u062C\u064A\u0647 \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u0628\u0625\u0637\u0627\u0631 \u0623\u0633\u0648\u062F \u0648\u062F\u0627\u062E\u0644 \u0623\u0628\u064A\u0636."
+    },
+    "image": "/assets/products/img_45.jpg",
+    "galleryImages": [
+      "/assets/products/img_45.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 95,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3 T\xEAtes"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Aluminium",
+          "ar": "\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "25 pi\xE8ces",
+          "ar": "25 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Triple Noir & Blanc SBT 103 BW",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062B\u0644\u0627\u062B\u064A \u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636 SBT 103 BW"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable triple SBT 103 BW en aluminium bicolore pour \xE9clairage professionnel.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062B\u0644\u0627\u062B\u064A SBT 103 BW \u0645\u0646 \u0627\u0644\u0623\u0644\u0648\u0645\u0646\u064A\u0648\u0645 \u062B\u0646\u0627\u0626\u064A \u0627\u0644\u0644\u0648\u0646 \u0644\u0625\u0636\u0627\u0621\u0629 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629."
+    }
+  },
+  {
+    "id": "prod-sbt-8201",
+    "slug": "applique-liseuse-led-flexible-noire-4000k-sbt-8201",
+    "reference": "SBT-8201",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Liseuse LED Flexible Noire 4000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0642\u0631\u0627\u0621\u0629 \u062C\u062F\u0627\u0631\u064A LED \u0645\u0631\u0646 \u0623\u0633\u0648\u062F 4000K"
+    },
+    "shortDescription": {
+      "fr": "Applique liseuse LED col de cygne flexible noire lumi\xE8re neutre 4000K.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0642\u0631\u0627\u0621\u0629 \u062C\u062F\u0627\u0631\u064A LED \u0628\u0639\u0646\u0642 \u0645\u0631\u0646 \u0623\u0633\u0648\u062F \u0648\u0625\u0636\u0627\u0621\u0629 \u0637\u0628\u064A\u0639\u064A\u0629 4000K."
+    },
+    "detailedDescription": {
+      "fr": "Liseuse murale LED noire avec bras flexible orientable \xE0 360\xB0 lumi\xE8re neutre 4000K et interrupteur int\xE9gr\xE9 sur la base.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0642\u0631\u0627\u0621\u0629 \u062C\u062F\u0627\u0631\u064A \u0623\u0633\u0648\u062F \u0628\u0630\u0631\u0627\u0639 \u0645\u0631\u0646 \u064A\u062F\u0648\u0631 360 \u062F\u0631\u062C\u0629 \u0648\u0625\u0636\u0627\u0621\u0629 4000K \u0645\u0639 \u0632\u0631 \u062A\u0634\u063A\u064A\u0644 \u0645\u062F\u0645\u062C \u0628\u0627\u0644\u0642\u0627\u0639\u062F\u0629."
+    },
+    "image": "/assets/products/img_46.jpg",
+    "galleryImages": [
+      "/assets/products/img_46.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 150,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "4000K"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Temp\xE9rature",
+          "ar": "\u062F\u0631\u062C\u0629 \u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "4000K",
+          "ar": "4000K"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "50 pi\xE8ces",
+          "ar": "50 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Liseuse LED Flexible SBT-8201 4000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0642\u0631\u0627\u0621\u0629 \u062C\u062F\u0627\u0631\u064A LED \u0645\u0631\u0646 SBT-8201 4000K"
+    },
+    "seoDescription": {
+      "fr": "Applique liseuse murale flexible SBT-8201 noire 4000K id\xE9ale pour t\xEAte de lit et bureau.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0642\u0631\u0627\u0621\u0629 \u062C\u062F\u0627\u0631\u064A \u0645\u0631\u0646 SBT-8201 \u0623\u0633\u0648\u062F 4000K \u0645\u062B\u0627\u0644\u064A \u0628\u062C\u0627\u0646\u0628 \u0627\u0644\u0633\u0631\u064A\u0631 \u0648\u0627\u0644\u0645\u0643\u062A\u0628."
+    }
+  },
+  {
+    "id": "prod-6915w-bg",
+    "slug": "applique-murale-lanterne-marocaine-dore-antique-6915w-bg",
+    "reference": "6915W/BG",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Lanterne Marocaine Dor\xE9 Antique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0641\u0627\u0646\u0648\u0633 \u0628\u0646\u0642\u0634 \u0647\u0646\u062F\u0633\u064A \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "shortDescription": {
+      "fr": "Applique murale ext\xE9rieure motif g\xE9om\xE9trique ajour\xE9 finition dor\xE9 antique.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0628\u0646\u0642\u0634 \u0647\u0646\u062F\u0633\u064A \u0645\u0641\u0631\u063A \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0639\u062A\u064A\u0642."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale d\xE9corative avec cage cylindrique \xE0 motifs orientaux ajour\xE9s et toit pagode finition or antique.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062A\u0632\u064A\u064A\u0646\u064A \u0628\u0642\u0641\u0635 \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0630\u0648 \u0646\u0642\u0648\u0634 \u0647\u0646\u062F\u0633\u064A\u0629 \u0645\u0641\u0631\u063A\u0629 \u0648\u0633\u0642\u0641 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0639\u062A\u064A\u0642."
+    },
+    "image": "/assets/products/img_47.jpg",
+    "galleryImages": [
+      "/assets/products/img_47.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 250,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Finition",
+          "ar": "\u0627\u0644\u062A\u0634\u0637\u064A\u0628"
+        },
+        "value": {
+          "fr": "Dor\xE9 Antique",
+          "ar": "\u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+        }
+      },
+      {
+        "label": {
+          "fr": "Motif",
+          "ar": "\u0627\u0644\u062A\u0635\u0645\u064A\u0645"
+        },
+        "value": {
+          "fr": "G\xE9om\xE9trique ajour\xE9",
+          "ar": "\u0646\u0642\u0634 \u0647\u0646\u062F\u0633\u064A \u0645\u0641\u0631\u063A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "12 pi\xE8ces",
+          "ar": "12 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Ajour\xE9e 6915W/BG | Dor\xE9 Antique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0628\u0646\u0642\u0634 \u0647\u0646\u062F\u0633\u064A 6915W/BG | \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "seoDescription": {
+      "fr": "Applique murale 6915W/BG en dor\xE9 antique avec motifs g\xE9om\xE9triques ajour\xE9s pour fa\xE7ade et terrasse.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A 6915W/BG \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0639\u062A\u064A\u0642 \u0648\u0646\u0642\u0648\u0634 \u0647\u0646\u062F\u0633\u064A\u0629 \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u0634\u0631\u0641\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-6099w-bg",
+    "slug": "applique-murale-exterieure-classique-dore-antique-6099w-bg",
+    "reference": "6099W/BG",
+    "categoryId": "appliques-murales",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Ext\xE9rieure Classique Dor\xE9 Antique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "shortDescription": {
+      "fr": "Applique murale ext\xE9rieure lanterne classique \xE0 anneaux dor\xE9 antique.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0641\u0627\u0646\u0648\u0633 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642."
+    },
+    "detailedDescription": {
+      "fr": "Applique ext\xE9rieure \xE9l\xE9gante avec diffuseur cylindrique en verre ambr\xE9 et structure dor\xE9 antique r\xE9sistante aux intemp\xE9ries.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A \u0623\u0646\u064A\u0642 \u0628\u0632\u062C\u0627\u062C \u0623\u0633\u0637\u0648\u0627\u0646\u064A \u0648\u0647\u064A\u0643\u0644 \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0639\u0648\u0627\u0645\u0644 \u0627\u0644\u062C\u0648\u064A\u0629."
+    },
+    "image": "/assets/products/img_49.jpg",
+    "galleryImages": [
+      "/assets/products/img_49.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 280,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Finition",
+          "ar": "\u0627\u0644\u062A\u0634\u0637\u064A\u0628"
+        },
+        "value": {
+          "fr": "Dor\xE9 Antique",
+          "ar": "\u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+        }
+      },
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "M\xE9tal & Verre",
+          "ar": "\u0645\u0639\u062F\u0646 \u0648\u0632\u062C\u0627\u062C"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "12 pi\xE8ces",
+          "ar": "12 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique Murale Classique 6099W/BG | Dor\xE9 Antique",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0643\u0644\u0627\u0633\u064A\u0643\u064A 6099W/BG | \u0630\u0647\u0628\u064A \u0639\u062A\u064A\u0642"
+    },
+    "seoDescription": {
+      "fr": "Applique murale ext\xE9rieure 6099W/BG dor\xE9 antique solide et raffin\xE9e pour murs et entr\xE9es.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u062E\u0627\u0631\u062C\u064A 6099W/BG \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0630\u0647\u0628\u064A \u0627\u0644\u0639\u062A\u064A\u0642 \u0645\u062A\u064A\u0646 \u0648\u0623\u0646\u064A\u0642 \u0644\u0644\u0645\u062F\u0627\u062E\u0644 \u0648\u0627\u0644\u062C\u062F\u0631\u0627\u0646."
+    }
+  },
+  {
+    "id": "prod-dp-12v-3a-36w",
+    "slug": "transformateur-led-slim-12v-3a-36w-dp-12v-3a-36w",
+    "reference": "DP-12V-3A-36W",
+    "categoryId": "materiel-electrique",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Transformateur LED Slim 12V 3A 36W",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED \u0633\u0644\u064A\u0645 12 \u0641\u0648\u0644\u062A 3 \u0623\u0645\u0628\u064A\u0631 36 \u0648\u0627\u0637"
+    },
+    "shortDescription": {
+      "fr": "Alimentation LED compacte ventil\xE9e 12V DC 3A 36W.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0643\u0647\u0631\u0628\u0627\u0626\u064A LED \u0645\u062F\u0645\u062C 12 \u0641\u0648\u0644\u062A 3 \u0623\u0645\u0628\u064A\u0631 36 \u0648\u0627\u0637."
+    },
+    "detailedDescription": {
+      "fr": "Transformateur Best Mark DP-36W-12V format slim ventil\xE9 entr\xE9e 100-240V sortie 12V 3A 36W norme CE.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 \u0633\u0644\u064A\u0645 \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 DP-36W-12V \u0645\u0647\u0648\u0649 \u062F\u062E\u0644 100-240 \u0641\u0648\u0644\u062A \u0648\u062E\u0631\u062C 12 \u0641\u0648\u0644\u062A 3 \u0623\u0645\u0628\u064A\u0631 36 \u0648\u0627\u0637."
+    },
+    "image": "/assets/products/img_50.jpg",
+    "galleryImages": [
+      "/assets/products/img_50.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 75,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "36W 12V"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u062F\u0631\u0629"
+        },
+        "value": {
+          "fr": "36W",
+          "ar": "36 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Sortie",
+          "ar": "\u0627\u0644\u062E\u0631\u062C"
+        },
+        "value": {
+          "fr": "12V 3A",
+          "ar": "12 \u0641\u0648\u0644\u062A 3 \u0623\u0645\u0628\u064A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Norme",
+          "ar": "\u0627\u0644\u0645\u0639\u064A\u0627\u0631"
+        },
+        "value": {
+          "fr": "CE",
+          "ar": "CE"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "100 pi\xE8ces",
+          "ar": "100 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Transformateur LED 12V 3A 36W | Best Mark",
+      "ar": "\u0645\u062D\u0648\u0644 LED 12 \u0641\u0648\u0644\u062A 3 \u0623\u0645\u0628\u064A\u0631 36 \u0648\u0627\u0637 | Best Mark"
+    },
+    "seoDescription": {
+      "fr": "Alimentation LED 12V 3A 36W Best Mark fiable et ventil\xE9e pour rubans LED.",
+      "ar": "\u0645\u062D\u0648\u0644 \u0637\u0627\u0642\u0629 LED 12 \u0641\u0648\u0644\u062A 3 \u0623\u0645\u0628\u064A\u0631 36 \u0648\u0627\u0637 \u0645\u0646 Best Mark \u0644\u0634\u0631\u0627\u0626\u0637 \u0627\u0644\u0644\u064A\u062F."
+    }
+  },
+  {
+    "id": "prod-20355-0-50-bk",
+    "slug": "borne-exterieure-jardin-boule-0-50m-noire-20355-0-50-bk",
+    "reference": "20355-0.50-BK",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Borne Ext\xE9rieure Jardin Boule 0.50m Noire",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 0.50 \u0645\u062A\u0631 \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Borne de jardin 50 cm m\xE2t noir et globe opalin blanc.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0646\u0627\u0631\u0629 \u0644\u0644\u062D\u062F\u064A\u0642\u0629 50 \u0633\u0645 \u0628\u0633\u0627\u0642 \u0623\u0633\u0648\u062F \u0648\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621."
+    },
+    "detailedDescription": {
+      "fr": "Potelet d'\xE9clairage ext\xE9rieur hauteur 0.50m en m\xE9tal noir avec globe blanc opalin id\xE9al pour all\xE9es et jardins.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0628\u0627\u0631\u062A\u0641\u0627\u0639 0.50 \u0645\u062A\u0631 \u0645\u0646 \u0627\u0644\u0645\u0639\u062F\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u0645\u0639 \u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0645\u0645\u0631\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_51.jpg",
+    "galleryImages": [
+      "/assets/products/img_51.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 249,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "0.50M"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Hauteur",
+          "ar": "\u0627\u0644\u0627\u0631\u062A\u0641\u0627\u0639"
+        },
+        "value": {
+          "fr": "0.50 m",
+          "ar": "0.50 \u0645\u062A\u0631"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir & Blanc",
+          "ar": "\u0623\u0633\u0648\u062F \u0648\u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "4 pi\xE8ces",
+          "ar": "4 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Borne Jardin Boule 0.50m 20355-(0,50)-BK",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062D\u062F\u064A\u0642\u0629 0.50\u0645 20355-(0,50)-BK"
+    },
+    "seoDescription": {
+      "fr": "Borne ext\xE9rieure de jardin 20355-(0,50)-BK noire avec globe blanc pour all\xE9es et terrasses.",
+      "ar": "\u0639\u0645\u0648\u062F \u0625\u0636\u0627\u0621\u0629 \u062E\u0627\u0631\u062C\u064A \u0644\u0644\u062D\u062F\u064A\u0642\u0629 20355-(0,50)-BK \u0623\u0633\u0648\u062F \u0628\u0643\u0631\u0629 \u0628\u064A\u0636\u0627\u0621 \u0644\u0644\u0645\u0645\u0631\u0627\u062A."
+    }
+  },
+  {
+    "id": "prod-mx-5066-3000k-bk",
+    "slug": "applique-murale-up-down-led-ip65-noire-3000k-mx-5066-3000k-bk",
+    "reference": "MX-5066/3000K-BK",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Up & Down LED IP65 Noire 3000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0645\u0632\u062F\u0648\u062C \u0627\u0644\u0625\u0636\u0627\u0621\u0629 LED IP65 \u0623\u0633\u0648\u062F 3000K"
+    },
+    "shortDescription": {
+      "fr": "Applique murale moderne double faisceau Up & Down noire lumi\xE8re chaude 3000K IP65.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0628\u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644 \u0623\u0633\u0648\u062F \u062F\u0627\u0641\u0626 3000K \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale LED 3\xD73W \xE9tanche IP65 finition noire diffusant un faisceau lumineux chaud 3000K vers le haut et le bas.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0628\u0642\u0648\u0629 3\xD73 \u0648\u0627\u0637 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0633\u0648\u062F \u064A\u0648\u0632\u0639 \u0625\u0636\u0627\u0621\u0629 \u062F\u0627\u0641\u0626\u0629 3000K \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644."
+    },
+    "image": "/assets/products/img_52.jpg",
+    "galleryImages": [
+      "/assets/products/img_52.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 199,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "3000K Noir"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "3\xD73W",
+          "ar": "3\xD73 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur lumi\xE8re",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "3000K",
+          "ar": "3000K \u062F\u0627\u0641\u0626"
+        }
+      },
+      {
+        "label": {
+          "fr": "Protection",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP65",
+          "ar": "IP65"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique LED Up & Down IP65 Noire 3000K MX-5066",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0645\u0632\u062F\u0648\u062C \u0623\u0633\u0648\u062F 3000K MX-5066"
+    },
+    "seoDescription": {
+      "fr": "Applique murale moderne Best Mark MX-5066 noire IP65 3000K pour fa\xE7ade jardin et terrasse.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 MX-5066 \u0623\u0633\u0648\u062F IP65 3000K \u0644\u0644\u0648\u0627\u062C\u0647\u0627\u062A \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    }
+  },
+  {
+    "id": "prod-20351-sn",
+    "slug": "piquet-jardin-exterieur-inox-sn-20351-sn",
+    "reference": "20351-SN",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Piquet Jardin Ext\xE9rieur Inox (SN)",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u0644\u0644\u062D\u062F\u0627\u0626\u0642 \u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 (SN)"
+    },
+    "shortDescription": {
+      "fr": "Borne piquet \xE0 planter en acier inoxydable avec lamelles anti-\xE9blouissement.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062D\u062F\u064A\u0642\u0629 \u0628\u063A\u0631\u0633 \u0623\u0631\u0636\u064A \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0645\u0639 \u062D\u0644\u0642\u0627\u062A \u062D\u062C\u0628 \u0627\u0644\u062A\u0648\u0647\u062C."
+    },
+    "detailedDescription": {
+      "fr": "Piquet d'\xE9clairage ext\xE9rieur en inox bross\xE9 (SN) avec diffuseur \xE0 lamelles id\xE9al pour pelouses massifs et bordures.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u062E\u0627\u0631\u062C\u064A \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0627\u0644\u0645\u0635\u0642\u0648\u0644 \u0645\u0639 \u062D\u0644\u0642\u0627\u062A \u0645\u0639\u062F\u0646\u064A\u0629 \u0645\u062B\u0627\u0644\u064A \u0644\u063A\u0631\u0633\u0647 \u0641\u064A \u0627\u0644\u0639\u0634\u0628 \u0648\u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    },
+    "image": "/assets/products/img_53.jpg",
+    "galleryImages": [
+      "/assets/products/img_53.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 149,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "Inox (SN)",
+          "ar": "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644"
+        }
+      },
+      {
+        "label": {
+          "fr": "Installation",
+          "ar": "\u0627\u0644\u062A\u0631\u0643\u064A\u0628"
+        },
+        "value": {
+          "fr": "\xC0 piquer",
+          "ar": "\u063A\u0631\u0633 \u0623\u0631\u0636\u064A"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "6 pi\xE8ces",
+          "ar": "6 \u0642\u0637\u0639"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Piquet Jardin Inox 20351-SN | \xC9clairage Ext\xE9rieur",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u062D\u062F\u0627\u0626\u0642 \u0633\u062A\u0627\u0646\u0644\u0633 20351-SN | \u0625\u0646\u0627\u0631\u0629 \u062E\u0627\u0631\u062C\u064A\u0629"
+    },
+    "seoDescription": {
+      "fr": "Piquet de jardin ext\xE9rieur en inox 20351-SN r\xE9sistant aux intemp\xE9ries pour \xE9clairage paysager.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u0648\u062A\u062F \u0644\u0644\u062D\u062F\u0627\u0626\u0642 20351-SN \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0639\u0648\u0627\u0645\u0644 \u0627\u0644\u062C\u0648\u064A\u0629 \u0644\u0625\u0636\u0627\u0621\u0629 \u0627\u0644\u062D\u062F\u0627\u0626\u0642."
+    }
+  },
+  {
+    "id": "prod-qd-1-bk-pvc",
+    "slug": "support-spot-encastrable-rond-profond-pvc-noir-qd-1-bk-pvc",
+    "reference": "QD-1-BK-PVC",
+    "categoryId": "eclairage-led",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Support Spot Encastrable Rond Profond PVC Noir",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A \u0639\u0645\u064A\u0642 PVC \u0623\u0633\u0648\u062F"
+    },
+    "shortDescription": {
+      "fr": "Support spot rond profond anti-\xE9blouissement en PVC noir.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A \u0639\u0645\u064A\u0642 \u0645\u0627\u0646\u0639 \u0644\u0644\u062A\u0648\u0647\u062C \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F."
+    },
+    "detailedDescription": {
+      "fr": "Support spot encastrable rond QD-1 en PVC noir mat \xE0 bord arrondi profond pour un confort visuel optimal.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-1 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0627\u0644\u0645\u0637\u0641\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0645\u064A\u0642 \u0645\u0631\u064A\u062D \u0644\u0644\u0639\u064A\u0646."
+    },
+    "image": "/assets/products/img_54.jpg",
+    "galleryImages": [
+      "/assets/products/img_54.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 12,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Standard"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Mat\xE9riau",
+          "ar": "\u0627\u0644\u0645\u0627\u062F\u0629"
+        },
+        "value": {
+          "fr": "PVC",
+          "ar": "PVC"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "\u0627\u0644\u0644\u0648\u0646"
+        },
+        "value": {
+          "fr": "Noir",
+          "ar": "\u0623\u0633\u0648\u062F"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "200 pi\xE8ces",
+          "ar": "200 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Support Spot Rond PVC Noir QD-1 | Anti-\xC9blouissement",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u062F\u0627\u0626\u0631\u064A PVC \u0623\u0633\u0648\u062F QD-1 | \u0645\u0627\u0646\u0639 \u0644\u0644\u062A\u0648\u0647\u062C"
+    },
+    "seoDescription": {
+      "fr": "Support spot encastrable rond QD-1 en PVC noir design profond anti-\xE9blouissement \xE0 petit prix.",
+      "ar": "\u0647\u064A\u0643\u0644 \u0633\u0628\u0648\u062A \u063A\u0627\u0637\u0633 \u062F\u0627\u0626\u0631\u064A QD-1 \u0645\u0646 \u0627\u0644\u0640 PVC \u0627\u0644\u0623\u0633\u0648\u062F \u0628\u062A\u0635\u0645\u064A\u0645 \u0639\u0645\u064A\u0642 \u0645\u0627\u0646\u0639 \u0644\u0644\u062A\u0648\u0647\u062C \u0648\u062B\u0645\u0646 \u0645\u0646\u0627\u0633\u0628."
+    }
+  },
+  {
+    "id": "prod-mx-5066-6000k-wh",
+    "slug": "applique-murale-up-down-led-ip65-blanche-6000k-mx-5066-6000k-wh",
+    "reference": "MX-5066/6000K-WH",
+    "categoryId": "appliques-murales",
+    "brandId": "brand-best-mark",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Applique Murale Up & Down LED IP65 Blanche 6000K",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0645\u0632\u062F\u0648\u062C \u0627\u0644\u0625\u0636\u0627\u0621\u0629 LED IP65 \u0623\u0628\u064A\u0636 6000K"
+    },
+    "shortDescription": {
+      "fr": "Applique murale moderne double faisceau Up & Down blanche lumi\xE8re froide 6000K IP65.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0628\u0625\u0636\u0627\u0621\u0629 \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644 \u0623\u0628\u064A\u0636 \u0628\u0627\u0631\u062F 6000K \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65."
+    },
+    "detailedDescription": {
+      "fr": "Applique murale LED 3\xD73W \xE9tanche IP65 finition blanche diffusant un faisceau lumineux blanc froid 6000K haut et bas.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0628\u0642\u0648\u0629 3\xD73 \u0648\u0627\u0637 \u0645\u0642\u0627\u0648\u0645 \u0644\u0644\u0645\u0627\u0621 IP65 \u0628\u0627\u0644\u0644\u0648\u0646 \u0627\u0644\u0623\u0628\u064A\u0636 \u064A\u0648\u0632\u0639 \u0625\u0636\u0627\u0621\u0629 \u0628\u064A\u0636\u0627\u0621 \u0646\u0642\u064A\u0629 6000K \u0644\u0644\u0623\u0639\u0644\u0649 \u0648\u0627\u0644\u0623\u0633\u0641\u0644."
+    },
+    "image": "/assets/products/img_55.jpg",
+    "galleryImages": [
+      "/assets/products/img_55.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 199,
+    "discountPriceMad": null,
+    "priceUnit": {
+      "fr": "pi\xE8ce",
+      "ar": "\u0642\u0637\u0639\u0629"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "6000K Blanc"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Puissance",
+          "ar": "\u0627\u0644\u0642\u0648\u0629"
+        },
+        "value": {
+          "fr": "3\xD73W",
+          "ar": "3\xD73 \u0648\u0627\u0637"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur lumi\xE8re",
+          "ar": "\u0627\u0644\u0625\u0636\u0627\u0621\u0629"
+        },
+        "value": {
+          "fr": "6000K",
+          "ar": "6000K \u0623\u0628\u064A\u0636"
+        }
+      },
+      {
+        "label": {
+          "fr": "Protection",
+          "ar": "\u0627\u0644\u062D\u0645\u0627\u064A\u0629"
+        },
+        "value": {
+          "fr": "IP65",
+          "ar": "IP65"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage",
+          "ar": "\u0627\u0644\u062A\u0639\u0628\u0626\u0629"
+        },
+        "value": {
+          "fr": "20 pi\xE8ces",
+          "ar": "20 \u0642\u0637\u0639\u0629"
+        }
+      }
+    ],
+    "relatedIds": [],
+    "seoTitle": {
+      "fr": "Applique LED Up & Down IP65 Blanche 6000K MX-5066",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A LED \u0645\u0632\u062F\u0648\u062C \u0623\u0628\u064A\u0636 6000K MX-5066"
+    },
+    "seoDescription": {
+      "fr": "Applique murale moderne Best Mark MX-5066 blanche IP65 6000K pour int\xE9rieur et ext\xE9rieur.",
+      "ar": "\u0645\u0635\u0628\u0627\u062D \u062C\u062F\u0627\u0631\u064A \u0639\u0635\u0631\u064A \u0645\u0646 Best Mark \u0645\u0648\u062F\u064A\u0644 MX-5066 \u0623\u0628\u064A\u0636 IP65 6000K \u0644\u0644\u062F\u0627\u062E\u0644 \u0648\u0627\u0644\u062E\u0627\u0631\u062C."
+    }
   }
 ];
 
