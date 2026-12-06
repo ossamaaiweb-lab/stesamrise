@@ -1,29 +1,12 @@
 import { Request, Response, Router } from 'express';
-import {
-  Category,
-  InquiryStatus,
-  PartnerBrand,
-  Product,
-  QuoteStatus,
-  SchematicType,
-} from '../../shared/catalogTypes.ts';
-import {
-  SEED_COMPANY_SETTINGS,
-  SEED_HOMEPAGE_SECTIONS,
-  SEED_MEDIA_ASSETS,
-  SEED_SEO_SETTINGS,
-  SEED_WEBSITE_CONTENT,
-} from '../../shared/seedData.ts';
+import { InquiryStatus, QuoteStatus, SchematicType } from '../../shared/catalogTypes.ts';
 import { asyncHandler } from '../asyncHandler.ts';
 import {
-  decodeAdminToken,
-  getConfiguredAdminEmail,
   hasEnvPasscode,
   hashPassword,
   isAdminInitialized,
   issueAdminToken,
   requireAdminAuth,
-  verifyAdminCredentials,
   verifyAdminPasscode,
 } from '../auth.ts';
 import { serverDb } from '../database.ts';
@@ -96,117 +79,18 @@ adminRouter.post(
 adminRouter.post(
   '/login',
   asyncHandler(async (req: Request, res: Response) => {
-    const body = (req.body ?? {}) as Record<string, unknown>;
-    const email = sanitizeString(body.email, 160);
-    const password = sanitizeString(body.password ?? body.passcode, 128);
-
-    if (email) {
-      if (!password || !(await verifyAdminCredentials(email, password))) {
-        res.status(401).json({ error: 'E-mail ou mot de passe incorrect.' });
-        return;
-      }
-      const token = issueAdminToken(email);
-      res.json({
-        token,
-        profile: {
-          id: 'admin-vercel',
-          uid: 'admin-vercel',
-          email: email.trim().toLowerCase(),
-          fullName: 'STE SAM RISE Admin',
-          role: 'super_admin',
-          active: true,
-        },
-      });
+    if (!(await isAdminInitialized())) {
+      res.status(400).json({ error: 'Admin passcode is not configured yet.' });
       return;
     }
-
-    if (!password || !(await verifyAdminPasscode(password))) {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const passcode = sanitizeString(body.passcode, 128);
+    if (!passcode || !(await verifyAdminPasscode(passcode))) {
       res.status(401).json({ error: 'Invalid admin passcode.' });
       return;
     }
-    const token = issueAdminToken(getConfiguredAdminEmail());
+    const token = issueAdminToken();
     res.json({ token });
-  })
-);
-
-adminRouter.get(
-  '/me',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const authHeader = req.headers.authorization || '';
-    const token = authHeader.slice(7).trim();
-    const decoded = decodeAdminToken(token);
-    res.json({
-      profile: {
-        id: 'admin-vercel',
-        uid: 'admin-vercel',
-        email: decoded?.email || getConfiguredAdminEmail(),
-        fullName: 'STE SAM RISE Admin',
-        role: 'super_admin',
-        active: true,
-      },
-    });
-  })
-);
-
-adminRouter.get(
-  '/dashboard',
-  requireAdminAuth,
-  asyncHandler(async (_req: Request, res: Response) => {
-    const [
-      categories,
-      brands,
-      products,
-      quotes,
-      inquiries,
-      homepageSections,
-      websiteContent,
-      companySettings,
-      seoSettings,
-      mediaAssets,
-      adminInvites,
-      adminProfiles,
-    ] = await Promise.all([
-      serverDb.listCategories(),
-      serverDb.listBrands(),
-      serverDb.listProducts(),
-      serverDb.listQuotes(),
-      serverDb.listInquiries(),
-      serverDb.getSettingJson('homepage_sections', SEED_HOMEPAGE_SECTIONS),
-      serverDb.getSettingJson('website_content', SEED_WEBSITE_CONTENT),
-      serverDb.getSettingJson('company_settings', SEED_COMPANY_SETTINGS),
-      serverDb.getSettingJson('seo_settings', SEED_SEO_SETTINGS),
-      serverDb.getSettingJson('media_assets', SEED_MEDIA_ASSETS),
-      serverDb.getSettingJson('admin_invites', []),
-      serverDb.getSettingJson('admin_profiles', [
-        {
-          id: 'admin-vercel',
-          uid: 'admin-vercel',
-          email: getConfiguredAdminEmail(),
-          fullName: 'STE SAM RISE Admin',
-          role: 'super_admin',
-          active: true,
-        },
-      ]),
-    ]);
-
-    res.json({
-      categories,
-      brands,
-      products,
-      productImages: [],
-      quotes,
-      quoteItems: [],
-      inquiries,
-      homepageSections,
-      websiteContent,
-      companySettings,
-      seoSettings,
-      mediaAssets,
-      adminProfiles,
-      profiles: adminProfiles,
-      adminInvites,
-    });
   })
 );
 
@@ -405,110 +289,5 @@ adminRouter.patch(
       return;
     }
     res.json({ inquiry: updated });
-  })
-);
-
-adminRouter.post(
-  '/products/upsert',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const product = req.body as Product;
-    if (!product || !product.id) {
-      res.status(400).json({ error: 'Invalid product payload.' });
-      return;
-    }
-    const saved = await serverDb.upsertProduct(product);
-    res.json({ product: saved });
-  })
-);
-
-adminRouter.post(
-  '/categories/upsert',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const category = req.body as Category;
-    if (!category || !category.id) {
-      res.status(400).json({ error: 'Invalid category payload.' });
-      return;
-    }
-    const saved = await serverDb.upsertCategory(category);
-    res.json({ category: saved });
-  })
-);
-
-adminRouter.delete(
-  '/categories/:id',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const id = sanitizeString(req.params.id, 128);
-    await serverDb.deleteCategory(id);
-    res.json({ ok: true });
-  })
-);
-
-adminRouter.post(
-  '/brands/upsert',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const brand = req.body as PartnerBrand;
-    if (!brand || !brand.id) {
-      res.status(400).json({ error: 'Invalid brand payload.' });
-      return;
-    }
-    const saved = await serverDb.upsertBrand(brand);
-    res.json({ brand: saved });
-  })
-);
-
-adminRouter.delete(
-  '/brands/:id',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const id = sanitizeString(req.params.id, 128);
-    await serverDb.deleteBrand(id);
-    res.json({ ok: true });
-  })
-);
-
-adminRouter.delete(
-  '/quotes/:ticketId',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
-    await serverDb.deleteQuote(ticketId);
-    res.json({ ok: true });
-  })
-);
-
-adminRouter.delete(
-  '/inquiries/:ticketId',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
-    await serverDb.deleteInquiry(ticketId);
-    res.json({ ok: true });
-  })
-);
-
-adminRouter.put(
-  '/settings/:key',
-  requireAdminAuth,
-  asyncHandler(async (req: Request, res: Response) => {
-    const key = sanitizeString(req.params.key, 64);
-    const allowed = [
-      'homepage_sections',
-      'website_content',
-      'company_settings',
-      'seo_settings',
-      'media_assets',
-      'admin_invites',
-      'admin_profiles',
-    ];
-    if (!allowed.includes(key)) {
-      res.status(400).json({ error: 'Invalid settings key.' });
-      return;
-    }
-    await serverDb.setSettingJson(key, req.body);
-    res.json({ ok: true });
   })
 );

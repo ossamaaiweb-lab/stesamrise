@@ -5,21 +5,9 @@ import { serverDb } from './database.ts';
 const SESSION_SECRET =
   process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16
     ? process.env.ADMIN_SESSION_SECRET
-    : crypto
-        .createHash('sha256')
-        .update(
-          `stesamrise-session:${process.env.ADMIN_PASSCODE || process.env.ADMIN_PASSWORD || 'STEsam2025'}`
-        )
-        .digest('hex');
+    : crypto.randomBytes(32).toString('hex');
 
-const DEFAULT_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'stesamrise@admin.com').trim().toLowerCase();
-const DEFAULT_ADMIN_PASSWORD = (
-  process.env.ADMIN_PASSCODE ||
-  process.env.ADMIN_PASSWORD ||
-  'STEsam2025'
-).trim();
-
-const TOKEN_TTL_MS = 1000 * 60 * 60 * 24; // 24 hours
+const TOKEN_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -39,49 +27,30 @@ export function verifyPassword(password: string, storedHash: string): boolean {
 }
 
 export function hasEnvPasscode(): boolean {
-  return true;
+  return Boolean(process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim().length > 0);
 }
 
 export async function isAdminInitialized(): Promise<boolean> {
-  return true;
-}
-
-export function getConfiguredAdminEmail(): string {
-  return DEFAULT_ADMIN_EMAIL;
-}
-
-export async function verifyAdminCredentials(email: string, password: string): Promise<boolean> {
-  const normalizedEmail = email.trim().toLowerCase();
-  const allowedEmails = [
-    DEFAULT_ADMIN_EMAIL,
-    'ossamaaiweb@gmail.com',
-    'badreddineelmassoudi@gmail.com',
-  ];
-  if (!allowedEmails.includes(normalizedEmail)) {
-    return false;
-  }
-  return verifyAdminPasscode(password);
+  return hasEnvPasscode() || Boolean(await serverDb.getAdminHash());
 }
 
 export async function verifyAdminPasscode(candidate: string): Promise<boolean> {
-  const envPass = DEFAULT_ADMIN_PASSWORD;
+  const envPass = process.env.ADMIN_PASSCODE?.trim();
   if (envPass && envPass.length > 0) {
     const a = Buffer.from(candidate);
     const b = Buffer.from(envPass);
-    if (a.length === b.length && crypto.timingSafeEqual(a, b)) {
-      return true;
-    }
+    if (a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
   }
   const storedHash = await serverDb.getAdminHash();
   if (!storedHash) return false;
   return verifyPassword(candidate, storedHash);
 }
 
-export function issueAdminToken(email = DEFAULT_ADMIN_EMAIL): string {
+export function issueAdminToken(): string {
   const payload = Buffer.from(
     JSON.stringify({
-      role: 'super_admin',
-      email: email.trim().toLowerCase(),
+      role: 'admin',
       iat: Date.now(),
       exp: Date.now() + TOKEN_TTL_MS,
       nonce: crypto.randomBytes(8).toString('hex'),
@@ -91,11 +60,11 @@ export function issueAdminToken(email = DEFAULT_ADMIN_EMAIL): string {
   return `${payload}.${sig}`;
 }
 
-export function decodeAdminToken(token: string): { email: string; role: string } | null {
+export function verifyAdminToken(token: string): boolean {
   const parts = token.split('.');
-  if (parts.length !== 2) return null;
+  if (parts.length !== 2) return false;
   const [payload, sig] = parts;
-  if (!payload || !sig) return null;
+  if (!payload || !sig) return false;
 
   const expectedSig = crypto
     .createHmac('sha256', SESSION_SECRET)
@@ -104,33 +73,18 @@ export function decodeAdminToken(token: string): { email: string; role: string }
   const sigBuf = Buffer.from(sig);
   const expBuf = Buffer.from(expectedSig);
   if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
-    return null;
+    return false;
   }
 
   try {
     const decoded = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as {
       role?: string;
-      email?: string;
       exp?: number;
     };
-    if (
-      (decoded.role === 'admin' || decoded.role === 'super_admin') &&
-      typeof decoded.exp === 'number' &&
-      decoded.exp > Date.now()
-    ) {
-      return {
-        email: decoded.email || DEFAULT_ADMIN_EMAIL,
-        role: decoded.role,
-      };
-    }
-    return null;
+    return decoded.role === 'admin' && typeof decoded.exp === 'number' && decoded.exp > Date.now();
   } catch {
-    return null;
+    return false;
   }
-}
-
-export function verifyAdminToken(token: string): boolean {
-  return decodeAdminToken(token) !== null;
 }
 
 export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {

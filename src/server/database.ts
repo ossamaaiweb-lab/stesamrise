@@ -23,7 +23,6 @@ interface DatabaseSchema {
   products: Product[];
   inquiries: StoredInquiry[];
   quotes: StoredQuote[];
-  settings?: Record<string, unknown>;
 }
 
 export interface StoredMediaAsset {
@@ -191,8 +190,6 @@ class ServerDatabase {
             products: parsed.products,
             inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
             quotes: Array.isArray(parsed.quotes) ? parsed.quotes : [],
-            settings:
-              parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {},
           };
           return this.localState;
         }
@@ -583,148 +580,6 @@ class ServerDatabase {
     if (!this.databaseUrl) return;
     await this.ensureNeonReady();
     await this.sql`DELETE FROM media_assets WHERE storage_path = ${storagePath}`;
-  }
-
-  async getSettingJson<T>(key: string, fallback: T): Promise<T> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      const rows = await this.sql`SELECT value FROM app_settings WHERE key = ${key} LIMIT 1`;
-      const raw = rows[0]?.value as string | undefined;
-      if (!raw) return fallback;
-      try {
-        return JSON.parse(raw) as T;
-      } catch {
-        return fallback;
-      }
-    }
-    const state = this.getLocalState();
-    const val = state.settings?.[key];
-    return val !== undefined ? (val as T) : fallback;
-  }
-
-  async setSettingJson<T>(key: string, value: T): Promise<void> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      const raw = JSON.stringify(value);
-      await this.sql`
-        INSERT INTO app_settings (key, value)
-        VALUES (${key}, ${raw})
-        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
-      `;
-      return;
-    }
-    const state = this.getLocalState();
-    if (!state.settings) state.settings = {};
-    state.settings[key] = value;
-    this.persistLocal(state);
-  }
-
-  async upsertCategory(cat: Category): Promise<Category> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`
-        INSERT INTO categories (id, sort_order, data)
-        VALUES (${cat.id}, ${cat.displayOrder ?? 0}, ${JSON.stringify(cat)}::jsonb)
-        ON CONFLICT (id) DO UPDATE
-          SET sort_order = EXCLUDED.sort_order,
-              data = EXCLUDED.data
-      `;
-      return cat;
-    }
-    const state = this.getLocalState();
-    const idx = state.categories.findIndex((c) => c.id === cat.id);
-    if (idx >= 0) state.categories[idx] = cat;
-    else state.categories.push(cat);
-    this.persistLocal(state);
-    return cat;
-  }
-
-  async deleteCategory(id: string): Promise<boolean> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM categories WHERE id = ${id}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.categories = state.categories.filter((c) => c.id !== id);
-    this.persistLocal(state);
-    return true;
-  }
-
-  async upsertBrand(brand: PartnerBrand): Promise<PartnerBrand> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`
-        INSERT INTO brands (id, sort_order, data)
-        VALUES (${brand.id}, ${brand.displayOrder ?? 0}, ${JSON.stringify(brand)}::jsonb)
-        ON CONFLICT (id) DO UPDATE
-          SET sort_order = EXCLUDED.sort_order,
-              data = EXCLUDED.data
-      `;
-      return brand;
-    }
-    const state = this.getLocalState();
-    const idx = state.brands.findIndex((b) => b.id === brand.id);
-    if (idx >= 0) state.brands[idx] = brand;
-    else state.brands.push(brand);
-    this.persistLocal(state);
-    return brand;
-  }
-
-  async deleteBrand(id: string): Promise<boolean> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM brands WHERE id = ${id}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.brands = state.brands.filter((b) => b.id !== id);
-    this.persistLocal(state);
-    return true;
-  }
-
-  async upsertProduct(product: Product): Promise<Product> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`
-        INSERT INTO products (id, slug, sort_order, data)
-        VALUES (${product.id}, ${product.slug}, 0, ${JSON.stringify(product)}::jsonb)
-        ON CONFLICT (id) DO UPDATE
-          SET slug = EXCLUDED.slug,
-              data = EXCLUDED.data
-      `;
-      return product;
-    }
-    const state = this.getLocalState();
-    const idx = state.products.findIndex((p) => p.id === product.id);
-    if (idx >= 0) state.products[idx] = product;
-    else state.products.unshift(product);
-    this.persistLocal(state);
-    return product;
-  }
-
-  async deleteQuote(ticketId: string): Promise<boolean> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM quotes WHERE ticket_id = ${ticketId}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.quotes = state.quotes.filter((q) => q.ticketId !== ticketId);
-    this.persistLocal(state);
-    return true;
-  }
-
-  async deleteInquiry(ticketId: string): Promise<boolean> {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM inquiries WHERE ticket_id = ${ticketId}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.inquiries = state.inquiries.filter((i) => i.ticketId !== ticketId);
-    this.persistLocal(state);
-    return true;
   }
 
   async getStats() {

@@ -7,10 +7,23 @@ import path3 from "path";
 // src/server/routes/adminRoutes.ts
 import { Router } from "express";
 
+// src/server/asyncHandler.ts
+function asyncHandler(fn) {
+  return (req, res, next) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
+
+// src/server/auth.ts
+import crypto2 from "crypto";
+
+// src/server/database.ts
+import { neon } from "@neondatabase/serverless";
+import crypto from "crypto";
+import fs from "fs";
+import path from "path";
+
 // src/shared/seedData.ts
-var HERO_IMAGE = "/src/assets/images/hero_industrial_supplies_1796311422317.jpg";
-var ABOUT_WAREHOUSE_IMAGE = "/src/assets/images/about_industrial_warehouse_1796311423394.jpg";
-var DEFAULT_LOGO_URL = "/assets/ste-sam-rise-logo.jpg";
 var IMG_PENDANT_LAMP = "/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg";
 var IMG_WALL_LAMP = "/src/assets/images/product_modern_wall_lamp_1796317949237.jpg";
 var IMG_TABLE_LAMP = "/src/assets/images/product_modern_table_lamp_1796317949932.jpg";
@@ -9763,445 +9776,6 @@ var SEED_PRODUCTS = [
     }
   }
 ];
-var SEED_HOMEPAGE_SECTIONS = [
-  {
-    id: "hero",
-    sectionKey: "hero",
-    displayOrder: 1,
-    visible: true,
-    bgImage: HERO_IMAGE,
-    eyebrowFr: "Distribution Industrielle & \xC9lectrique \xB7 Maroc",
-    eyebrowAr: "\u0627\u0644\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \xB7 \u0627\u0644\u0645\u063A\u0631\u0628",
-    titleFr: "Votre partenaire de confiance en Boulonnerie, Visserie et Mat\xE9riel \xC9lectrique",
-    titleAr: "\u0634\u0631\u064A\u0643\u0643\u0645 \u0627\u0644\u0645\u0648\u062B\u0648\u0642 \u0641\u064A \u0645\u062C\u0627\u0644 \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
-    subtitleFr: "D\xE9couvrez une large gamme de produits de qualit\xE9 pour r\xE9pondre aux besoins des professionnels et des particuliers.",
-    subtitleAr: "\u0627\u0643\u062A\u0634\u0641\u0648\u0627 \u0645\u062C\u0645\u0648\u0639\u0629 \u0648\u0627\u0633\u0639\u0629 \u0645\u0646 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u0639\u0627\u0644\u064A\u0629 \u0627\u0644\u062C\u0648\u062F\u0629 \u0644\u062A\u0644\u0628\u064A\u0629 \u0627\u062D\u062A\u064A\u0627\u062C\u0627\u062A \u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F.",
-    primaryBtnLabelFr: "D\xE9couvrir nos produits",
-    primaryBtnLabelAr: "\u0627\u0643\u062A\u0634\u0641 \u0645\u0646\u062A\u062C\u0627\u062A\u0646\u0627",
-    primaryBtnLink: "/products",
-    secondaryBtnLabelFr: "Voir le panier",
-    secondaryBtnLabelAr: "\u0639\u0631\u0636 \u0627\u0644\u0633\u0644\u0629",
-    secondaryBtnLink: "quote_drawer"
-  },
-  {
-    id: "categories",
-    sectionKey: "categories",
-    displayOrder: 2,
-    visible: true,
-    eyebrowFr: "Gammes de produits",
-    eyebrowAr: "\u062A\u0634\u0643\u064A\u0644\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A",
-    titleFr: "Familles techniques pour tous vos projets",
-    titleAr: "\u0641\u0626\u0627\u062A \u0645\u062A\u062E\u0635\u0635\u0629 \u0644\u062C\u0645\u064A\u0639 \u0645\u0634\u0627\u0631\u064A\u0639\u0643\u0645",
-    subtitleFr: "De l\u2019assemblage m\xE9canique lourd \xE0 l\u2019\xE9quipement \xE9lectrique domestique et tertiaire, parcourez nos univers sp\xE9cialis\xE9s.",
-    subtitleAr: "\u0645\u0646 \u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A \u0627\u0644\u062B\u0642\u064A\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629 \u0648\u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629\u060C \u062A\u0635\u0641\u062D\u0648\u0627 \u0623\u0642\u0633\u0627\u0645\u0646\u0627 \u0627\u0644\u0645\u062A\u062E\u0635\u0635\u0629.",
-    featuredCategoryIds: []
-  },
-  {
-    id: "why_us",
-    sectionKey: "why_us",
-    displayOrder: 3,
-    visible: true,
-    eyebrowFr: "Engagements qualit\xE9",
-    eyebrowAr: "\u0645\u0639\u0627\u064A\u064A\u0631 \u0627\u0644\u062C\u0648\u062F\u0629",
-    titleFr: "Pourquoi choisir notre entreprise ?",
-    titleAr: "\u0644\u0645\u0627\u0630\u0627 \u062A\u062E\u062A\u0627\u0631\u0648\u0646 \u0634\u0631\u0643\u062A\u0646\u0627\u061F"
-  },
-  {
-    id: "featured_products",
-    sectionKey: "featured_products",
-    displayOrder: 4,
-    visible: true,
-    eyebrowFr: "S\xE9lection d\xE9monstrative",
-    eyebrowAr: "\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A \u0646\u0645\u0648\u0630\u062C\u064A\u0629",
-    titleFr: "Produits phares du catalogue",
-    titleAr: "\u0645\u0646\u062A\u062C\u0627\u062A \u0645\u062E\u062A\u0627\u0631\u0629 \u0645\u0646 \u0627\u0644\u0643\u062A\u0627\u0644\u0648\u062C",
-    subtitleFr: "Contenu de d\xE9monstration : les r\xE9f\xE9rences, variantes et visuels ci-dessous illustrent la structure du catalogue en attendant l\u2019importation de vos fiches r\xE9elles.",
-    subtitleAr: "\u0645\u062D\u062A\u0648\u0649 \u062A\u062C\u0631\u064A\u0628\u064A: \u0627\u0644\u0645\u0631\u0627\u062C\u0639 \u0648\u0627\u0644\u0623\u0628\u0639\u0627\u062F \u0648\u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0623\u062F\u0646\u0627\u0647 \u062A\u0645\u062B\u0644 \u0628\u0646\u064A\u0629 \u0627\u0644\u0643\u062A\u0627\u0644\u0648\u062C \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0625\u062F\u0631\u0627\u062C \u0645\u0646\u062A\u062C\u0627\u062A\u0643\u0645 \u0627\u0644\u0641\u0639\u0644\u064A\u0629.",
-    featuredProductIds: ["prod-1", "prod-2", "prod-3", "prod-9", "prod-11", "prod-13"]
-  },
-  {
-    id: "promo_banner",
-    sectionKey: "promo_banner",
-    displayOrder: 5,
-    visible: false,
-    eyebrowFr: "Offre Sp\xE9ciale Chantiers & Entreprises",
-    eyebrowAr: "\u0639\u0631\u0636 \u062E\u0627\u0635 \u0644\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A \u0648\u0627\u0644\u0645\u0634\u0627\u0631\u064A\u0639",
-    titleFr: "Tarifs d\xE9gressifs en MAD sur commandes group\xE9es",
-    titleAr: "\u0623\u0633\u0639\u0627\u0631 \u062A\u0641\u0636\u064A\u0644\u064A\u0629 \u0628\u0627\u0644\u062F\u0631\u0647\u0645 \u0627\u0644\u0645\u063A\u0631\u0628\u064A \u0644\u0644\u0637\u0644\u0628\u0627\u062A \u0628\u0627\u0644\u062C\u0645\u0644\u0629",
-    subtitleFr: "Pr\xE9parez votre liste de devis en ligne et recevez une offre chiffr\xE9e sous 24h ouvr\xE9es.",
-    subtitleAr: "\u0623\u0639\u062F\u0648\u0627 \u0642\u0627\u0626\u0645\u0629 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0627\u0644\u0633\u0639\u0631 \u0639\u0628\u0631 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0627\u062D\u0635\u0644\u0648\u0627 \u0639\u0644\u0649 \u062A\u0633\u0639\u064A\u0631 \u062F\u0642\u064A\u0642 \u062E\u0644\u0627\u0644 24 \u0633\u0627\u0639\u0629.",
-    primaryBtnLabelFr: "Demander un devis",
-    primaryBtnLabelAr: "\u0627\u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631",
-    primaryBtnLink: "/products"
-  },
-  {
-    id: "about_preview",
-    sectionKey: "about_preview",
-    displayOrder: 6,
-    visible: true,
-    bgImage: ABOUT_WAREHOUSE_IMAGE,
-    eyebrowFr: "\xC0 propos de nous",
-    eyebrowAr: "\u0646\u0628\u0630\u0629 \u0639\u0646\u0627",
-    titleFr: "Un partenaire fiable pour les professionnels et les particuliers au Maroc",
-    titleAr: "\u0645\u0648\u0631\u062F \u0645\u0647\u0646\u064A \u0645\u0648\u062B\u0648\u0642 \u0644\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628",
-    bodyFr: "Nous accompagnons les entreprises industrielles, installateurs \xE9lectriciens, artisans et particuliers dans l\u2019approvisionnement en boulonnerie, visserie, quincaillerie technique et mat\xE9riel \xE9lectrique domestique. Notre priorit\xE9 repose sur la clart\xE9 de l\u2019offre, la disponibilit\xE9 des gammes essentielles et la r\xE9activit\xE9 sur chaque demande de devis.",
-    bodyAr: "\u0646\u0648\u0627\u0643\u0628 \u0627\u0644\u0634\u0631\u0643\u0627\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A\u0629 \u0648\u0627\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0641\u064A \u0627\u0644\u062A\u0632\u0648\u062F \u0628\u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0633\u0627\u0645\u064A\u0631 \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u0642\u0646\u064A\u0629 \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629. \u0646\u0631\u0643\u0632 \u0639\u0644\u0649 \u0648\u0636\u0648\u062D \u0627\u0644\u0645\u0648\u0627\u0635\u0641\u0627\u062A \u0648\u062A\u0648\u0641\u0631 \u0627\u0644\u0641\u0626\u0627\u062A \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0629 \u0648\u0633\u0631\u0639\u0629 \u0627\u0644\u0627\u0633\u062A\u062C\u0627\u0628\u0629 \u0644\u0643\u0644 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631.",
-    primaryBtnLabelFr: "D\xE9couvrir notre entreprise",
-    primaryBtnLabelAr: "\u062A\u0639\u0631\u0641\u0648\u0627 \u0639\u0644\u0649 \u0634\u0631\u0643\u062A\u0646\u0627",
-    primaryBtnLink: "/about"
-  },
-  {
-    id: "cta_banner",
-    sectionKey: "cta_banner",
-    displayOrder: 7,
-    visible: true,
-    titleFr: "Besoin d\u2019un produit ou d\u2019un devis ? Contactez notre \xE9quipe d\xE8s aujourd\u2019hui.",
-    titleAr: "\u0647\u0644 \u062A\u0628\u062D\u062B\u0648\u0646 \u0639\u0646 \u0645\u0646\u062A\u062C \u0645\u0639\u064A\u0646 \u0623\u0648 \u062A\u0631\u063A\u0628\u0648\u0646 \u0641\u064A \u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0639\u0631\u0636 \u0633\u0639\u0631\u061F \u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627 \u0627\u0644\u064A\u0648\u0645.",
-    subtitleFr: "Transmettez vos r\xE9f\xE9rences par formulaire ou discutez directement avec un conseiller sur WhatsApp.",
-    subtitleAr: "\u0623\u0631\u0633\u0644\u0648\u0627 \u0645\u0631\u0627\u062C\u0639\u0643\u0645 \u0639\u0628\u0631 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0637\u0644\u0628 \u0623\u0648 \u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0639 \u0641\u0631\u064A\u0642\u0646\u0627 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633\u0627\u0628.",
-    primaryBtnLabelFr: "Contacter notre \xE9quipe",
-    primaryBtnLabelAr: "\u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639 \u0641\u0631\u064A\u0642\u0646\u0627",
-    primaryBtnLink: "/contact",
-    secondaryBtnLabelFr: "Discuter sur WhatsApp",
-    secondaryBtnLabelAr: "\u062A\u0648\u0627\u0635\u0644 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633\u0627\u0628"
-  }
-];
-var SEED_WEBSITE_CONTENT = [
-  {
-    id: "about_us",
-    contentKey: "about_us",
-    titleFr: "\xC0 propos de STE SAM RISE",
-    titleAr: "\u0645\u0646 \u0646\u062D\u0646 \u2014 \u0634\u0631\u0643\u0629 STE SAM RISE",
-    subtitleFr: "Votre distributeur d\xE9di\xE9 aux solutions de fixation m\xE9canique, quincaillerie technique et \xE9quipements \xE9lectriques au Maroc.",
-    subtitleAr: "\u0634\u0631\u064A\u0643\u0643\u0645 \u0627\u0644\u0645\u062A\u062E\u0635\u0635 \u0641\u064A \u062A\u0648\u0632\u064A\u0639 \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
-    bodyFr: "STE SAM RISE est structur\xE9e pour r\xE9pondre aux besoins quotidiens d\u2019approvisionnement en boulonnerie, visserie, fixations industrielles, c\xE2blage et appareillage \xE9lectrique. Que vous g\xE9riez un chantier de construction, un atelier de maintenance ou des travaux r\xE9sidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.",
-    bodyAr: "\u062A\u0623\u0633\u0633\u062A \u0634\u0631\u0643\u0629 STE SAM RISE \u0644\u062A\u0644\u0628\u064A\u0629 \u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u062A\u0632\u0648\u062F \u0627\u0644\u064A\u0648\u0645\u064A \u0628\u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0645\u0633\u0627\u0645\u064A\u0631 \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0627\u0644\u0645\u0647\u0646\u064A\u0629 \u0648\u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A \u0648\u0627\u0644\u0623\u062C\u0647\u0632\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629. \u0633\u0648\u0627\u0621 \u0643\u0646\u062A\u0645 \u062A\u062F\u064A\u0631\u0648\u0646 \u0648\u0631\u0634 \u0628\u0646\u0627\u0621 \u0623\u0648 \u0645\u0635\u0646\u0639\u0627\u064B \u0623\u0648 \u0645\u0634\u0631\u0648\u0639\u0627\u064B \u0633\u0643\u0646\u064A\u0627\u064B\u060C \u0646\u0648\u0641\u0631 \u0644\u0643\u0645 \u062A\u0634\u0643\u064A\u0644\u0629 \u0645\u0646\u0638\u0645\u0629 \u0636\u0645\u0646 \u0648\u0627\u062C\u0647\u0629 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629 \u0648\u0627\u0636\u062D\u0629.",
-    missionTitleFr: "Notre mission",
-    missionTitleAr: "\u0631\u0633\u0627\u0644\u062A\u0646\u0627",
-    missionBodyFr: "Simplifier l\u2019acc\xE8s \xE0 des fournitures industrielles et \xE9lectriques fiables au Maroc, gr\xE2ce \xE0 une information produit structur\xE9e, une \xE9coute technique attentive et des devis \xE9tablis avec transparence.",
-    missionBodyAr: "\u062A\u064A\u0633\u064A\u0631 \u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0648\u062B\u0648\u0642\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628 \u0645\u0646 \u062E\u0644\u0627\u0644 \u0645\u0648\u0627\u0635\u0641\u0627\u062A \u062A\u0642\u0646\u064A\u0629 \u062F\u0642\u064A\u0642\u0629 \u0648\u062E\u062F\u0645\u0629 \u0645\u0631\u0627\u0641\u0642\u0629 \u0633\u0631\u064A\u0639\u0629 \u0648\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0634\u0641\u0627\u0641\u0629.",
-    visionTitleFr: "Notre vision",
-    visionTitleAr: "\u0631\u0624\u064A\u062A\u0646\u0627",
-    visionBodyFr: "Devenir une r\xE9f\xE9rence de confiance pour l\u2019approvisionnement B2B et particulier en r\xE9unissant sous une m\xEAme enseigne l\u2019exigence des standards industriels de fixation et la modernit\xE9 des solutions \xE9lectriques et LED.",
-    visionBodyAr: "\u0623\u0646 \u0646\u0643\u0648\u0646 \u0627\u0644\u0645\u0631\u062C\u0639 \u0627\u0644\u0623\u0648\u0644 \u0644\u062B\u0642\u0629 \u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0639\u0628\u0631 \u0627\u0644\u062C\u0645\u0639 \u0628\u064A\u0646 \u0635\u0631\u0627\u0645\u0629 \u0645\u0639\u0627\u064A\u064A\u0631 \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u062D\u062F\u0627\u062B\u0629 \u062D\u0644\u0648\u0644 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u0648\u0625\u0636\u0627\u0621\u0629 LED."
-  },
-  {
-    id: "company_values",
-    contentKey: "company_values",
-    titleFr: "Nos valeurs",
-    titleAr: "\u0642\u064A\u0645\u0646\u0627",
-    items: [
-      {
-        id: "val-1",
-        titleFr: "Fiabilit\xE9 technique",
-        titleAr: "\u0627\u0644\u0645\u0648\u062B\u0648\u0642\u064A\u0629 \u0627\u0644\u0641\u0646\u064A\u0629",
-        descriptionFr: "Priorit\xE9 \xE0 la conformit\xE9 d\u2019usage et \xE0 la durabilit\xE9 des mat\xE9riaux propos\xE9s sur chaque poste.",
-        descriptionAr: "\u0627\u0644\u0627\u0647\u062A\u0645\u0627\u0645 \u0628\u062C\u0648\u062F\u0629 \u0627\u0644\u062E\u0627\u0645\u0627\u062A \u0648\u0645\u0644\u0627\u0621\u0645\u062A\u0647\u0627 \u0627\u0644\u0641\u0639\u0644\u064A\u0629 \u0644\u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u062A\u0631\u0643\u064A\u0628 \u0648\u0627\u0644\u0633\u0644\u0627\u0645\u0629."
-      },
-      {
-        id: "val-2",
-        titleFr: "Clart\xE9 & transparence",
-        titleAr: "\u0627\u0644\u0648\u0636\u0648\u062D \u0648\u0627\u0644\u0634\u0641\u0627\u0641\u064A\u0629",
-        descriptionFr: "Des fiches structur\xE9es et des offres chiffr\xE9es sur mesure sans promesses artificielles.",
-        descriptionAr: "\u0628\u0637\u0627\u0642\u0627\u062A \u0645\u0646\u062A\u062C\u0627\u062A \u0645\u0646\u0638\u0645\u0629 \u0648\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0645\u062E\u0635\u0635\u0629 \u062F\u0648\u0646 \u0645\u0628\u0627\u0644\u063A\u0629 \u0623\u0648 \u0648\u0639\u0648\u062F \u063A\u064A\u0631 \u062F\u0642\u064A\u0642\u0629."
-      },
-      {
-        id: "val-3",
-        titleFr: "R\xE9activit\xE9 commerciale",
-        titleAr: "\u0633\u0631\u0639\u0629 \u0627\u0644\u0627\u0633\u062A\u062C\u0627\u0628\u0629",
-        descriptionFr: "Traitement rapide des demandes de devis pour limiter les arr\xEAts sur vos chantiers.",
-        descriptionAr: "\u0645\u0639\u0627\u0644\u062C\u0629 \u0633\u0631\u064A\u0639\u0629 \u0644\u0637\u0644\u0628\u0627\u062A \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0644\u062F\u0639\u0645 \u0627\u0633\u062A\u0645\u0631\u0627\u0631\u064A\u0629 \u0623\u0639\u0645\u0627\u0644\u0643\u0645 \u0648\u0645\u0634\u0627\u0631\u064A\u0639\u0643\u0645."
-      },
-      {
-        id: "val-4",
-        titleFr: "Proximit\xE9 client",
-        titleAr: "\u062E\u062F\u0645\u0629 \u0645\u062A\u0645\u062D\u0648\u0631\u0629 \u062D\u0648\u0644 \u0627\u0644\u0639\u0645\u064A\u0644",
-        descriptionFr: "Un accompagnement humain adapt\xE9 aussi bien aux acheteurs industriels qu\u2019aux particuliers.",
-        descriptionAr: "\u0645\u0631\u0627\u0641\u0642\u0629 \u0639\u0645\u0644\u064A\u0629 \u062A\u0646\u0627\u0633\u0628 \u0641\u0631\u0642 \u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A\u0629 \u0648\u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0639\u0644\u0649 \u062D\u062F \u0633\u0648\u0627\u0621."
-      }
-    ]
-  },
-  {
-    id: "services",
-    contentKey: "services",
-    titleFr: "Nos engagements & services",
-    titleAr: "\u062E\u062F\u0645\u0627\u062A\u0646\u0627 \u0648\u0627\u0644\u062A\u0632\u0627\u0645\u0627\u062A\u0646\u0627",
-    bodyFr: "Chaque commande ou demande de devis fait l\u2019objet d\u2019une v\xE9rification attentive des r\xE9f\xE9rences, diam\xE8tres, calibres ou sections demand\xE9s afin de vous orienter vers des produits pleinement adapt\xE9s \xE0 votre installation.",
-    bodyAr: "\u064A\u062E\u0636\u0639 \u0643\u0644 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631 \u0623\u0648 \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u062F\u0642\u064A\u0642\u0629 \u0644\u0644\u0645\u0631\u0627\u062C\u0639 \u0648\u0627\u0644\u0623\u0628\u0639\u0627\u062F \u0648\u0627\u0644\u0642\u062F\u0631\u0627\u062A \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u0629 \u0644\u0636\u0645\u0627\u0646 \u062A\u0648\u062C\u064A\u0647\u0643\u0645 \u0646\u062D\u0648 \u0627\u0644\u062D\u0644\u0648\u0644 \u0627\u0644\u0623\u0646\u0633\u0628 \u0644\u0645\u0634\u0627\u0631\u064A\u0639\u0643\u0645.",
-    items: [
-      {
-        id: "srv-1",
-        titleFr: "Qualit\xE9 des produits",
-        titleAr: "\u062C\u0648\u062F\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A",
-        descriptionFr: "S\xE9lection rigoureuse de fixations m\xE9caniques et composants \xE9lectriques adapt\xE9s aux exigences des chantiers et b\xE2timents.",
-        descriptionAr: "\u0627\u0646\u062A\u0642\u0627\u0621 \u062F\u0642\u064A\u0642 \u0644\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0628\u0645\u0627 \u064A\u0644\u0627\u0626\u0645 \u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0623\u0648\u0631\u0627\u0634 \u0648\u0627\u0644\u0645\u0628\u0627\u0646\u064A."
-      },
-      {
-        id: "srv-2",
-        titleFr: "Large choix de r\xE9f\xE9rences",
-        titleAr: "\u062A\u0646\u0648\u0639 \u0643\u0628\u064A\u0631 \u0641\u064A \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A",
-        descriptionFr: "Des solutions compl\xE9mentaires r\xE9unies au m\xEAme endroit : boulonnerie, quincaillerie, c\xE2blage, protection et \xE9clairage LED.",
-        descriptionAr: "\u062D\u0644\u0648\u0644 \u0645\u062A\u0643\u0627\u0645\u0644\u0629 \u0641\u064A \u0645\u0643\u0627\u0646 \u0648\u0627\u062D\u062F: \u0627\u0644\u0628\u0631\u0627\u063A\u064A\u060C \u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A\u060C \u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A\u060C \u0627\u0644\u0642\u0648\u0627\u0637\u0639\u060C \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0648\u0625\u0636\u0627\u0621\u0629 LED."
-      },
-      {
-        id: "srv-3",
-        titleFr: "Prix comp\xE9titifs",
-        titleAr: "\u0623\u0633\u0639\u0627\u0631 \u062A\u0646\u0627\u0641\u0633\u064A\u0629",
-        descriptionFr: "Offres \xE9tudi\xE9es sur devis pour les entreprises du b\xE2timent, industriels, \xE9lectriciens et particuliers.",
-        descriptionAr: "\u0639\u0631\u0648\u0636 \u0645\u062F\u0631\u0648\u0633\u0629 \u062D\u0633\u0628 \u0627\u0644\u0637\u0644\u0628 \u0644\u0634\u0631\u0643\u0627\u062A \u0627\u0644\u0628\u0646\u0627\u0621 \u0648\u0627\u0644\u0645\u0635\u0627\u0646\u0639 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F."
-      },
-      {
-        id: "srv-4",
-        titleFr: "Service client professionnel",
-        titleAr: "\u062E\u062F\u0645\u0629 \u0639\u0645\u0644\u0627\u0621 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629",
-        descriptionFr: "Conseil r\xE9actif par t\xE9l\xE9phone, formulaire ou WhatsApp pour identifier la r\xE9f\xE9rence exacte adapt\xE9e \xE0 votre besoin.",
-        descriptionAr: "\u062A\u0648\u062C\u064A\u0647 \u062A\u0642\u0646\u064A \u0633\u0631\u064A\u0639 \u0639\u0628\u0631 \u0627\u0644\u0647\u0627\u062A\u0641 \u0623\u0648 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628 \u0644\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0645\u0631\u062C\u0639 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0628\u062F\u0642\u0629."
-      }
-    ]
-  },
-  {
-    id: "contact_page",
-    contentKey: "contact_page",
-    titleFr: "Contactez notre \xE9quipe",
-    titleAr: "\u0627\u062A\u0635\u0644\u0648\u0627 \u0628\u0641\u0631\u064A\u0642\u0646\u0627",
-    subtitleFr: "Une question sur une r\xE9f\xE9rence, un besoin en volume ou une demande de devis ? Remplissez le formulaire ci-dessous ou utilisez nos coordonn\xE9es directes.",
-    subtitleAr: "\u0647\u0644 \u0644\u062F\u064A\u0643\u0645 \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u062D\u0648\u0644 \u0645\u0631\u062C\u0639 \u0645\u0639\u064A\u0646 \u0623\u0648 \u062D\u0627\u062C\u0629 \u0644\u0643\u0645\u064A\u0627\u062A \u0645\u0647\u0646\u064A\u0629 \u0623\u0648 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631\u061F \u0639\u0628\u0626\u0648\u0627 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0623\u062F\u0646\u0627\u0647 \u0623\u0648 \u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627 \u0645\u0628\u0627\u0634\u0631\u0629."
-  },
-  {
-    id: "footer_nav",
-    contentKey: "footer_nav",
-    titleFr: "Site vitrine et catalogue B2B/B2C configurable.",
-    titleAr: "\u0645\u0648\u0642\u0639 \u0634\u0631\u0643\u0629 \u0648\u0643\u062A\u0627\u0644\u0648\u062C \u0645\u0646\u062A\u062C\u0627\u062A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u062E\u0635\u064A\u0635.",
-    bodyFr: "Tous droits r\xE9serv\xE9s.",
-    bodyAr: "\u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629.",
-    items: [
-      { id: "home", titleFr: "Accueil", titleAr: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", descriptionFr: "/", descriptionAr: "/" },
-      { id: "about", titleFr: "\xC0 propos", titleAr: "\u0645\u0646 \u0646\u062D\u0646", descriptionFr: "/about", descriptionAr: "/about" },
-      { id: "products", titleFr: "Produits", titleAr: "\u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A", descriptionFr: "/products", descriptionAr: "/products" },
-      { id: "categories", titleFr: "Cat\xE9gories", titleAr: "\u0627\u0644\u0641\u0626\u0627\u062A", descriptionFr: "/categories", descriptionAr: "/categories" },
-      { id: "brands", titleFr: "Marques", titleAr: "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629", descriptionFr: "/brands", descriptionAr: "/brands" },
-      { id: "contact", titleFr: "Contact", titleAr: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627", descriptionFr: "/contact", descriptionAr: "/contact" }
-    ]
-  }
-];
-var SEED_COMPANY_SETTINGS = {
-  id: "main",
-  companyNameFr: "STE SAM RISE",
-  companyNameAr: "\u0634\u0631\u0643\u0629 STE SAM RISE",
-  logoUrl: DEFAULT_LOGO_URL,
-  shortDescriptorFr: "Distribution industrielle de boulonnerie, visserie, quincaillerie et mat\xE9riel \xE9lectrique au Maroc.",
-  shortDescriptorAr: "\u062A\u0648\u0632\u064A\u0639 \u0627\u062D\u062A\u0631\u0627\u0641\u064A \u0644\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
-  phone: "+212 6 61 85 59 18",
-  whatsapp: "212661855918",
-  email: "contact@stesamgold.example",
-  addressFr: "Marrakech, Maroc",
-  addressAr: "\u0645\u0631\u0627\u0643\u0634\u060C \u0627\u0644\u0645\u063A\u0631\u0628",
-  cityFr: "Marrakech",
-  cityAr: "\u0645\u0631\u0627\u0643\u0634",
-  countryFr: "Maroc",
-  countryAr: "\u0627\u0644\u0645\u063A\u0631\u0628",
-  googleMapsUrl: "https://maps.google.com/?q=33.5731,-7.5898",
-  mapLat: "33.5731\xB0 N",
-  mapLng: "7.5898\xB0 W",
-  facebookUrl: "",
-  instagramUrl: "",
-  linkedinUrl: "",
-  businessHoursFr: "Lundi \u2013 Vendredi : 08h30 \u2013 18h00 \xB7 Samedi : 08h30 \u2013 13h00",
-  businessHoursAr: "\u0627\u0644\u0625\u062B\u0646\u064A\u0646 \u2013 \u0627\u0644\u062C\u0645\u0639\u0629: 08:30 \u2013 18:00 \xB7 \u0627\u0644\u0633\u0628\u062A: 08:30 \u2013 13:00",
-  currency: "MAD",
-  defaultLanguage: "fr",
-  showPrices: true,
-  enableQuoteCart: true,
-  maintenanceMode: false
-};
-var SEED_SEO_SETTINGS = [
-  {
-    id: "home",
-    pageKey: "home",
-    titleFr: "STE SAM RISE \u2013 Boulonnerie, Visserie & Mat\xE9riel \xC9lectrique Maroc",
-    titleAr: "\u0634\u0631\u0643\u0629 STE SAM RISE \u2013 \u0628\u064A\u0639 \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628",
-    descriptionFr: "Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et mat\xE9riel \xE9lectrique domestique au Maroc. Demandez votre devis.",
-    descriptionAr: "\u0645\u0648\u0631\u062F \u0645\u0647\u0646\u064A \u0644\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629 \u0648\u0627\u0644\u0635\u0646\u0627\u0639\u064A\u0629 \u0648\u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A \u0648\u0625\u0636\u0627\u0621\u0629 LED \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
-    ogTitleFr: "STE SAM RISE \u2013 Distribution Industrielle & \xC9lectrique Maroc",
-    ogTitleAr: "\u0634\u0631\u0643\u0629 STE SAM RISE \u2013 \u0627\u0644\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628",
-    ogDescriptionFr: "Boulonnerie, visserie, quincaillerie, mat\xE9riel \xE9lectrique et \xE9clairage LED.",
-    ogDescriptionAr: "\u0628\u0631\u0627\u063A\u064A\u060C \u062E\u0631\u062F\u0648\u0627\u062A\u060C \u0645\u0639\u062F\u0627\u062A \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0648\u0625\u0636\u0627\u0621\u0629 LED \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
-    ogImage: HERO_IMAGE
-  },
-  {
-    id: "about",
-    pageKey: "about",
-    titleFr: "\xC0 propos \u2013 STE SAM RISE | Quincaillerie & \xC9lectricit\xE9 Maroc",
-    titleAr: "\u0645\u0646 \u0646\u062D\u0646 \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE | \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u0628\u0646\u0627\u0621 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621",
-    descriptionFr: "D\xE9couvrez notre entreprise, notre mission, nos valeurs et notre engagement envers les professionnels et particuliers au Maroc.",
-    descriptionAr: "\u062A\u0639\u0631\u0641\u0648\u0627 \u0639\u0644\u0649 \u0631\u0633\u0627\u0644\u062A\u0646\u0627 \u0648\u0631\u0624\u064A\u062A\u0646\u0627 \u0648\u0642\u064A\u0645\u0646\u0627 \u0648\u0627\u0644\u062A\u0632\u0627\u0645\u0646\u0627 \u062A\u062C\u0627\u0647 \u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
-    ogTitleFr: "\xC0 propos de STE SAM RISE",
-    ogTitleAr: "\u0645\u0646 \u0646\u062D\u0646 \u2014 \u0634\u0631\u0643\u0629 STE SAM RISE",
-    ogDescriptionFr: "Distributeur industriel et \xE9lectrique au Maroc.",
-    ogDescriptionAr: "\u0645\u0648\u0632\u0639 \u0645\u0639\u062A\u0645\u062F \u0644\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0628\u0627\u0644\u0645\u063A\u0631\u0628.",
-    ogImage: ABOUT_WAREHOUSE_IMAGE
-  },
-  {
-    id: "products",
-    pageKey: "products",
-    titleFr: "Catalogue Produits \u2013 STE SAM RISE | Boulonnerie & \xC9lectricit\xE9",
-    titleAr: "\u0643\u062A\u0627\u0644\u0648\u062C \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE | \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
-    descriptionFr: "Parcourez notre catalogue de boulons, vis, \xE9crous, rondelles, c\xE2bles, disjoncteurs, prises et \xE9clairage LED au Maroc.",
-    descriptionAr: "\u062A\u0635\u0641\u062D\u0648\u0627 \u0643\u062A\u0627\u0644\u0648\u062C \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0633\u0627\u0645\u064A\u0631 \u0648\u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A \u0648\u0627\u0644\u0642\u0648\u0627\u0637\u0639 \u0648\u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0648\u0625\u0636\u0627\u0621\u0629 LED \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628 \u0648\u0627\u0637\u0644\u0628\u0648\u0627 \u0639\u0631\u0636 \u0633\u0639\u0631.",
-    ogTitleFr: "Catalogue Produits STE SAM RISE",
-    ogTitleAr: "\u0643\u062A\u0627\u0644\u0648\u062C \u0645\u0646\u062A\u062C\u0627\u062A STE SAM RISE",
-    ogDescriptionFr: "Catalogue complet avec prix en MAD et demande de devis en ligne.",
-    ogDescriptionAr: "\u0643\u062A\u0627\u0644\u0648\u062C \u0645\u062A\u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0628\u0627\u0644\u062F\u0631\u0647\u0645 \u0627\u0644\u0645\u063A\u0631\u0628\u064A \u0648\u0637\u0644\u0628 \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631.",
-    ogImage: IMG_PENDANT_LAMP
-  },
-  {
-    id: "categories",
-    pageKey: "categories",
-    titleFr: "Cat\xE9gories \u2013 STE SAM RISE | Fixations & \xC9quipement \xC9lectrique",
-    titleAr: "\u0641\u0626\u0627\u062A \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE | \u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621",
-    descriptionFr: "Toutes nos gammes : boulonnerie, visserie, \xE9crous, rondelles, fixations, c\xE2bles, interrupteurs, disjoncteurs et LED.",
-    descriptionAr: "\u062C\u0645\u064A\u0639 \u0627\u0644\u0641\u0626\u0627\u062A: \u0627\u0644\u0628\u0631\u0627\u063A\u064A\u060C \u0627\u0644\u0635\u0648\u0627\u0645\u064A\u0644\u060C \u0627\u0644\u062D\u0644\u0642\u0627\u062A\u060C \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A\u060C \u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A\u060C \u0627\u0644\u0642\u0648\u0627\u0637\u0639\u060C \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0648\u0625\u0636\u0627\u0621\u0629 LED.",
-    ogTitleFr: "Cat\xE9gories STE SAM RISE",
-    ogTitleAr: "\u0641\u0626\u0627\u062A STE SAM RISE",
-    ogDescriptionFr: "Explorez nos familles de produits techniques.",
-    ogDescriptionAr: "\u0627\u0643\u062A\u0634\u0641\u0648\u0627 \u062C\u0645\u064A\u0639 \u0641\u0626\u0627\u062A \u0645\u0646\u062A\u062C\u0627\u062A\u0646\u0627 \u0627\u0644\u062A\u0642\u0646\u064A\u0629.",
-    ogImage: IMG_CABLES_BREAKERS
-  },
-  {
-    id: "brands",
-    pageKey: "brands",
-    titleFr: "Marques Partenaires \u2013 STE SAM RISE Maroc",
-    titleAr: "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629 \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE",
-    descriptionFr: "D\xE9couvrez nos espaces partenaires d\xE9di\xE9s aux fabricants de fixations industrielles et mat\xE9riel \xE9lectrique.",
-    descriptionAr: "\u0645\u0633\u0627\u062D\u0629 \u0645\u062E\u0635\u0635\u0629 \u0644\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629 \u0627\u0644\u0634\u0631\u064A\u0643\u0629 \u0641\u064A \u0645\u062C\u0627\u0644 \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629.",
-    ogTitleFr: "Marques & Partenaires STE SAM RISE",
-    ogTitleAr: "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629 STE SAM RISE",
-    ogDescriptionFr: "R\xE9seau de fabricants et partenaires industriels.",
-    ogDescriptionAr: "\u0634\u0628\u0643\u0629 \u0627\u0644\u0645\u0648\u0631\u062F\u064A\u0646 \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0635\u0646\u0627\u0639\u064A\u064A\u0646.",
-    ogImage: DEFAULT_LOGO_URL
-  },
-  {
-    id: "contact",
-    pageKey: "contact",
-    titleFr: "Contact & Devis \u2013 STE SAM RISE Maroc",
-    titleAr: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627 \u2013 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628 | \u0634\u0631\u0643\u0629 STE SAM RISE",
-    descriptionFr: "Contactez notre \xE9quipe commerciale par formulaire, t\xE9l\xE9phone ou WhatsApp pour tout devis en boulonnerie et mat\xE9riel \xE9lectrique.",
-    descriptionAr: "\u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627 \u0639\u0628\u0631 \u0627\u0644\u0647\u0627\u062A\u0641 \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628 \u0623\u0648 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0644\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0639\u0631\u0636 \u0633\u0639\u0631 \u0641\u064A \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629.",
-    ogTitleFr: "Contact STE SAM RISE",
-    ogTitleAr: "\u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0634\u0631\u0643\u0629 STE SAM RISE",
-    ogDescriptionFr: "Service commercial et technique au Maroc.",
-    ogDescriptionAr: "\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0648\u0627\u0644\u0627\u0633\u062A\u0634\u0627\u0631\u0627\u062A \u0627\u0644\u062A\u0642\u0646\u064A\u0629 \u0628\u0627\u0644\u0645\u063A\u0631\u0628.",
-    ogImage: DEFAULT_LOGO_URL
-  }
-];
-var SEED_MEDIA_ASSETS = [
-  {
-    id: "media-logo",
-    url: DEFAULT_LOGO_URL,
-    fileName: "Navy_Gold_Industrial_Power_Logo.png",
-    folder: "general",
-    mimeType: "image/png",
-    sizeBytes: 128e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-hero",
-    url: HERO_IMAGE,
-    fileName: "hero_industrial_supplies.jpg",
-    folder: "homepage",
-    mimeType: "image/jpeg",
-    sizeBytes: 245e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-about",
-    url: ABOUT_WAREHOUSE_IMAGE,
-    fileName: "about_industrial_warehouse.jpg",
-    folder: "homepage",
-    mimeType: "image/jpeg",
-    sizeBytes: 215e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-pendant",
-    url: IMG_PENDANT_LAMP,
-    fileName: "product_modern_pendant_lamp.jpg",
-    folder: "products",
-    mimeType: "image/jpeg",
-    sizeBytes: 184e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-wall-lamp",
-    url: IMG_WALL_LAMP,
-    fileName: "product_modern_wall_lamp.jpg",
-    folder: "products",
-    mimeType: "image/jpeg",
-    sizeBytes: 172e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-table-lamp",
-    url: IMG_TABLE_LAMP,
-    fileName: "product_modern_table_lamp.jpg",
-    folder: "products",
-    mimeType: "image/jpeg",
-    sizeBytes: 169e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-cables",
-    url: IMG_CABLES_BREAKERS,
-    fileName: "cat_electrical_cables_breakers.jpg",
-    folder: "categories",
-    mimeType: "image/jpeg",
-    sizeBytes: 196e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-switches",
-    url: IMG_SWITCHES_LED,
-    fileName: "cat_switches_led_lighting.jpg",
-    folder: "categories",
-    mimeType: "image/jpeg",
-    sizeBytes: 188e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-bolts",
-    url: IMG_BOLTS_SCREWS,
-    fileName: "cat_bolts_screws_nuts.jpg",
-    folder: "categories",
-    mimeType: "image/jpeg",
-    sizeBytes: 204e3,
-    uploadedBy: "system"
-  },
-  {
-    id: "media-anchors",
-    url: IMG_ANCHORS_HW,
-    fileName: "cat_anchors_hardware.jpg",
-    folder: "categories",
-    mimeType: "image/jpeg",
-    sizeBytes: 192e3,
-    uploadedBy: "system"
-  }
-];
-
-// src/server/asyncHandler.ts
-function asyncHandler(fn) {
-  return (req, res, next) => {
-    Promise.resolve(fn(req, res, next)).catch(next);
-  };
-}
-
-// src/server/auth.ts
-import crypto2 from "crypto";
-
-// src/server/database.ts
-import { neon } from "@neondatabase/serverless";
-import crypto from "crypto";
-import fs from "fs";
-import path from "path";
 
 // src/shared/catalogData.ts
 var CATEGORIES = SEED_CATEGORIES;
@@ -10352,8 +9926,7 @@ var ServerDatabase = class {
             brands: parsed.brands,
             products: parsed.products,
             inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
-            quotes: Array.isArray(parsed.quotes) ? parsed.quotes : [],
-            settings: parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {}
+            quotes: Array.isArray(parsed.quotes) ? parsed.quotes : []
           };
           return this.localState;
         }
@@ -10683,139 +10256,6 @@ var ServerDatabase = class {
     await this.ensureNeonReady();
     await this.sql`DELETE FROM media_assets WHERE storage_path = ${storagePath}`;
   }
-  async getSettingJson(key, fallback) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      const rows = await this.sql`SELECT value FROM app_settings WHERE key = ${key} LIMIT 1`;
-      const raw = rows[0]?.value;
-      if (!raw) return fallback;
-      try {
-        return JSON.parse(raw);
-      } catch {
-        return fallback;
-      }
-    }
-    const state = this.getLocalState();
-    const val = state.settings?.[key];
-    return val !== void 0 ? val : fallback;
-  }
-  async setSettingJson(key, value) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      const raw = JSON.stringify(value);
-      await this.sql`
-        INSERT INTO app_settings (key, value)
-        VALUES (${key}, ${raw})
-        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
-      `;
-      return;
-    }
-    const state = this.getLocalState();
-    if (!state.settings) state.settings = {};
-    state.settings[key] = value;
-    this.persistLocal(state);
-  }
-  async upsertCategory(cat) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`
-        INSERT INTO categories (id, sort_order, data)
-        VALUES (${cat.id}, ${cat.displayOrder ?? 0}, ${JSON.stringify(cat)}::jsonb)
-        ON CONFLICT (id) DO UPDATE
-          SET sort_order = EXCLUDED.sort_order,
-              data = EXCLUDED.data
-      `;
-      return cat;
-    }
-    const state = this.getLocalState();
-    const idx = state.categories.findIndex((c) => c.id === cat.id);
-    if (idx >= 0) state.categories[idx] = cat;
-    else state.categories.push(cat);
-    this.persistLocal(state);
-    return cat;
-  }
-  async deleteCategory(id) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM categories WHERE id = ${id}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.categories = state.categories.filter((c) => c.id !== id);
-    this.persistLocal(state);
-    return true;
-  }
-  async upsertBrand(brand) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`
-        INSERT INTO brands (id, sort_order, data)
-        VALUES (${brand.id}, ${brand.displayOrder ?? 0}, ${JSON.stringify(brand)}::jsonb)
-        ON CONFLICT (id) DO UPDATE
-          SET sort_order = EXCLUDED.sort_order,
-              data = EXCLUDED.data
-      `;
-      return brand;
-    }
-    const state = this.getLocalState();
-    const idx = state.brands.findIndex((b) => b.id === brand.id);
-    if (idx >= 0) state.brands[idx] = brand;
-    else state.brands.push(brand);
-    this.persistLocal(state);
-    return brand;
-  }
-  async deleteBrand(id) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM brands WHERE id = ${id}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.brands = state.brands.filter((b) => b.id !== id);
-    this.persistLocal(state);
-    return true;
-  }
-  async upsertProduct(product) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`
-        INSERT INTO products (id, slug, sort_order, data)
-        VALUES (${product.id}, ${product.slug}, 0, ${JSON.stringify(product)}::jsonb)
-        ON CONFLICT (id) DO UPDATE
-          SET slug = EXCLUDED.slug,
-              data = EXCLUDED.data
-      `;
-      return product;
-    }
-    const state = this.getLocalState();
-    const idx = state.products.findIndex((p) => p.id === product.id);
-    if (idx >= 0) state.products[idx] = product;
-    else state.products.unshift(product);
-    this.persistLocal(state);
-    return product;
-  }
-  async deleteQuote(ticketId) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM quotes WHERE ticket_id = ${ticketId}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.quotes = state.quotes.filter((q) => q.ticketId !== ticketId);
-    this.persistLocal(state);
-    return true;
-  }
-  async deleteInquiry(ticketId) {
-    if (this.databaseUrl) {
-      await this.ensureNeonReady();
-      await this.sql`DELETE FROM inquiries WHERE ticket_id = ${ticketId}`;
-      return true;
-    }
-    const state = this.getLocalState();
-    state.inquiries = state.inquiries.filter((i) => i.ticketId !== ticketId);
-    this.persistLocal(state);
-    return true;
-  }
   async getStats() {
     if (this.databaseUrl) {
       await this.ensureNeonReady();
@@ -10850,12 +10290,8 @@ var ServerDatabase = class {
 var serverDb = new ServerDatabase();
 
 // src/server/auth.ts
-var SESSION_SECRET = process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16 ? process.env.ADMIN_SESSION_SECRET : crypto2.createHash("sha256").update(
-  `stesamrise-session:${process.env.ADMIN_PASSCODE || process.env.ADMIN_PASSWORD || "STEsam2025"}`
-).digest("hex");
-var DEFAULT_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "stesamrise@admin.com").trim().toLowerCase();
-var DEFAULT_ADMIN_PASSWORD = (process.env.ADMIN_PASSCODE || process.env.ADMIN_PASSWORD || "STEsam2025").trim();
-var TOKEN_TTL_MS = 1e3 * 60 * 60 * 24;
+var SESSION_SECRET = process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16 ? process.env.ADMIN_SESSION_SECRET : crypto2.randomBytes(32).toString("hex");
+var TOKEN_TTL_MS = 1e3 * 60 * 60 * 8;
 function hashPassword(password) {
   const salt = crypto2.randomBytes(16).toString("hex");
   const derived = crypto2.scryptSync(password, salt, 64).toString("hex");
@@ -10872,44 +10308,27 @@ function verifyPassword(password, storedHash) {
   return crypto2.timingSafeEqual(expected, actual);
 }
 function hasEnvPasscode() {
-  return true;
+  return Boolean(process.env.ADMIN_PASSCODE && process.env.ADMIN_PASSCODE.trim().length > 0);
 }
 async function isAdminInitialized() {
-  return true;
-}
-function getConfiguredAdminEmail() {
-  return DEFAULT_ADMIN_EMAIL;
-}
-async function verifyAdminCredentials(email, password) {
-  const normalizedEmail = email.trim().toLowerCase();
-  const allowedEmails = [
-    DEFAULT_ADMIN_EMAIL,
-    "ossamaaiweb@gmail.com",
-    "badreddineelmassoudi@gmail.com"
-  ];
-  if (!allowedEmails.includes(normalizedEmail)) {
-    return false;
-  }
-  return verifyAdminPasscode(password);
+  return hasEnvPasscode() || Boolean(await serverDb.getAdminHash());
 }
 async function verifyAdminPasscode(candidate) {
-  const envPass = DEFAULT_ADMIN_PASSWORD;
+  const envPass = process.env.ADMIN_PASSCODE?.trim();
   if (envPass && envPass.length > 0) {
     const a = Buffer.from(candidate);
     const b = Buffer.from(envPass);
-    if (a.length === b.length && crypto2.timingSafeEqual(a, b)) {
-      return true;
-    }
+    if (a.length !== b.length) return false;
+    return crypto2.timingSafeEqual(a, b);
   }
   const storedHash = await serverDb.getAdminHash();
   if (!storedHash) return false;
   return verifyPassword(candidate, storedHash);
 }
-function issueAdminToken(email = DEFAULT_ADMIN_EMAIL) {
+function issueAdminToken() {
   const payload = Buffer.from(
     JSON.stringify({
-      role: "super_admin",
-      email: email.trim().toLowerCase(),
+      role: "admin",
       iat: Date.now(),
       exp: Date.now() + TOKEN_TTL_MS,
       nonce: crypto2.randomBytes(8).toString("hex")
@@ -10918,32 +10337,23 @@ function issueAdminToken(email = DEFAULT_ADMIN_EMAIL) {
   const sig = crypto2.createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url");
   return `${payload}.${sig}`;
 }
-function decodeAdminToken(token) {
+function verifyAdminToken(token) {
   const parts = token.split(".");
-  if (parts.length !== 2) return null;
+  if (parts.length !== 2) return false;
   const [payload, sig] = parts;
-  if (!payload || !sig) return null;
+  if (!payload || !sig) return false;
   const expectedSig = crypto2.createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url");
   const sigBuf = Buffer.from(sig);
   const expBuf = Buffer.from(expectedSig);
   if (sigBuf.length !== expBuf.length || !crypto2.timingSafeEqual(sigBuf, expBuf)) {
-    return null;
+    return false;
   }
   try {
     const decoded = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    if ((decoded.role === "admin" || decoded.role === "super_admin") && typeof decoded.exp === "number" && decoded.exp > Date.now()) {
-      return {
-        email: decoded.email || DEFAULT_ADMIN_EMAIL,
-        role: decoded.role
-      };
-    }
-    return null;
+    return decoded.role === "admin" && typeof decoded.exp === "number" && decoded.exp > Date.now();
   } catch {
-    return null;
+    return false;
   }
-}
-function verifyAdminToken(token) {
-  return decodeAdminToken(token) !== null;
 }
 function requireAdminAuth(req, res, next) {
   const authHeader = req.headers.authorization || "";
@@ -11041,112 +10451,18 @@ adminRouter.post(
 adminRouter.post(
   "/login",
   asyncHandler(async (req, res) => {
-    const body = req.body ?? {};
-    const email = sanitizeString(body.email, 160);
-    const password = sanitizeString(body.password ?? body.passcode, 128);
-    if (email) {
-      if (!password || !await verifyAdminCredentials(email, password)) {
-        res.status(401).json({ error: "E-mail ou mot de passe incorrect." });
-        return;
-      }
-      const token2 = issueAdminToken(email);
-      res.json({
-        token: token2,
-        profile: {
-          id: "admin-vercel",
-          uid: "admin-vercel",
-          email: email.trim().toLowerCase(),
-          fullName: "STE SAM RISE Admin",
-          role: "super_admin",
-          active: true
-        }
-      });
+    if (!await isAdminInitialized()) {
+      res.status(400).json({ error: "Admin passcode is not configured yet." });
       return;
     }
-    if (!password || !await verifyAdminPasscode(password)) {
+    const body = req.body ?? {};
+    const passcode = sanitizeString(body.passcode, 128);
+    if (!passcode || !await verifyAdminPasscode(passcode)) {
       res.status(401).json({ error: "Invalid admin passcode." });
       return;
     }
-    const token = issueAdminToken(getConfiguredAdminEmail());
+    const token = issueAdminToken();
     res.json({ token });
-  })
-);
-adminRouter.get(
-  "/me",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const authHeader = req.headers.authorization || "";
-    const token = authHeader.slice(7).trim();
-    const decoded = decodeAdminToken(token);
-    res.json({
-      profile: {
-        id: "admin-vercel",
-        uid: "admin-vercel",
-        email: decoded?.email || getConfiguredAdminEmail(),
-        fullName: "STE SAM RISE Admin",
-        role: "super_admin",
-        active: true
-      }
-    });
-  })
-);
-adminRouter.get(
-  "/dashboard",
-  requireAdminAuth,
-  asyncHandler(async (_req, res) => {
-    const [
-      categories,
-      brands,
-      products,
-      quotes,
-      inquiries,
-      homepageSections,
-      websiteContent,
-      companySettings,
-      seoSettings,
-      mediaAssets,
-      adminInvites,
-      adminProfiles
-    ] = await Promise.all([
-      serverDb.listCategories(),
-      serverDb.listBrands(),
-      serverDb.listProducts(),
-      serverDb.listQuotes(),
-      serverDb.listInquiries(),
-      serverDb.getSettingJson("homepage_sections", SEED_HOMEPAGE_SECTIONS),
-      serverDb.getSettingJson("website_content", SEED_WEBSITE_CONTENT),
-      serverDb.getSettingJson("company_settings", SEED_COMPANY_SETTINGS),
-      serverDb.getSettingJson("seo_settings", SEED_SEO_SETTINGS),
-      serverDb.getSettingJson("media_assets", SEED_MEDIA_ASSETS),
-      serverDb.getSettingJson("admin_invites", []),
-      serverDb.getSettingJson("admin_profiles", [
-        {
-          id: "admin-vercel",
-          uid: "admin-vercel",
-          email: getConfiguredAdminEmail(),
-          fullName: "STE SAM RISE Admin",
-          role: "super_admin",
-          active: true
-        }
-      ])
-    ]);
-    res.json({
-      categories,
-      brands,
-      products,
-      productImages: [],
-      quotes,
-      quoteItems: [],
-      inquiries,
-      homepageSections,
-      websiteContent,
-      companySettings,
-      seoSettings,
-      mediaAssets,
-      adminProfiles,
-      profiles: adminProfiles,
-      adminInvites
-    });
   })
 );
 adminRouter.get(
@@ -11322,109 +10638,137 @@ adminRouter.patch(
     res.json({ inquiry: updated });
   })
 );
-adminRouter.post(
-  "/products/upsert",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const product = req.body;
-    if (!product || !product.id) {
-      res.status(400).json({ error: "Invalid product payload." });
-      return;
-    }
-    const saved = await serverDb.upsertProduct(product);
-    res.json({ product: saved });
-  })
-);
-adminRouter.post(
-  "/categories/upsert",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const category = req.body;
-    if (!category || !category.id) {
-      res.status(400).json({ error: "Invalid category payload." });
-      return;
-    }
-    const saved = await serverDb.upsertCategory(category);
-    res.json({ category: saved });
-  })
-);
-adminRouter.delete(
-  "/categories/:id",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const id = sanitizeString(req.params.id, 128);
-    await serverDb.deleteCategory(id);
-    res.json({ ok: true });
-  })
-);
-adminRouter.post(
-  "/brands/upsert",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const brand = req.body;
-    if (!brand || !brand.id) {
-      res.status(400).json({ error: "Invalid brand payload." });
-      return;
-    }
-    const saved = await serverDb.upsertBrand(brand);
-    res.json({ brand: saved });
-  })
-);
-adminRouter.delete(
-  "/brands/:id",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const id = sanitizeString(req.params.id, 128);
-    await serverDb.deleteBrand(id);
-    res.json({ ok: true });
-  })
-);
-adminRouter.delete(
-  "/quotes/:ticketId",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
-    await serverDb.deleteQuote(ticketId);
-    res.json({ ok: true });
-  })
-);
-adminRouter.delete(
-  "/inquiries/:ticketId",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
-    await serverDb.deleteInquiry(ticketId);
-    res.json({ ok: true });
-  })
-);
-adminRouter.put(
-  "/settings/:key",
-  requireAdminAuth,
-  asyncHandler(async (req, res) => {
-    const key = sanitizeString(req.params.key, 64);
-    const allowed = [
-      "homepage_sections",
-      "website_content",
-      "company_settings",
-      "seo_settings",
-      "media_assets",
-      "admin_invites",
-      "admin_profiles"
-    ];
-    if (!allowed.includes(key)) {
-      res.status(400).json({ error: "Invalid settings key." });
-      return;
-    }
-    await serverDb.setSettingJson(key, req.body);
-    res.json({ ok: true });
-  })
-);
 
 // src/server/routes/mediaRoutes.ts
-import crypto3 from "crypto";
+import crypto4 from "crypto";
 import express, { Router as Router2 } from "express";
 import fs2 from "fs";
 import path2 from "path";
+
+// src/server/firebaseTokenVerify.ts
+import crypto3 from "crypto";
+var firebaseConfig = {
+  projectId: process.env.FIREBASE_PROJECT_ID || "gen-lang-client-0198873667",
+  firestoreDatabaseId: process.env.FIREBASE_DATABASE_ID || "ai-studio-atlasfixnergie-e5d8551c-3ac5-4cd9-9b3f-75240e52a0db"
+};
+var CERTS_URL = "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
+var BOOTSTRAPPED_ADMIN_EMAILS = /* @__PURE__ */ new Set([
+  "ossamaaiweb@gmail.com",
+  "badreddineelmassoudi@gmail.com"
+]);
+var certCache = null;
+async function fetchGooglePublicCerts() {
+  if (certCache && certCache.expiresAt > Date.now()) {
+    return certCache.certs;
+  }
+  const res = await fetch(CERTS_URL);
+  if (!res.ok) {
+    throw new Error("Unable to load Google public certificates.");
+  }
+  const cacheControl = res.headers.get("cache-control") || "";
+  const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
+  const ttlMs = maxAgeMatch ? Number(maxAgeMatch[1]) * 1e3 : 3600 * 1e3;
+  const certs = await res.json();
+  certCache = {
+    certs,
+    expiresAt: Date.now() + Math.max(ttlMs, 6e4)
+  };
+  return certs;
+}
+async function verifyFirebaseIdToken(idToken) {
+  const parts = idToken.split(".");
+  if (parts.length !== 3) return null;
+  const [headerB64, payloadB64, sigB64] = parts;
+  let header;
+  let payload;
+  try {
+    header = JSON.parse(Buffer.from(headerB64, "base64url").toString("utf8"));
+    payload = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
+  } catch {
+    return null;
+  }
+  if (header.alg !== "RS256" || !header.kid) return null;
+  const nowSec = Math.floor(Date.now() / 1e3);
+  const expectedIssuer = `https://securetoken.google.com/${firebaseConfig.projectId}`;
+  if (payload.aud !== firebaseConfig.projectId || payload.iss !== expectedIssuer || !payload.sub || typeof payload.exp !== "number" || payload.exp <= nowSec || typeof payload.iat !== "number" || payload.iat > nowSec + 300) {
+    return null;
+  }
+  const certs = await fetchGooglePublicCerts();
+  const certPem = certs[header.kid];
+  if (!certPem) return null;
+  const verifier = crypto3.createVerify("RSA-SHA256");
+  verifier.update(`${headerB64}.${payloadB64}`);
+  verifier.end();
+  const signature = Buffer.from(sigB64, "base64url");
+  if (!verifier.verify(certPem, signature)) {
+    return null;
+  }
+  const email = (payload.email || "").toLowerCase();
+  if (!email || payload.email_verified !== true) {
+    return null;
+  }
+  return {
+    uid: payload.sub,
+    email,
+    emailVerified: true
+  };
+}
+async function checkAdminViaFirestoreRest(idToken, uid, email) {
+  if (BOOTSTRAPPED_ADMIN_EMAILS.has(email)) return true;
+  const base = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents`;
+  try {
+    const profileRes = await fetch(`${base}/profiles/${encodeURIComponent(uid)}`, {
+      headers: { Authorization: `Bearer ${idToken}` }
+    });
+    if (profileRes.ok) {
+      const doc = await profileRes.json();
+      const active = doc.fields?.active?.booleanValue === true;
+      const role = doc.fields?.role?.stringValue || "";
+      if (active && ["super_admin", "admin", "editor"].includes(role)) {
+        return true;
+      }
+    }
+    const inviteRes = await fetch(`${base}/admin_invites/${encodeURIComponent(email)}`, {
+      headers: { Authorization: `Bearer ${idToken}` }
+    });
+    if (inviteRes.ok) {
+      const inviteDoc = await inviteRes.json();
+      if (inviteDoc.fields?.active?.booleanValue === true) {
+        return true;
+      }
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+async function requireFirebaseAdmin(req, res, next) {
+  const authHeader = req.headers.authorization || "";
+  if (!authHeader.startsWith("Bearer ")) {
+    res.status(401).json({ error: "Authentication required." });
+    return;
+  }
+  const token = authHeader.slice(7).trim();
+  try {
+    const verified = await verifyFirebaseIdToken(token);
+    if (!verified) {
+      res.status(401).json({ error: "Invalid or expired Firebase ID token." });
+      return;
+    }
+    const authorized = await checkAdminViaFirestoreRest(token, verified.uid, verified.email);
+    if (!authorized) {
+      res.status(403).json({ error: "Administrator privileges required." });
+      return;
+    }
+    req.firebaseUser = verified;
+    next();
+  } catch (err) {
+    console.error("Firebase token check failed:", err);
+    res.status(401).json({ error: "Unable to verify authentication token." });
+  }
+}
+
+// src/server/routes/mediaRoutes.ts
 var mediaRouter = Router2();
 var UPLOAD_DIR = path2.resolve(process.cwd(), "public", "uploads");
 var MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -11486,7 +10830,7 @@ mediaRouter.get(
 );
 mediaRouter.post(
   "/upload",
-  requireAdminAuth,
+  requireFirebaseAdmin,
   asyncHandler(async (req, res) => {
     const body = req.body ?? {};
     const mimeType = sanitizeString(body.mimeType, 80).toLowerCase();
@@ -11511,7 +10855,7 @@ mediaRouter.post(
       return;
     }
     const safeFolder = ["products", "categories", "brands", "homepage", "general"].includes(folderRaw) ? folderRaw : "general";
-    const safeFileName = `${safeFolder}-${crypto3.randomUUID()}.${ext}`;
+    const safeFileName = `${safeFolder}-${crypto4.randomUUID()}.${ext}`;
     if (process.env.DATABASE_URL?.trim()) {
       await serverDb.saveMediaAsset({
         storagePath: safeFileName,
@@ -11549,7 +10893,7 @@ mediaRouter.post(
 );
 mediaRouter.delete(
   "/:fileName",
-  requireAdminAuth,
+  requireFirebaseAdmin,
   asyncHandler(async (req, res) => {
     const rawName = sanitizeString(req.params.fileName, 140);
     if (!/^[a-z0-9\-]+\.(jpg|png|webp|svg)$/i.test(rawName)) {
@@ -11585,37 +10929,6 @@ publicRouter.get(
       service: "STE SAM RISE API",
       timestamp: (/* @__PURE__ */ new Date()).toISOString(),
       stats: await serverDb.getStats()
-    });
-  })
-);
-publicRouter.get(
-  "/bundle",
-  asyncHandler(async (_req, res) => {
-    const [
-      categories,
-      brands,
-      products,
-      homepageSections,
-      websiteContent,
-      companySettings,
-      seoSettings
-    ] = await Promise.all([
-      serverDb.listCategories(),
-      serverDb.listBrands(),
-      serverDb.listProducts(),
-      serverDb.getSettingJson("homepage_sections", SEED_HOMEPAGE_SECTIONS),
-      serverDb.getSettingJson("website_content", SEED_WEBSITE_CONTENT),
-      serverDb.getSettingJson("company_settings", SEED_COMPANY_SETTINGS),
-      serverDb.getSettingJson("seo_settings", SEED_SEO_SETTINGS)
-    ]);
-    res.json({
-      categories: categories.filter((c) => c.published !== false),
-      brands: brands.filter((b) => b.published !== false),
-      products: products.filter((p) => p.published !== false),
-      homepageSections: homepageSections.filter((s) => s.visible !== false),
-      websiteContent,
-      companySettings,
-      seoSettings
     });
   })
 );
