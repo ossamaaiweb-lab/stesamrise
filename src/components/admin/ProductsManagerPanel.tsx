@@ -539,7 +539,30 @@ export function ProductsManagerPanel({
                     </td>
 
                     <td className="py-3 px-4 tabular-nums" dir="ltr">
-                      <p className="font-bold text-[#10243A]">{p.priceMad.toFixed(2)} MAD</p>
+                      <input
+                        key={`${p.id}-price-${p.priceMad}`}
+                        type="number"
+                        step="0.01"
+                        min="0.01"
+                        defaultValue={p.priceMad}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.currentTarget.blur();
+                          }
+                        }}
+                        onBlur={(e) => {
+                          const parsed = Number(e.target.value.trim());
+                          if (!Number.isFinite(parsed) || parsed <= 0) {
+                            e.target.value = String(p.priceMad);
+                            return;
+                          }
+                          if (parsed !== p.priceMad) {
+                            void handleQuickToggle(p, { priceMad: parsed });
+                          }
+                        }}
+                        className="w-24 px-2.5 py-1 text-xs font-bold text-[#10243A] bg-white border border-slate-200 rounded-md focus:outline-none focus:border-[#1769AA]"
+                        aria-label={copy.colPrice}
+                      />
                     </td>
 
                     <td className="py-3 px-4 tabular-nums" dir="ltr">
