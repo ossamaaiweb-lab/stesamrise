@@ -16,6 +16,7 @@ googleAuthProvider.setCustomParameters({ prompt: 'select_account' });
 export const BOOTSTRAPPED_ADMIN_EMAILS = [
   'ossamaaiweb@gmail.com',
   'badreddineelmassoudi@gmail.com',
+  'stesamrise@admin.com',
 ] as const;
 
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'badreddineelmassoudi@gmail.com';
