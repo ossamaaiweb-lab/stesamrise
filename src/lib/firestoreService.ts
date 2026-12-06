@@ -287,6 +287,99 @@ export async function ensureInitialFirestoreSeed(
           updatedAt: serverTimestamp(),
         });
       }
+      if (existing.catalogSyncVersion !== 2) {
+        const syncBatch = writeBatch(db);
+        const importedBrands = SEED_BRANDS.filter(
+          (b) => b.id === 'brand-best-mark' || b.id === 'brand-sanilum'
+        );
+        for (const brand of importedBrands) {
+          syncBatch.set(
+            doc(db, 'brands', brand.id),
+            {
+              code: brand.code,
+              nameFr: brand.name.fr,
+              nameAr: brand.name.ar,
+              descriptionFr: brand.description.fr,
+              descriptionAr: brand.description.ar,
+              logoUrl: brand.logoUrl || '',
+              sector: brand.sector,
+              statusLabelFr: brand.statusLabel.fr,
+              statusLabelAr: brand.statusLabel.ar,
+              displayOrder: brand.displayOrder,
+              published: brand.published,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true }
+          );
+        }
+
+        const importedProducts = SEED_PRODUCTS.filter((p) => !p.isDemo);
+        for (const p of importedProducts) {
+          syncBatch.set(
+            doc(db, 'products', p.id),
+            {
+              slug: p.slug,
+              reference: p.reference,
+              categoryId: p.categoryId,
+              brandId: p.brandId || '',
+              nameFr: p.name.fr,
+              nameAr: p.name.ar,
+              shortDescFr: p.shortDescription.fr,
+              shortDescAr: p.shortDescription.ar,
+              detailedDescFr: p.detailedDescription.fr,
+              detailedDescAr: p.detailedDescription.ar,
+              priceMad: p.priceMad,
+              discountPriceMad: p.discountPriceMad ?? null,
+              priceUnitFr: p.priceUnit.fr,
+              priceUnitAr: p.priceUnit.ar,
+              stockQuantity: p.stockQuantity,
+              availabilityStatus: p.availabilityStatus,
+              mainImage: p.image,
+              galleryImages: p.galleryImages || [p.image],
+              imageFocus: p.imageFocus || 'object-center',
+              schematic: p.schematic,
+              application: p.application,
+              variants: p.variants,
+              specs: p.specs,
+              relatedIds: p.relatedIds,
+              seoTitleFr: p.seoTitle?.fr || '',
+              seoTitleAr: p.seoTitle?.ar || '',
+              seoDescFr: p.seoDescription?.fr || '',
+              seoDescAr: p.seoDescription?.ar || '',
+              featured: p.featured,
+              published: p.published,
+              isDemo: p.isDemo,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            },
+            { merge: true }
+          );
+
+          syncBatch.set(
+            doc(db, 'product_images', `img-${p.id}-0`),
+            {
+              productId: p.id,
+              url: p.image,
+              altFr: p.name.fr,
+              altAr: p.name.ar,
+              isMain: true,
+              sortOrder: 0,
+              fileName: `${p.slug}.jpg`,
+              mimeType: 'image/jpeg',
+              sizeBytes: 180000,
+              createdAt: serverTimestamp(),
+            },
+            { merge: true }
+          );
+        }
+
+        syncBatch.update(settingsRef, {
+          catalogSyncVersion: 2,
+          updatedAt: serverTimestamp(),
+        });
+        await syncBatch.commit();
+      }
       return;
     }
 
