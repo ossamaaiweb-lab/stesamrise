@@ -16,7 +16,7 @@ interface QuoteDrawerProps {
 
 export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
   const { language, isRtl, t } = useLanguage();
-  const { items, isDrawerOpen, closeDrawer, updateQuantity, removeItem } = useQuote();
+  const { items, isDrawerOpen, closeDrawer, updateQuantity, removeItem, clearItems } = useQuote();
   const { products, companySettings } = useSiteData();
 
   const [fullName, setFullName] = useState('');
@@ -75,6 +75,8 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
     };
 
     openWhatsApp(orderPayload, companySettings.whatsapp);
+    clearItems();
+    closeDrawer();
   };
 
   return (
