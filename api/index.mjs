@@ -12620,6 +12620,65 @@ publicRouter.post(
     });
   })
 );
+function escapeCsvCell(value) {
+  const clean = value.replace(/[\r\n]+/g, " ").trim();
+  const safe = /^[=+\-@]/.test(clean) ? `'${clean}` : clean;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+publicRouter.get(
+  "/catalog-feed.csv",
+  asyncHandler(async (req, res) => {
+    const [products, brands, settings] = await Promise.all([
+      serverDb.listProducts({ publishedOnly: true }),
+      serverDb.listBrands(),
+      serverDb.getCompanySettings()
+    ]);
+    const host = req.get("x-forwarded-host") || req.get("host") || "www.stesamrise.com";
+    const proto = req.get("x-forwarded-proto") || req.protocol || "https";
+    const envOrigin = process.env.APP_URL?.trim();
+    const origin = envOrigin && /^https?:\/\/[^/]+$/i.test(envOrigin) ? envOrigin : `${proto}://${host}`;
+    const currency = settings.currency || "MAD";
+    const brandMap = new Map(brands.map((b) => [b.id, b.name.fr]));
+    const header = [
+      "id",
+      "title",
+      "description",
+      "availability",
+      "condition",
+      "price",
+      "sale_price",
+      "link",
+      "image_link",
+      "brand",
+      "item_group_id"
+    ].join(",");
+    const lines = products.map((p) => {
+      const hasDiscount = typeof p.discountPriceMad === "number" && p.discountPriceMad > 0 && p.discountPriceMad < p.priceMad;
+      const availability = p.availabilityStatus === "out_of_stock" ? "out of stock" : p.availabilityStatus === "on_order" ? "available for order" : "in stock";
+      const rawImg = p.image || "/assets/ste-sam-rise-logo.jpg";
+      const imageLink = rawImg.startsWith("/") ? `${origin}${rawImg}` : rawImg;
+      const productLink = `${origin}/products/${p.slug}`;
+      const brandName = p.brandId && brandMap.get(p.brandId) || "STE SAM RISE";
+      return [
+        escapeCsvCell(p.reference || p.id),
+        escapeCsvCell(p.name.fr.slice(0, 200)),
+        escapeCsvCell((p.shortDescription.fr || p.name.fr).slice(0, 9999)),
+        escapeCsvCell(availability),
+        escapeCsvCell("new"),
+        escapeCsvCell(`${p.priceMad.toFixed(2)} ${currency}`),
+        escapeCsvCell(hasDiscount ? `${p.discountPriceMad.toFixed(2)} ${currency}` : ""),
+        escapeCsvCell(productLink),
+        escapeCsvCell(imageLink),
+        escapeCsvCell(brandName),
+        escapeCsvCell(p.categoryId)
+      ].join(",");
+    });
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=900");
+    res.send(`\uFEFF${header}
+${lines.join("\n")}`);
+  })
+);
 
 // src/server/app.ts
 function createRateLimiter(windowMs, maxRequests) {
