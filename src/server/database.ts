@@ -232,12 +232,15 @@ class ServerDatabase {
       }
     }
 
-    // Seed missing products (ensures all 121 seed products exist without overwriting existing rows)
+    // Remove legacy 16 demo products (prod-1 .. prod-16)
+    await sql`DELETE FROM products WHERE (data->>'isDemo')::boolean = true`;
+
+    // Seed missing real products (ensures all non-demo seed products exist without overwriting existing rows)
     const existingProdRows = await sql`SELECT id FROM products`;
     const existingProdIds = new Set(existingProdRows.map((r) => r.id as string));
     for (let i = 0; i < SEED_PRODUCTS.length; i++) {
       const product = SEED_PRODUCTS[i];
-      if (!existingProdIds.has(product.id)) {
+      if (!product.isDemo && !existingProdIds.has(product.id)) {
         await sql`
           INSERT INTO products (id, slug, sort_order, data)
           VALUES (${product.id}, ${product.slug}, ${i}, ${JSON.stringify(product)}::jsonb)
@@ -454,6 +457,28 @@ class ServerDatabase {
     if (state.categories.length === before) return false;
     this.persistLocal(state);
     return true;
+  }
+
+  async replaceCategories(categories: Category[]): Promise<Category[]> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`DELETE FROM categories`;
+      for (let i = 0; i < categories.length; i++) {
+        const cat = categories[i];
+        await this.sql`
+          INSERT INTO categories (id, sort_order, data)
+          VALUES (${cat.id}, ${cat.displayOrder ?? i}, ${JSON.stringify(cat)}::jsonb)
+          ON CONFLICT (id) DO UPDATE
+            SET sort_order = EXCLUDED.sort_order,
+                data = EXCLUDED.data
+        `;
+      }
+      return this.listCategories();
+    }
+    const state = this.getLocalState();
+    state.categories = categories;
+    this.persistLocal(state);
+    return state.categories;
   }
 
   // --- Brands ---

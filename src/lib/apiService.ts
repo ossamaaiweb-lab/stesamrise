@@ -202,6 +202,83 @@ export async function deleteCategoryRecord(categoryId: string): Promise<void> {
   });
 }
 
+export async function syncCategoriesFromFirestore(): Promise<number> {
+  const cfg = (await import('../../firebase-applet-config.json')).default;
+  const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents:runQuery`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'categories' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'published' },
+            op: 'EQUAL',
+            value: { booleanValue: true },
+          },
+        },
+      },
+    }),
+  });
+  if (!res.ok) {
+    throw new Error('Impossible de lire les catégories depuis Firestore.');
+  }
+  const rows = (await res.json()) as Array<{
+    document?: {
+      name: string;
+      fields?: Record<string, {
+        stringValue?: string;
+        integerValue?: string;
+        booleanValue?: boolean;
+        arrayValue?: { values?: Array<{ mapValue?: { fields?: Record<string, { stringValue?: string }> } }> };
+      }>;
+    };
+  }>;
+
+  const categories: Category[] = [];
+  for (const row of rows) {
+    const doc = row.document;
+    if (!doc?.fields) continue;
+    const f = doc.fields;
+    const id = doc.name.split('/').pop() || f.slug?.stringValue || '';
+    if (!id) continue;
+    const subs = (f.subcategories?.arrayValue?.values || []).map((v) => ({
+      fr: v.mapValue?.fields?.fr?.stringValue || '',
+      ar: v.mapValue?.fields?.ar?.stringValue || '',
+    }));
+    categories.push({
+      id,
+      slug: f.slug?.stringValue || id,
+      name: {
+        fr: f.nameFr?.stringValue || id,
+        ar: f.nameAr?.stringValue || f.nameFr?.stringValue || id,
+      },
+      description: {
+        fr: f.descriptionFr?.stringValue || '',
+        ar: f.descriptionAr?.stringValue || '',
+      },
+      image: f.image?.stringValue || '/src/assets/images/cat_electrical_cables_breakers_1796311422801.jpg',
+      imageFocus: f.imageFocus?.stringValue || 'object-center',
+      icon: f.icon?.stringValue || 'layers',
+      schematic: (f.schematic?.stringValue || 'led') as Category['schematic'],
+      displayOrder: Number(f.displayOrder?.integerValue ?? 0),
+      published: f.published?.booleanValue !== false,
+      subcategories: subs,
+    });
+  }
+
+  if (categories.length === 0) {
+    throw new Error('Aucune catégorie publiée trouvée dans Firestore.');
+  }
+
+  await apiJson('/api/admin/categories/sync', {
+    method: 'POST',
+    body: JSON.stringify({ categories }),
+  });
+  return categories.length;
+}
+
 export async function saveBrandRecord(
   input: Omit<PartnerBrand, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }
 ): Promise<string> {

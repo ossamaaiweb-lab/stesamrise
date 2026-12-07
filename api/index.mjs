@@ -10371,11 +10371,12 @@ var ServerDatabase = class {
         `;
       }
     }
+    await sql`DELETE FROM products WHERE (data->>'isDemo')::boolean = true`;
     const existingProdRows = await sql`SELECT id FROM products`;
     const existingProdIds = new Set(existingProdRows.map((r) => r.id));
     for (let i = 0; i < SEED_PRODUCTS.length; i++) {
       const product = SEED_PRODUCTS[i];
-      if (!existingProdIds.has(product.id)) {
+      if (!product.isDemo && !existingProdIds.has(product.id)) {
         await sql`
           INSERT INTO products (id, slug, sort_order, data)
           VALUES (${product.id}, ${product.slug}, ${i}, ${JSON.stringify(product)}::jsonb)
@@ -10562,6 +10563,27 @@ var ServerDatabase = class {
     if (state.categories.length === before) return false;
     this.persistLocal(state);
     return true;
+  }
+  async replaceCategories(categories) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`DELETE FROM categories`;
+      for (let i = 0; i < categories.length; i++) {
+        const cat = categories[i];
+        await this.sql`
+          INSERT INTO categories (id, sort_order, data)
+          VALUES (${cat.id}, ${cat.displayOrder ?? i}, ${JSON.stringify(cat)}::jsonb)
+          ON CONFLICT (id) DO UPDATE
+            SET sort_order = EXCLUDED.sort_order,
+                data = EXCLUDED.data
+        `;
+      }
+      return this.listCategories();
+    }
+    const state = this.getLocalState();
+    state.categories = categories;
+    this.persistLocal(state);
+    return state.categories;
   }
   // --- Brands ---
   async listBrands() {
@@ -11637,6 +11659,19 @@ adminRouter.delete(
       return;
     }
     res.json({ ok: true });
+  })
+);
+adminRouter.post(
+  "/categories/sync",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    if (!Array.isArray(body.categories) || body.categories.length === 0) {
+      res.status(400).json({ error: "Categories array is required." });
+      return;
+    }
+    const saved = await serverDb.replaceCategories(body.categories);
+    res.json({ categories: saved });
   })
 );
 adminRouter.put(

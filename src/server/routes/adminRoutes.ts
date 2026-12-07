@@ -331,6 +331,20 @@ adminRouter.delete(
   })
 );
 
+adminRouter.post(
+  '/categories/sync',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as { categories?: Category[] };
+    if (!Array.isArray(body.categories) || body.categories.length === 0) {
+      res.status(400).json({ error: 'Categories array is required.' });
+      return;
+    }
+    const saved = await serverDb.replaceCategories(body.categories);
+    res.json({ categories: saved });
+  })
+);
+
 // --- Brands CRUD ---
 adminRouter.put(
   '/brands/:id',
