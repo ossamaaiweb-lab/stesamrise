@@ -113,7 +113,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <a
           href="/"
           onClick={(e) => {
@@ -229,7 +229,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white">
-          <nav className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+          <nav className="max-w-[1600px] mx-auto px-4 py-4 flex flex-col gap-1">
             {navItems.map((item) => {
               const active = item.match(currentPath);
               return (

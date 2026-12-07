@@ -325,7 +325,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
           {dataError && (
             <div className="mb-6 p-4 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl">
               {dataError}

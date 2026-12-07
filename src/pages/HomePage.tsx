@@ -80,7 +80,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               />
             </div>
 
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+            <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </div>
 
             <div className="relative bg-[#10243A]/90 border-t border-white/10">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {t.hero.highlights.map((item) => (
                   <div key={item.label} className="space-y-1">
                     <p className="text-sm font-semibold text-white">{item.label}</p>
@@ -147,7 +147,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             : publishedCategories.slice(0, 8);
         return (
           <section key={sec.id} className="py-16 lg:py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div className="max-w-2xl space-y-2">
                   <p className="text-xs font-semibold text-[#1769AA]">
@@ -230,7 +230,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             : t.home.whyItems;
         return (
           <section key={sec.id} className="py-16 lg:py-20 bg-[#F4F6F8] border-y border-slate-200">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-2xl mb-10 space-y-2">
                 <p className="text-xs font-semibold text-[#1769AA]">
                   {eyebrow || t.home.whyEyebrow}
@@ -276,7 +276,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
         return (
           <section key={sec.id} className="py-16 lg:py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
                 <div className="max-w-2xl space-y-2">
                   <p className="text-xs font-semibold text-[#1769AA]">
@@ -327,7 +327,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       case 'promo_banner':
         return (
           <section key={sec.id} className="bg-[#10243A] text-white py-10 border-y border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="space-y-1.5">
                 {eyebrow && (
                   <p className="text-xs font-semibold text-[#F28C28]">{eyebrow}</p>
@@ -352,7 +352,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       case 'about_preview':
         return (
           <section key={sec.id} className="py-16 lg:py-20 bg-[#F4F6F8] border-t border-slate-200">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
                 <div className="lg:col-span-6 rounded-xl overflow-hidden border border-slate-200 bg-white min-h-[280px]">
                   <img
@@ -393,7 +393,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       case 'cta_banner':
         return (
           <section key={sec.id} className="bg-[#1769AA] text-white py-14 lg:py-16">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
               <div className="max-w-2xl space-y-2">
                 <h2 className="text-2xl sm:text-3xl font-bold leading-snug text-balance">
                   {title || t.home.ctaBannerTitle}

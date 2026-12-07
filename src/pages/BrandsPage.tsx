@@ -14,7 +14,7 @@ export function BrandsPage() {
   return (
     <div className="bg-white min-h-[70vh]">
       <section className="bg-[#10243A] text-white py-12 lg:py-16 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <p className="text-xs font-semibold text-[#F28C28]">{t.brandsPage.eyebrow}</p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
             {t.brandsPage.title}
@@ -25,7 +25,7 @@ export function BrandsPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         <div className="px-4 py-3 bg-[#F4F6F8] border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-700">
           {t.brandsPage.placeholderNotice}
         </div>

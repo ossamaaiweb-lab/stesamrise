@@ -18,7 +18,7 @@ export function CategoriesPage({ onNavigate }: CategoriesPageProps) {
   return (
     <div className="bg-white">
       <section className="bg-[#10243A] text-white py-12 lg:py-16 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <p className="text-xs font-semibold text-[#F28C28]">{t.categoriesPage.eyebrow}</p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
             {t.categoriesPage.title}
@@ -29,7 +29,7 @@ export function CategoriesPage({ onNavigate }: CategoriesPageProps) {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {loading && publishedCategories.length === 0
             ? [1, 2, 3, 4].map((n) => (

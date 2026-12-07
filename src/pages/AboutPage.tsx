@@ -71,7 +71,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   return (
     <div className="bg-white">
       <section className="bg-[#10243A] text-white py-12 lg:py-16 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <p className="text-xs font-semibold text-[#F28C28]">{t.aboutPage.eyebrow}</p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
             {pageTitle}
@@ -82,7 +82,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-18 space-y-12">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-18 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-6 rounded-xl overflow-hidden border border-slate-200 bg-[#F4F6F8] min-h-[280px]">
             <img
@@ -112,7 +112,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       </section>
 
       <section className="bg-[#F4F6F8] border-y border-slate-200 py-14 lg:py-18">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-[#10243A] mb-8">{valuesTitle}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {valueItems.map((val, idx) => (
@@ -129,7 +129,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-18">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-18">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-[#10243A] text-white rounded-2xl overflow-hidden">
           <div className="lg:col-span-7 p-8 lg:p-12 flex flex-col justify-center space-y-5">
             <h2 className="text-2xl sm:text-3xl font-bold text-balance">{commitmentTitle}</h2>

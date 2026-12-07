@@ -85,7 +85,7 @@ export function ContactPage() {
   return (
     <div className="bg-white">
       <section className="bg-[#10243A] text-white py-12 lg:py-16 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <p className="text-xs font-semibold text-[#F28C28]">{t.contactPage.eyebrow}</p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance">
             {pageTitle}
@@ -96,7 +96,7 @@ export function ContactPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
             <h2 className="text-xl font-bold text-[#10243A] mb-6">
