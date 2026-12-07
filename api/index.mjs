@@ -10512,6 +10512,46 @@ var ServerDatabase = class {
     state.adminCredentialHash = hash;
     this.persistLocal(state);
   }
+  async getSocialConfig() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT value FROM app_settings WHERE key = 'social_integration_config' LIMIT 1
+      `;
+      const raw = rows[0]?.value;
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return null;
+      }
+    }
+    return this.getLocalState().socialConfig ?? null;
+  }
+  async saveSocialConfig(config) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO app_settings (key, value)
+        VALUES ('social_integration_config', ${JSON.stringify(config)})
+        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+      `;
+      return;
+    }
+    const state = this.getLocalState();
+    state.socialConfig = config;
+    this.persistLocal(state);
+  }
+  async clearSocialConfig() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`DELETE FROM app_settings WHERE key = 'social_integration_config'`;
+      return;
+    }
+    const state = this.getLocalState();
+    state.socialConfig = null;
+    this.persistLocal(state);
+  }
   // --- Categories ---
   async listCategories() {
     if (this.databaseUrl) {
@@ -11907,6 +11947,222 @@ adminRouter.patch(
       return;
     }
     res.json({ ok: true });
+  })
+);
+adminRouter.get(
+  "/social/status",
+  requireAdminAuth,
+  asyncHandler(async (_req, res) => {
+    const cfg = await serverDb.getSocialConfig();
+    if (!cfg) {
+      res.json({
+        connected: false,
+        facebookPageId: "",
+        facebookPageName: "",
+        instagramAccountId: "",
+        instagramUsername: ""
+      });
+      return;
+    }
+    res.json({
+      connected: true,
+      facebookPageId: cfg.facebookPageId,
+      facebookPageName: cfg.facebookPageName,
+      instagramAccountId: cfg.instagramAccountId,
+      instagramUsername: cfg.instagramUsername,
+      connectedAt: cfg.connectedAt
+    });
+  })
+);
+adminRouter.post(
+  "/social/connect",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    const pageAccessToken = typeof body.pageAccessToken === "string" ? body.pageAccessToken.trim() : "";
+    let facebookPageId = sanitizeString(body.facebookPageId, 80);
+    let instagramAccountId = sanitizeString(body.instagramAccountId, 80);
+    if (pageAccessToken.length < 20) {
+      res.status(400).json({ error: "Token Meta (Page Access Token) invalide." });
+      return;
+    }
+    let facebookPageName = facebookPageId ? `Page ${facebookPageId}` : "";
+    let instagramUsername = "";
+    try {
+      const targetNode = facebookPageId || "me";
+      const meUrl = `https://graph.facebook.com/v21.0/${encodeURIComponent(
+        targetNode
+      )}?fields=id,name,instagram_business_account{id,username}&access_token=${encodeURIComponent(
+        pageAccessToken
+      )}`;
+      const metaRes = await fetch(meUrl);
+      const metaData = await metaRes.json();
+      if (!metaRes.ok || metaData.error) {
+        res.status(400).json({
+          error: metaData.error?.message || "Impossible de v\xE9rifier le token aupr\xE8s de Meta Graph API."
+        });
+        return;
+      }
+      if (metaData.id) facebookPageId = metaData.id;
+      if (metaData.name) facebookPageName = metaData.name;
+      if (!instagramAccountId && metaData.instagram_business_account?.id) {
+        instagramAccountId = metaData.instagram_business_account.id;
+      }
+      if (metaData.instagram_business_account?.username) {
+        instagramUsername = metaData.instagram_business_account.username;
+      }
+    } catch {
+      res.status(502).json({ error: "Erreur r\xE9seau lors de la connexion \xE0 Meta Graph API." });
+      return;
+    }
+    if (!facebookPageId && !instagramAccountId) {
+      res.status(400).json({
+        error: "Aucune Page Facebook ou compte Instagram Business d\xE9tect\xE9 avec ce token."
+      });
+      return;
+    }
+    const config = {
+      facebookPageId,
+      facebookPageName,
+      instagramAccountId,
+      instagramUsername,
+      pageAccessToken,
+      connectedAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    await serverDb.saveSocialConfig(config);
+    res.json({
+      connected: true,
+      facebookPageId,
+      facebookPageName,
+      instagramAccountId,
+      instagramUsername,
+      connectedAt: config.connectedAt
+    });
+  })
+);
+adminRouter.post(
+  "/social/disconnect",
+  requireAdminAuth,
+  asyncHandler(async (_req, res) => {
+    await serverDb.clearSocialConfig();
+    res.json({ connected: false });
+  })
+);
+adminRouter.post(
+  "/social/publish",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const cfg = await serverDb.getSocialConfig();
+    if (!cfg) {
+      res.status(400).json({
+        error: "Aucun compte Facebook / Instagram connect\xE9. Connectez votre compte d\u2019abord."
+      });
+      return;
+    }
+    const body = req.body ?? {};
+    const productId = sanitizeString(body.productId, 128);
+    const caption = sanitizeString(body.caption, 2200);
+    const rawSiteOrigin = sanitizeString(body.siteOrigin, 200);
+    const siteOrigin = /^https?:\/\/[^/]+$/i.test(rawSiteOrigin) ? rawSiteOrigin : "";
+    const targets = Array.isArray(body.targets) ? body.targets.filter((t) => t === "facebook" || t === "instagram") : [];
+    if (!productId || targets.length === 0) {
+      res.status(400).json({ error: "Produit et plateforme cible requis." });
+      return;
+    }
+    const product = await serverDb.getProductById(productId);
+    if (!product) {
+      res.status(404).json({ error: "Produit introuvable." });
+      return;
+    }
+    let imageUrl = product.image || "";
+    if (imageUrl.startsWith("/") && siteOrigin) {
+      imageUrl = `${siteOrigin}${imageUrl}`;
+    }
+    const isPublicHttpImage = /^https?:\/\//i.test(imageUrl);
+    const productUrl = siteOrigin ? `${siteOrigin}/products/${product.slug}` : "";
+    const fullCaption = caption || `${product.name.fr}
+R\xE9f: ${product.reference} \u2014 ${product.priceMad} MAD
+${product.shortDescription.fr}${productUrl ? `
+
+\u{1F449} ${productUrl}` : ""}`;
+    const results = {};
+    if (targets.includes("facebook")) {
+      if (!cfg.facebookPageId) {
+        results.facebook = { ok: false, error: "Page Facebook non configur\xE9e." };
+      } else {
+        try {
+          const endpoint = isPublicHttpImage ? `https://graph.facebook.com/v21.0/${encodeURIComponent(cfg.facebookPageId)}/photos` : `https://graph.facebook.com/v21.0/${encodeURIComponent(cfg.facebookPageId)}/feed`;
+          const params = new URLSearchParams({
+            access_token: cfg.pageAccessToken,
+            ...isPublicHttpImage ? { url: imageUrl, caption: fullCaption } : { message: fullCaption, ...productUrl ? { link: productUrl } : {} }
+          });
+          const fbRes = await fetch(endpoint, { method: "POST", body: params });
+          const fbData = await fbRes.json();
+          if (!fbRes.ok || fbData.error) {
+            results.facebook = {
+              ok: false,
+              error: fbData.error?.message || "\xC9chec publication Facebook."
+            };
+          } else {
+            results.facebook = { ok: true, postId: fbData.post_id || fbData.id };
+          }
+        } catch (err) {
+          results.facebook = { ok: false, error: err.message };
+        }
+      }
+    }
+    if (targets.includes("instagram")) {
+      if (!cfg.instagramAccountId) {
+        results.instagram = { ok: false, error: "Compte Instagram Business non li\xE9 \xE0 la Page." };
+      } else if (!isPublicHttpImage) {
+        results.instagram = {
+          ok: false,
+          error: "Instagram n\xE9cessite une image publique HTTPS (ex: site d\xE9ploy\xE9 sur Vercel)."
+        };
+      } else {
+        try {
+          const createParams = new URLSearchParams({
+            image_url: imageUrl,
+            caption: fullCaption,
+            access_token: cfg.pageAccessToken
+          });
+          const createRes = await fetch(
+            `https://graph.facebook.com/v21.0/${encodeURIComponent(cfg.instagramAccountId)}/media`,
+            { method: "POST", body: createParams }
+          );
+          const createData = await createRes.json();
+          if (!createRes.ok || !createData.id || createData.error) {
+            results.instagram = {
+              ok: false,
+              error: createData.error?.message || "\xC9chec cr\xE9ation m\xE9dia Instagram."
+            };
+          } else {
+            const publishParams = new URLSearchParams({
+              creation_id: createData.id,
+              access_token: cfg.pageAccessToken
+            });
+            const pubRes = await fetch(
+              `https://graph.facebook.com/v21.0/${encodeURIComponent(
+                cfg.instagramAccountId
+              )}/media_publish`,
+              { method: "POST", body: publishParams }
+            );
+            const pubData = await pubRes.json();
+            if (!pubRes.ok || pubData.error) {
+              results.instagram = {
+                ok: false,
+                error: pubData.error?.message || "\xC9chec publication Instagram."
+              };
+            } else {
+              results.instagram = { ok: true, postId: pubData.id };
+            }
+          }
+        } catch (err) {
+          results.instagram = { ok: false, error: err.message };
+        }
+      }
+    }
+    res.json({ results });
   })
 );
 

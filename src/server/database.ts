@@ -32,9 +32,19 @@ import {
   WebsiteContentRecord,
 } from '../shared/catalogTypes.ts';
 
+export interface SocialIntegrationConfig {
+  facebookPageId: string;
+  facebookPageName: string;
+  instagramAccountId: string;
+  instagramUsername: string;
+  pageAccessToken: string;
+  connectedAt: string;
+}
+
 interface DatabaseSchema {
   version: number;
   adminCredentialHash: string | null;
+  socialConfig?: SocialIntegrationConfig | null;
   categories: Category[];
   brands: PartnerBrand[];
   products: Product[];
@@ -401,6 +411,49 @@ class ServerDatabase {
     }
     const state = this.getLocalState();
     state.adminCredentialHash = hash;
+    this.persistLocal(state);
+  }
+
+  async getSocialConfig(): Promise<SocialIntegrationConfig | null> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`
+        SELECT value FROM app_settings WHERE key = 'social_integration_config' LIMIT 1
+      `;
+      const raw = rows[0]?.value as string | undefined;
+      if (!raw) return null;
+      try {
+        return JSON.parse(raw) as SocialIntegrationConfig;
+      } catch {
+        return null;
+      }
+    }
+    return this.getLocalState().socialConfig ?? null;
+  }
+
+  async saveSocialConfig(config: SocialIntegrationConfig): Promise<void> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO app_settings (key, value)
+        VALUES ('social_integration_config', ${JSON.stringify(config)})
+        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
+      `;
+      return;
+    }
+    const state = this.getLocalState();
+    state.socialConfig = config;
+    this.persistLocal(state);
+  }
+
+  async clearSocialConfig(): Promise<void> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`DELETE FROM app_settings WHERE key = 'social_integration_config'`;
+      return;
+    }
+    const state = this.getLocalState();
+    state.socialConfig = null;
     this.persistLocal(state);
   }
 

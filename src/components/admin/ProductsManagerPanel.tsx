@@ -10,6 +10,7 @@ import {
   Plus,
   RefreshCw,
   Search,
+  Share2,
   Star,
   Trash2,
   Upload,
@@ -38,6 +39,7 @@ import {
 } from '../../shared/catalogTypes';
 import { ConfirmDialog, MediaPickerModal, SaveBanner, StatusBadge } from './AdminSharedUI';
 import { ProductExcelImportModal } from './ProductExcelImportModal';
+import { ProductSocialShareModal } from './ProductSocialShareModal';
 
 interface ProductsManagerPanelProps {
   language: Language;
@@ -108,6 +110,8 @@ export function ProductsManagerPanel({
 }: ProductsManagerPanelProps) {
   const [search, setSearch] = useState('');
   const [filterCat, setFilterCat] = useState('all');
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [shareTarget, setShareTarget] = useState<Product | null>(null);
   const [filterBrand, setFilterBrand] = useState('all');
   const [filterPublished, setFilterPublished] = useState<'all' | 'published' | 'draft'>('all');
   const [sortBy, setSortBy] = useState<'newest' | 'price_asc' | 'price_desc' | 'stock_asc' | 'name'>('newest');
@@ -438,6 +442,17 @@ export function ProductsManagerPanel({
           </button>
           <button
             type="button"
+            onClick={() => {
+              setShareTarget(null);
+              setShareModalOpen(true);
+            }}
+            className="inline-flex items-center gap-2 px-3 py-2.5 text-xs font-semibold text-[#1877F2] bg-blue-50 border border-blue-200 hover:bg-blue-100 rounded-lg cursor-pointer shrink-0"
+          >
+            <Share2 className="w-4 h-4" />
+            <span>{language === 'fr' ? 'Facebook / Instagram' : 'فيسبوك / إنستغرام'}</span>
+          </button>
+          <button
+            type="button"
             onClick={openNewModal}
             className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[#F28C28] hover:bg-[#d97719] rounded-lg cursor-pointer shrink-0"
           >
@@ -687,6 +702,17 @@ export function ProductsManagerPanel({
 
                     <td className="py-3 px-4">
                       <div className="flex items-center justify-end gap-1">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setShareTarget(p);
+                            setShareModalOpen(true);
+                          }}
+                          title={language === 'fr' ? 'Partager / Publier' : 'مشاركة / نشر'}
+                          className="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-50 cursor-pointer"
+                        >
+                          <Share2 className="w-4 h-4" />
+                        </button>
                         <button
                           type="button"
                           onClick={() => openEditModal(p)}
@@ -1505,6 +1531,16 @@ export function ProductsManagerPanel({
         loading={deleting}
         onConfirm={handleConfirmDelete}
         onCancel={() => setDeleteTarget(null)}
+      />
+
+      <ProductSocialShareModal
+        open={shareModalOpen}
+        language={language}
+        product={shareTarget}
+        onClose={() => {
+          setShareModalOpen(false);
+          setShareTarget(null);
+        }}
       />
     </div>
   );

@@ -539,3 +539,48 @@ export async function deleteAdminInviteRecord(emailLower: string): Promise<void>
     method: 'DELETE',
   });
 }
+
+export interface SocialConnectionStatus {
+  connected: boolean;
+  facebookPageId: string;
+  facebookPageName: string;
+  instagramAccountId: string;
+  instagramUsername: string;
+  connectedAt?: string;
+}
+
+export async function fetchSocialConnectionStatus(): Promise<SocialConnectionStatus> {
+  return apiJson('/api/admin/social/status');
+}
+
+export async function connectSocialAccounts(input: {
+  pageAccessToken: string;
+  facebookPageId?: string;
+  instagramAccountId?: string;
+}): Promise<SocialConnectionStatus> {
+  return apiJson('/api/admin/social/connect', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export async function disconnectSocialAccounts(): Promise<void> {
+  await apiJson('/api/admin/social/disconnect', { method: 'POST' });
+}
+
+export async function publishProductToSocial(input: {
+  productId: string;
+  targets: Array<'facebook' | 'instagram'>;
+  caption: string;
+  siteOrigin: string;
+}): Promise<{
+  results: {
+    facebook?: { ok: boolean; postId?: string; error?: string };
+    instagram?: { ok: boolean; postId?: string; error?: string };
+  };
+}> {
+  return apiJson('/api/admin/social/publish', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
