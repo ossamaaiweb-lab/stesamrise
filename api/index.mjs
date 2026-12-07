@@ -12650,7 +12650,7 @@ publicRouter.get(
       "link",
       "image_link",
       "brand",
-      "item_group_id"
+      "product_type"
     ].join(",");
     const lines = products.map((p) => {
       const hasDiscount = typeof p.discountPriceMad === "number" && p.discountPriceMad > 0 && p.discountPriceMad < p.priceMad;
