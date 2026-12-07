@@ -5,6 +5,14 @@ export function sanitizeString(value: unknown, maxLength: number): string {
   return value.replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, maxLength);
 }
 
+export function sanitizeSafeUrl(value: unknown, maxLength = 500): string {
+  const s = sanitizeString(value, maxLength);
+  if (!s) return '';
+  if (s.startsWith('/') && !s.startsWith('//')) return s;
+  if (/^https?:\/\//i.test(s)) return s;
+  return '';
+}
+
 export function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 160;
 }

@@ -14,17 +14,20 @@ import {
 } from '../../shared/catalogTypes.ts';
 import { asyncHandler } from '../asyncHandler.ts';
 import {
+  clearAdminSessionCookie,
   decodeAdminToken,
+  extractAdminToken,
   hasEnvPasscode,
   hashPassword,
   isAdminInitialized,
   issueAdminToken,
   requireAdminAuth,
+  setAdminSessionCookie,
   verifyAdminEmail,
   verifyAdminPasscode,
 } from '../auth.ts';
 import { serverDb } from '../database.ts';
-import { sanitizeString, slugify } from '../validators.ts';
+import { sanitizeSafeUrl, sanitizeString, slugify } from '../validators.ts';
 
 export const adminRouter = Router();
 
@@ -59,7 +62,8 @@ adminRouter.post(
     }
     await serverDb.setAdminHash(hashPassword(passcode));
     const token = issueAdminToken();
-    res.status(201).json({ token });
+    setAdminSessionCookie(res, token);
+    res.status(201).json({ ok: true });
   })
 );
 
@@ -80,20 +84,30 @@ adminRouter.post(
       return;
     }
     const token = issueAdminToken(email);
-    res.json({ token, email, role: 'super_admin' });
+    setAdminSessionCookie(res, token);
+    res.json({ email, role: 'super_admin' });
+  })
+);
+
+adminRouter.post(
+  '/logout',
+  asyncHandler(async (_req: Request, res: Response) => {
+    clearAdminSessionCookie(res);
+    res.json({ ok: true });
   })
 );
 
 adminRouter.get(
   '/session',
   asyncHandler(async (req: Request, res: Response) => {
-    const authHeader = req.headers.authorization || '';
-    if (!authHeader.startsWith('Bearer ')) {
+    const token = extractAdminToken(req);
+    if (!token) {
       res.status(401).json({ error: 'Missing session token.' });
       return;
     }
-    const decoded = decodeAdminToken(authHeader.slice(7).trim());
+    const decoded = decodeAdminToken(token);
     if (!decoded) {
+      clearAdminSessionCookie(res);
       res.status(401).json({ error: 'Invalid or expired session token.' });
       return;
     }
@@ -222,7 +236,16 @@ adminRouter.put(
   asyncHandler(async (req: Request, res: Response) => {
     const id = sanitizeString(req.params.id, 128);
     const body = (req.body ?? {}) as Product;
-    const saved = await serverDb.saveProduct({ ...body, id });
+    const cleanImage = sanitizeSafeUrl(body.image, 500) || '/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg';
+    const cleanGallery = Array.isArray(body.galleryImages)
+      ? body.galleryImages.map((u) => sanitizeSafeUrl(u, 500)).filter(Boolean).slice(0, 12)
+      : [cleanImage];
+    const saved = await serverDb.saveProduct({
+      ...body,
+      id,
+      image: cleanImage,
+      galleryImages: cleanGallery.length > 0 ? cleanGallery : [cleanImage],
+    });
     res.json({ product: saved });
   })
 );
@@ -326,7 +349,11 @@ adminRouter.put(
   asyncHandler(async (req: Request, res: Response) => {
     const id = sanitizeString(req.params.id, 128);
     const body = (req.body ?? {}) as Category;
-    const saved = await serverDb.saveCategory({ ...body, id });
+    const saved = await serverDb.saveCategory({
+      ...body,
+      id,
+      image: sanitizeSafeUrl(body.image, 500),
+    });
     res.json({ category: saved });
   })
 );
@@ -366,7 +393,11 @@ adminRouter.put(
   asyncHandler(async (req: Request, res: Response) => {
     const id = sanitizeString(req.params.id, 128);
     const body = (req.body ?? {}) as PartnerBrand;
-    const saved = await serverDb.saveBrand({ ...body, id });
+    const saved = await serverDb.saveBrand({
+      ...body,
+      id,
+      logoUrl: body.logoUrl ? sanitizeSafeUrl(body.logoUrl, 500) : '',
+    });
     res.json({ brand: saved });
   })
 );
@@ -485,7 +516,14 @@ adminRouter.put(
   requireAdminAuth,
   asyncHandler(async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as CompanySettingsRecord;
-    const saved = await serverDb.saveCompanySettings(body);
+    const saved = await serverDb.saveCompanySettings({
+      ...body,
+      logoUrl: sanitizeSafeUrl(body.logoUrl, 500) || '/assets/ste-sam-rise-logo.jpg',
+      googleMapsUrl: sanitizeSafeUrl(body.googleMapsUrl, 500),
+      facebookUrl: sanitizeSafeUrl(body.facebookUrl, 300),
+      instagramUrl: sanitizeSafeUrl(body.instagramUrl, 300),
+      linkedinUrl: sanitizeSafeUrl(body.linkedinUrl, 300),
+    });
     res.json({ settings: saved });
   })
 );

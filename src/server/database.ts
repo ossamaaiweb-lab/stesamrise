@@ -2,6 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
+import { decryptSecret, encryptSecret } from './auth.ts';
 import {
   SEED_BRANDS,
   SEED_CATEGORIES,
@@ -415,34 +416,45 @@ class ServerDatabase {
   }
 
   async getSocialConfig(): Promise<SocialIntegrationConfig | null> {
+    let parsed: SocialIntegrationConfig | null = null;
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       const rows = await this.sql`
         SELECT value FROM app_settings WHERE key = 'social_integration_config' LIMIT 1
       `;
       const raw = rows[0]?.value as string | undefined;
-      if (!raw) return null;
-      try {
-        return JSON.parse(raw) as SocialIntegrationConfig;
-      } catch {
-        return null;
+      if (raw) {
+        try {
+          parsed = JSON.parse(raw) as SocialIntegrationConfig;
+        } catch {
+          parsed = null;
+        }
       }
+    } else {
+      parsed = this.getLocalState().socialConfig ?? null;
     }
-    return this.getLocalState().socialConfig ?? null;
+    if (!parsed) return null;
+    const decryptedToken = decryptSecret(parsed.pageAccessToken);
+    if (!decryptedToken) return null;
+    return { ...parsed, pageAccessToken: decryptedToken };
   }
 
   async saveSocialConfig(config: SocialIntegrationConfig): Promise<void> {
+    const encryptedConfig: SocialIntegrationConfig = {
+      ...config,
+      pageAccessToken: encryptSecret(config.pageAccessToken),
+    };
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       await this.sql`
         INSERT INTO app_settings (key, value)
-        VALUES ('social_integration_config', ${JSON.stringify(config)})
+        VALUES ('social_integration_config', ${JSON.stringify(encryptedConfig)})
         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
       `;
       return;
     }
     const state = this.getLocalState();
-    state.socialConfig = config;
+    state.socialConfig = encryptedConfig;
     this.persistLocal(state);
   }
 

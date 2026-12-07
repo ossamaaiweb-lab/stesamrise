@@ -1,5 +1,5 @@
 import { MediaAssetRecord, MediaFolder } from '../shared/catalogTypes';
-import { ADMIN_TOKEN_STORAGE_KEY, registerMediaAsset } from './apiService';
+import { registerMediaAsset } from './apiService';
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
@@ -102,12 +102,6 @@ export async function uploadOptimizedImage(
     throw new Error('La taille du fichier dépasse la limite de 5 Mo.');
   }
 
-  const token =
-    typeof window !== 'undefined' ? window.localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) : null;
-  if (!token) {
-    throw new Error('Session administrateur requise pour téléverser une image.');
-  }
-
   onProgress?.(15);
   const optimized = await optimizeImageBlob(file);
   onProgress?.(35);
@@ -117,9 +111,9 @@ export async function uploadOptimizedImage(
 
   const res = await fetch('/api/media/upload', {
     method: 'POST',
+    credentials: 'include',
     headers: {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       fileName: optimized.fileName,
@@ -170,13 +164,10 @@ export async function uploadOptimizedImage(
 
 export async function deleteUploadedFileIfLocal(storagePath?: string): Promise<void> {
   if (!storagePath || storagePath.includes('/')) return;
-  const token =
-    typeof window !== 'undefined' ? window.localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) : null;
-  if (!token) return;
   try {
     await fetch(`/api/media/${encodeURIComponent(storagePath)}`, {
       method: 'DELETE',
-      headers: { Authorization: `Bearer ${token}` },
+      credentials: 'include',
     });
   } catch {
     // Non-fatal cleanup

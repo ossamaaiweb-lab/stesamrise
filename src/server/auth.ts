@@ -8,6 +8,41 @@ const SESSION_SECRET =
     : crypto.randomBytes(32).toString('hex');
 
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
+export const ADMIN_COOKIE_NAME = 'samrise_admin_session';
+
+function getEncryptionKey(): Buffer {
+  return crypto.createHash('sha256').update(SESSION_SECRET).digest();
+}
+
+export function encryptSecret(plainText: string): string {
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv('aes-256-gcm', getEncryptionKey(), iv);
+  const encrypted = Buffer.concat([cipher.update(plainText, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `enc:v1:${iv.toString('base64url')}:${tag.toString('base64url')}:${encrypted.toString('base64url')}`;
+}
+
+export function decryptSecret(cipherText: string): string {
+  if (!cipherText.startsWith('enc:v1:')) return cipherText;
+  const parts = cipherText.split(':');
+  if (parts.length !== 5) return '';
+  const [, , ivB64, tagB64, dataB64] = parts;
+  try {
+    const decipher = crypto.createDecipheriv(
+      'aes-256-gcm',
+      getEncryptionKey(),
+      Buffer.from(ivB64, 'base64url')
+    );
+    decipher.setAuthTag(Buffer.from(tagB64, 'base64url'));
+    const decrypted = Buffer.concat([
+      decipher.update(Buffer.from(dataB64, 'base64url')),
+      decipher.final(),
+    ]);
+    return decrypted.toString('utf8');
+  } catch {
+    return '';
+  }
+}
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -103,13 +138,55 @@ export function verifyAdminToken(token: string): boolean {
   return decodeAdminToken(token) !== null;
 }
 
-export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
+export function extractAdminToken(req: Request): string | null {
   const authHeader = req.headers.authorization || '';
-  if (!authHeader.startsWith('Bearer ')) {
+  if (authHeader.startsWith('Bearer ')) {
+    const bearer = authHeader.slice(7).trim();
+    if (bearer) return bearer;
+  }
+  const cookieHeader = req.headers.cookie || '';
+  if (!cookieHeader) return null;
+  for (const part of cookieHeader.split(';')) {
+    const [rawName, ...rest] = part.trim().split('=');
+    if (rawName === ADMIN_COOKIE_NAME) {
+      return decodeURIComponent(rest.join('='));
+    }
+  }
+  return null;
+}
+
+export function setAdminSessionCookie(res: Response, token: string): void {
+  const isProd = process.env.NODE_ENV === 'production';
+  const parts = [
+    `${ADMIN_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    `Max-Age=${Math.floor(TOKEN_TTL_MS / 1000)}`,
+  ];
+  if (isProd) parts.push('Secure');
+  res.setHeader('Set-Cookie', parts.join('; '));
+}
+
+export function clearAdminSessionCookie(res: Response): void {
+  const isProd = process.env.NODE_ENV === 'production';
+  const parts = [
+    `${ADMIN_COOKIE_NAME}=`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Lax',
+    'Max-Age=0',
+  ];
+  if (isProd) parts.push('Secure');
+  res.setHeader('Set-Cookie', parts.join('; '));
+}
+
+export function requireAdminAuth(req: Request, res: Response, next: NextFunction): void {
+  const token = extractAdminToken(req);
+  if (!token) {
     res.status(401).json({ error: 'Authentication required.' });
     return;
   }
-  const token = authHeader.slice(7).trim();
   if (!verifyAdminToken(token)) {
     res.status(401).json({ error: 'Invalid or expired session token.' });
     return;

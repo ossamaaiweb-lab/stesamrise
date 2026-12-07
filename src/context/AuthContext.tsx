@@ -1,5 +1,4 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { ADMIN_TOKEN_STORAGE_KEY } from '../lib/apiService';
 import { AdminProfileRecord } from '../shared/catalogTypes';
 
 interface AuthContextValue {
@@ -36,21 +35,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [authError, setAuthError] = useState('');
 
   const restoreSession = useCallback(async () => {
-    const token =
-      typeof window !== 'undefined' ? window.localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) : null;
-    if (!token) {
-      setUser(null);
-      setProfile(null);
-      setLoading(false);
-      return;
-    }
-
     try {
       const res = await fetch('/api/admin/session', {
-        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include',
       });
       if (!res.ok) {
-        window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
         setUser(null);
         setProfile(null);
         setLoading(false);
@@ -62,7 +51,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setProfile(buildAdminProfile(email));
       setAuthError('');
     } catch {
-      window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
       setUser(null);
       setProfile(null);
     } finally {
@@ -79,28 +67,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password }),
       });
 
       const data = (await res.json().catch(() => ({}))) as {
-        token?: string;
         email?: string;
         error?: string;
       };
 
-      if (!res.ok || !data.token) {
+      if (!res.ok || !data.email) {
         setAuthError(data.error || 'E-mail ou mot de passe incorrect.');
         return false;
       }
 
-      if (typeof window !== 'undefined') {
-        window.localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, data.token);
-      }
-
-      const resolvedEmail = data.email || email.trim();
-      setUser({ email: resolvedEmail });
-      setProfile(buildAdminProfile(resolvedEmail));
+      setUser({ email: data.email });
+      setProfile(buildAdminProfile(data.email));
       setAuthError('');
       return true;
     } catch {
@@ -120,8 +103,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = async () => {
-    if (typeof window !== 'undefined') {
-      window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+    try {
+      await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'include',
+      });
+    } catch {
+      // Ignore network errors during logout
     }
     setUser(null);
     setProfile(null);

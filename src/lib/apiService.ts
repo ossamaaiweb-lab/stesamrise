@@ -32,13 +32,12 @@ export function slugifyText(input: string): string {
 }
 
 function getAuthHeaders(): Record<string, string> {
-  const token =
-    typeof window !== 'undefined' ? window.localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) : null;
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  return {};
 }
 
 async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
+    credentials: 'include',
     ...init,
     headers: {
       'Content-Type': 'application/json',

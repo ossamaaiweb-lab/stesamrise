@@ -10513,33 +10513,44 @@ var ServerDatabase = class {
     this.persistLocal(state);
   }
   async getSocialConfig() {
+    let parsed = null;
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       const rows = await this.sql`
         SELECT value FROM app_settings WHERE key = 'social_integration_config' LIMIT 1
       `;
       const raw = rows[0]?.value;
-      if (!raw) return null;
-      try {
-        return JSON.parse(raw);
-      } catch {
-        return null;
+      if (raw) {
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          parsed = null;
+        }
       }
+    } else {
+      parsed = this.getLocalState().socialConfig ?? null;
     }
-    return this.getLocalState().socialConfig ?? null;
+    if (!parsed) return null;
+    const decryptedToken = decryptSecret(parsed.pageAccessToken);
+    if (!decryptedToken) return null;
+    return { ...parsed, pageAccessToken: decryptedToken };
   }
   async saveSocialConfig(config) {
+    const encryptedConfig = {
+      ...config,
+      pageAccessToken: encryptSecret(config.pageAccessToken)
+    };
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       await this.sql`
         INSERT INTO app_settings (key, value)
-        VALUES ('social_integration_config', ${JSON.stringify(config)})
+        VALUES ('social_integration_config', ${JSON.stringify(encryptedConfig)})
         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value
       `;
       return;
     }
     const state = this.getLocalState();
-    state.socialConfig = config;
+    state.socialConfig = encryptedConfig;
     this.persistLocal(state);
   }
   async clearSocialConfig() {
@@ -11336,6 +11347,38 @@ var serverDb = new ServerDatabase();
 // src/server/auth.ts
 var SESSION_SECRET = process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16 ? process.env.ADMIN_SESSION_SECRET : crypto2.randomBytes(32).toString("hex");
 var TOKEN_TTL_MS = 1e3 * 60 * 60 * 8;
+var ADMIN_COOKIE_NAME = "samrise_admin_session";
+function getEncryptionKey() {
+  return crypto2.createHash("sha256").update(SESSION_SECRET).digest();
+}
+function encryptSecret(plainText) {
+  const iv = crypto2.randomBytes(12);
+  const cipher = crypto2.createCipheriv("aes-256-gcm", getEncryptionKey(), iv);
+  const encrypted = Buffer.concat([cipher.update(plainText, "utf8"), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return `enc:v1:${iv.toString("base64url")}:${tag.toString("base64url")}:${encrypted.toString("base64url")}`;
+}
+function decryptSecret(cipherText) {
+  if (!cipherText.startsWith("enc:v1:")) return cipherText;
+  const parts = cipherText.split(":");
+  if (parts.length !== 5) return "";
+  const [, , ivB64, tagB64, dataB64] = parts;
+  try {
+    const decipher = crypto2.createDecipheriv(
+      "aes-256-gcm",
+      getEncryptionKey(),
+      Buffer.from(ivB64, "base64url")
+    );
+    decipher.setAuthTag(Buffer.from(tagB64, "base64url"));
+    const decrypted = Buffer.concat([
+      decipher.update(Buffer.from(dataB64, "base64url")),
+      decipher.final()
+    ]);
+    return decrypted.toString("utf8");
+  } catch {
+    return "";
+  }
+}
 function hashPassword(password) {
   const salt = crypto2.randomBytes(16).toString("hex");
   const derived = crypto2.scryptSync(password, salt, 64).toString("hex");
@@ -11412,13 +11455,52 @@ function decodeAdminToken(token) {
 function verifyAdminToken(token) {
   return decodeAdminToken(token) !== null;
 }
-function requireAdminAuth(req, res, next) {
+function extractAdminToken(req) {
   const authHeader = req.headers.authorization || "";
-  if (!authHeader.startsWith("Bearer ")) {
+  if (authHeader.startsWith("Bearer ")) {
+    const bearer = authHeader.slice(7).trim();
+    if (bearer) return bearer;
+  }
+  const cookieHeader = req.headers.cookie || "";
+  if (!cookieHeader) return null;
+  for (const part of cookieHeader.split(";")) {
+    const [rawName, ...rest] = part.trim().split("=");
+    if (rawName === ADMIN_COOKIE_NAME) {
+      return decodeURIComponent(rest.join("="));
+    }
+  }
+  return null;
+}
+function setAdminSessionCookie(res, token) {
+  const isProd = process.env.NODE_ENV === "production";
+  const parts = [
+    `${ADMIN_COOKIE_NAME}=${encodeURIComponent(token)}`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    `Max-Age=${Math.floor(TOKEN_TTL_MS / 1e3)}`
+  ];
+  if (isProd) parts.push("Secure");
+  res.setHeader("Set-Cookie", parts.join("; "));
+}
+function clearAdminSessionCookie(res) {
+  const isProd = process.env.NODE_ENV === "production";
+  const parts = [
+    `${ADMIN_COOKIE_NAME}=`,
+    "Path=/",
+    "HttpOnly",
+    "SameSite=Lax",
+    "Max-Age=0"
+  ];
+  if (isProd) parts.push("Secure");
+  res.setHeader("Set-Cookie", parts.join("; "));
+}
+function requireAdminAuth(req, res, next) {
+  const token = extractAdminToken(req);
+  if (!token) {
     res.status(401).json({ error: "Authentication required." });
     return;
   }
-  const token = authHeader.slice(7).trim();
   if (!verifyAdminToken(token)) {
     res.status(401).json({ error: "Invalid or expired session token." });
     return;
@@ -11430,6 +11512,13 @@ function requireAdminAuth(req, res, next) {
 function sanitizeString(value, maxLength) {
   if (typeof value !== "string") return "";
   return value.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLength);
+}
+function sanitizeSafeUrl(value, maxLength = 500) {
+  const s = sanitizeString(value, maxLength);
+  if (!s) return "";
+  if (s.startsWith("/") && !s.startsWith("//")) return s;
+  if (/^https?:\/\//i.test(s)) return s;
+  return "";
 }
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 160;
@@ -11477,7 +11566,8 @@ adminRouter.post(
     }
     await serverDb.setAdminHash(hashPassword(passcode));
     const token = issueAdminToken();
-    res.status(201).json({ token });
+    setAdminSessionCookie(res, token);
+    res.status(201).json({ ok: true });
   })
 );
 adminRouter.post(
@@ -11497,19 +11587,28 @@ adminRouter.post(
       return;
     }
     const token = issueAdminToken(email);
-    res.json({ token, email, role: "super_admin" });
+    setAdminSessionCookie(res, token);
+    res.json({ email, role: "super_admin" });
+  })
+);
+adminRouter.post(
+  "/logout",
+  asyncHandler(async (_req, res) => {
+    clearAdminSessionCookie(res);
+    res.json({ ok: true });
   })
 );
 adminRouter.get(
   "/session",
   asyncHandler(async (req, res) => {
-    const authHeader = req.headers.authorization || "";
-    if (!authHeader.startsWith("Bearer ")) {
+    const token = extractAdminToken(req);
+    if (!token) {
       res.status(401).json({ error: "Missing session token." });
       return;
     }
-    const decoded = decodeAdminToken(authHeader.slice(7).trim());
+    const decoded = decodeAdminToken(token);
     if (!decoded) {
+      clearAdminSessionCookie(res);
       res.status(401).json({ error: "Invalid or expired session token." });
       return;
     }
@@ -11625,7 +11724,14 @@ adminRouter.put(
   asyncHandler(async (req, res) => {
     const id = sanitizeString(req.params.id, 128);
     const body = req.body ?? {};
-    const saved = await serverDb.saveProduct({ ...body, id });
+    const cleanImage = sanitizeSafeUrl(body.image, 500) || "/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg";
+    const cleanGallery = Array.isArray(body.galleryImages) ? body.galleryImages.map((u) => sanitizeSafeUrl(u, 500)).filter(Boolean).slice(0, 12) : [cleanImage];
+    const saved = await serverDb.saveProduct({
+      ...body,
+      id,
+      image: cleanImage,
+      galleryImages: cleanGallery.length > 0 ? cleanGallery : [cleanImage]
+    });
     res.json({ product: saved });
   })
 );
@@ -11721,7 +11827,11 @@ adminRouter.put(
   asyncHandler(async (req, res) => {
     const id = sanitizeString(req.params.id, 128);
     const body = req.body ?? {};
-    const saved = await serverDb.saveCategory({ ...body, id });
+    const saved = await serverDb.saveCategory({
+      ...body,
+      id,
+      image: sanitizeSafeUrl(body.image, 500)
+    });
     res.json({ category: saved });
   })
 );
@@ -11757,7 +11867,11 @@ adminRouter.put(
   asyncHandler(async (req, res) => {
     const id = sanitizeString(req.params.id, 128);
     const body = req.body ?? {};
-    const saved = await serverDb.saveBrand({ ...body, id });
+    const saved = await serverDb.saveBrand({
+      ...body,
+      id,
+      logoUrl: body.logoUrl ? sanitizeSafeUrl(body.logoUrl, 500) : ""
+    });
     res.json({ brand: saved });
   })
 );
@@ -11864,7 +11978,14 @@ adminRouter.put(
   requireAdminAuth,
   asyncHandler(async (req, res) => {
     const body = req.body ?? {};
-    const saved = await serverDb.saveCompanySettings(body);
+    const saved = await serverDb.saveCompanySettings({
+      ...body,
+      logoUrl: sanitizeSafeUrl(body.logoUrl, 500) || "/assets/ste-sam-rise-logo.jpg",
+      googleMapsUrl: sanitizeSafeUrl(body.googleMapsUrl, 500),
+      facebookUrl: sanitizeSafeUrl(body.facebookUrl, 300),
+      instagramUrl: sanitizeSafeUrl(body.instagramUrl, 300),
+      linkedinUrl: sanitizeSafeUrl(body.linkedinUrl, 300)
+    });
     res.json({ settings: saved });
   })
 );
