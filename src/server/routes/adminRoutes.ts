@@ -1,5 +1,17 @@
 import { Request, Response, Router } from 'express';
-import { InquiryStatus, QuoteStatus, SchematicType } from '../../shared/catalogTypes.ts';
+import {
+  AdminRole,
+  Category,
+  CompanySettingsRecord,
+  HomepageSectionConfig,
+  InquiryStatus,
+  MediaAssetRecord,
+  PartnerBrand,
+  Product,
+  QuoteStatus,
+  SeoSettingsRecord,
+  WebsiteContentRecord,
+} from '../../shared/catalogTypes.ts';
 import { asyncHandler } from '../asyncHandler.ts';
 import {
   decodeAdminToken,
@@ -16,35 +28,6 @@ import { sanitizeString, slugify } from '../validators.ts';
 
 export const adminRouter = Router();
 
-const ALLOWED_SCHEMATICS: SchematicType[] = [
-  'bolt',
-  'screw',
-  'nut',
-  'washer',
-  'anchor',
-  'bracket',
-  'enclosure',
-  'cable',
-  'switch',
-  'socket',
-  'breaker',
-  'led',
-  'pendant',
-  'wallLamp',
-  'deskLamp',
-];
-
-const DEFAULT_CATEGORY_IMAGES: Record<string, string> = {
-  'suspensions-modernes': '/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg',
-  'appliques-murales': '/src/assets/images/product_modern_wall_lamp_1796317949237.jpg',
-  'lampes-bureau-table': '/src/assets/images/product_modern_table_lamp_1796317949932.jpg',
-  'materiel-electrique': '/src/assets/images/cat_electrical_cables_breakers_1796311422801.jpg',
-  'cables-fils': '/src/assets/images/cat_electrical_cables_breakers_1796311422801.jpg',
-  'interrupteurs-prises': '/src/assets/images/cat_switches_led_lighting_1796311422917.jpg',
-  'disjoncteurs-protection': '/src/assets/images/cat_electrical_cables_breakers_1796311422801.jpg',
-  'eclairage-led': '/src/assets/images/cat_switches_led_lighting_1796311422917.jpg',
-};
-
 adminRouter.get(
   '/status',
   asyncHandler(async (_req: Request, res: Response) => {
@@ -59,7 +42,9 @@ adminRouter.post(
   '/bootstrap',
   asyncHandler(async (req: Request, res: Response) => {
     if (process.env.NODE_ENV === 'production' && process.env.ALLOW_ADMIN_BOOTSTRAP !== 'true') {
-      res.status(403).json({ error: 'Admin bootstrap is disabled in production. Configure ADMIN_PASSCODE in environment variables.' });
+      res.status(403).json({
+        error: 'Admin bootstrap is disabled in production. Configure ADMIN_PASSCODE in environment variables.',
+      });
       return;
     }
     if (await isAdminInitialized()) {
@@ -82,7 +67,9 @@ adminRouter.post(
   '/login',
   asyncHandler(async (req: Request, res: Response) => {
     if (!(await isAdminInitialized())) {
-      res.status(400).json({ error: 'Admin credentials are not configured in Vercel environment variables.' });
+      res.status(400).json({
+        error: 'Admin credentials are not configured in environment variables.',
+      });
       return;
     }
     const body = (req.body ?? {}) as Record<string, unknown>;
@@ -118,100 +105,125 @@ adminRouter.get(
   '/overview',
   requireAdminAuth,
   asyncHandler(async (_req: Request, res: Response) => {
-    const [stats, categories, products, quotes, inquiries] = await Promise.all([
-      serverDb.getStats(),
-      serverDb.listCategories(),
-      serverDb.listProducts(),
-      serverDb.listQuotes(),
-      serverDb.listInquiries(),
-    ]);
-    res.json({
+    const [
       stats,
       categories,
+      brands,
       products,
       quotes,
       inquiries,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings,
+      mediaAssets,
+      profiles,
+      invites,
+    ] = await Promise.all([
+      serverDb.getStats(),
+      serverDb.listCategories(),
+      serverDb.listBrands(),
+      serverDb.listProducts(),
+      serverDb.listQuotes(),
+      serverDb.listInquiries(),
+      serverDb.listHomepageSections(),
+      serverDb.listWebsiteContent(),
+      serverDb.getCompanySettings(),
+      serverDb.listSeoSettings(),
+      serverDb.listMediaLibrary(),
+      serverDb.listAdminProfiles(),
+      serverDb.listAdminInvites(),
+    ]);
+
+    res.json({
+      stats,
+      categories,
+      brands,
+      products,
+      productImages: [],
+      quotes,
+      inquiries,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings,
+      mediaAssets,
+      profiles,
+      adminInvites: invites,
     });
   })
 );
 
+// --- Products CRUD ---
 adminRouter.post(
   '/products',
   requireAdminAuth,
   asyncHandler(async (req: Request, res: Response) => {
-    const body = (req.body ?? {}) as Record<string, unknown>;
-    const reference = sanitizeString(body.reference, 40).toUpperCase();
-    const categoryId = sanitizeString(body.categoryId, 64);
-    const nameFr = sanitizeString(body.nameFr, 140);
-    const nameAr = sanitizeString(body.nameAr, 140) || nameFr;
-    const shortDescFr = sanitizeString(body.shortDescriptionFr, 320);
-    const shortDescAr = sanitizeString(body.shortDescriptionAr, 320) || shortDescFr;
-    const priceMad = Number(body.priceMad);
-    const unitFr = sanitizeString(body.priceUnitFr, 40) || 'pièce';
-    const unitAr = sanitizeString(body.priceUnitAr, 40) || 'قطعة';
-    const featured = Boolean(body.featured);
-    const application =
-      body.application === 'industrial' || body.application === 'residential'
-        ? body.application
-        : 'both';
-    const schematicRaw = sanitizeString(body.schematic, 24) as SchematicType;
-    const schematic = ALLOWED_SCHEMATICS.includes(schematicRaw) ? schematicRaw : 'led';
-
-    if (reference.length < 3 || nameFr.length < 3 || !Number.isFinite(priceMad) || priceMad <= 0) {
-      res.status(400).json({
-        error: 'Valid reference, French name, and positive MAD price are required.',
-      });
+    const body = (req.body ?? {}) as Partial<Product>;
+    if (body.id && body.name && body.reference) {
+      const saved = await serverDb.saveProduct(body as Product);
+      res.status(201).json({ product: saved });
       return;
     }
 
-    const categories = await serverDb.listCategories();
-    const categoryExists = categories.some((c) => c.id === categoryId);
-    if (!categoryExists) {
-      res.status(400).json({ error: 'Invalid categoryId.' });
+    const raw = (req.body ?? {}) as Record<string, unknown>;
+    const reference = sanitizeString(raw.reference, 64).toUpperCase();
+    const categoryId = sanitizeString(raw.categoryId, 64);
+    const nameFr = sanitizeString(raw.nameFr, 180);
+    const nameAr = sanitizeString(raw.nameAr, 180) || nameFr;
+    const shortDescFr = sanitizeString(raw.shortDescriptionFr, 500);
+    const shortDescAr = sanitizeString(raw.shortDescriptionAr, 500) || shortDescFr;
+    const priceMad = Number(raw.priceMad);
+
+    if (reference.length < 2 || nameFr.length < 2 || !Number.isFinite(priceMad) || priceMad <= 0) {
+      res.status(400).json({ error: 'Valid reference, name, and positive MAD price are required.' });
       return;
     }
 
     const baseSlug = slugify(`${nameFr}-${reference}`) || `item-${Date.now()}`;
     const existingBySlug = await serverDb.getProductBySlug(baseSlug);
     const slug = existingBySlug ? `${baseSlug}-${Date.now()}` : baseSlug;
-    const image =
-      DEFAULT_CATEGORY_IMAGES[categoryId] ||
-      '/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg';
 
     const created = await serverDb.createProduct({
       slug,
       reference,
       categoryId,
-      featured,
+      featured: Boolean(raw.featured),
       published: true,
       stockQuantity: 25,
       availabilityStatus: 'in_stock',
       isDemo: false,
-      application,
+      application:
+        raw.application === 'industrial' || raw.application === 'residential'
+          ? raw.application
+          : 'both',
       name: { fr: nameFr, ar: nameAr },
-      shortDescription: {
-        fr: shortDescFr || nameFr,
-        ar: shortDescAr || nameAr,
-      },
-      detailedDescription: {
-        fr: shortDescFr || nameFr,
-        ar: shortDescAr || nameAr,
-      },
-      image,
+      shortDescription: { fr: shortDescFr || nameFr, ar: shortDescAr || nameAr },
+      detailedDescription: { fr: shortDescFr || nameFr, ar: shortDescAr || nameAr },
+      image: sanitizeString(raw.image, 500) || '/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg',
       imageFocus: 'object-center',
-      schematic,
+      schematic: 'led',
       priceMad: Number(priceMad.toFixed(2)),
-      priceUnit: { fr: unitFr, ar: unitAr },
+      priceUnit: {
+        fr: sanitizeString(raw.priceUnitFr, 50) || 'pièce',
+        ar: sanitizeString(raw.priceUnitAr, 50) || 'قطعة',
+      },
       variants: ['Standard'],
-      specs: [
-        {
-          label: { fr: 'Référence', ar: 'المرجع' },
-          value: { fr: reference, ar: reference },
-        },
-      ],
+      specs: [{ label: { fr: 'Référence', ar: 'المرجع' }, value: { fr: reference, ar: reference } }],
     });
 
     res.status(201).json({ product: created });
+  })
+);
+
+adminRouter.put(
+  '/products/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 128);
+    const body = (req.body ?? {}) as Product;
+    const saved = await serverDb.saveProduct({ ...body, id });
+    res.json({ product: saved });
   })
 );
 
@@ -219,34 +231,29 @@ adminRouter.patch(
   '/products/:id',
   requireAdminAuth,
   asyncHandler(async (req: Request, res: Response) => {
-    const id = sanitizeString(req.params.id, 64);
+    const id = sanitizeString(req.params.id, 128);
     const body = (req.body ?? {}) as Record<string, unknown>;
 
-    const patch: {
-      priceMad?: number;
-      featured?: boolean;
-      name?: { fr: string; ar: string };
-    } = {};
-
+    const patch: Partial<Product> = {};
     if (body.priceMad !== undefined) {
       const num = Number(body.priceMad);
-      if (!Number.isFinite(num) || num <= 0 || num > 1000000) {
+      if (!Number.isFinite(num) || num <= 0 || num > 10000000) {
         res.status(400).json({ error: 'Price in MAD must be a positive number.' });
         return;
       }
       patch.priceMad = Number(num.toFixed(2));
     }
-
-    if (typeof body.featured === 'boolean') {
-      patch.featured = body.featured;
+    if (typeof body.featured === 'boolean') patch.featured = body.featured;
+    if (typeof body.published === 'boolean') patch.published = body.published;
+    if (typeof body.stockQuantity === 'number') patch.stockQuantity = body.stockQuantity;
+    if (typeof body.availabilityStatus === 'string') {
+      patch.availabilityStatus = body.availabilityStatus as Product['availabilityStatus'];
     }
-
     if (typeof body.nameFr === 'string' && typeof body.nameAr === 'string') {
-      const fr = sanitizeString(body.nameFr, 140);
-      const ar = sanitizeString(body.nameAr, 140);
-      if (fr.length >= 2 && ar.length >= 2) {
-        patch.name = { fr, ar };
-      }
+      patch.name = {
+        fr: sanitizeString(body.nameFr, 180),
+        ar: sanitizeString(body.nameAr, 180),
+      };
     }
 
     const updated = await serverDb.updateProduct(id, patch);
@@ -258,11 +265,37 @@ adminRouter.patch(
   })
 );
 
+adminRouter.post(
+  '/products/:id/duplicate',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 128);
+    const source = await serverDb.getProductById(id);
+    if (!source) {
+      res.status(404).json({ error: 'Product not found.' });
+      return;
+    }
+    const suffix = Date.now().toString(36).slice(-4).toUpperCase();
+    const { id: _oldId, relatedIds: _rel, ...rest } = source;
+    const created = await serverDb.createProduct({
+      ...rest,
+      slug: `${source.slug}-copie-${suffix.toLowerCase()}`,
+      reference: `${source.reference}-${suffix}`,
+      published: false,
+      name: {
+        fr: `${source.name.fr} (Copie)`,
+        ar: `${source.name.ar} (نسخة)`,
+      },
+    });
+    res.status(201).json({ product: created });
+  })
+);
+
 adminRouter.delete(
   '/products/:id',
   requireAdminAuth,
   asyncHandler(async (req: Request, res: Response) => {
-    const id = sanitizeString(req.params.id, 64);
+    const id = sanitizeString(req.params.id, 128);
     const deleted = await serverDb.deleteProduct(id);
     if (!deleted) {
       res.status(404).json({ error: 'Product not found.' });
@@ -272,18 +305,74 @@ adminRouter.delete(
   })
 );
 
+// --- Categories CRUD ---
+adminRouter.put(
+  '/categories/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 128);
+    const body = (req.body ?? {}) as Category;
+    const saved = await serverDb.saveCategory({ ...body, id });
+    res.json({ category: saved });
+  })
+);
+
+adminRouter.delete(
+  '/categories/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 128);
+    const deleted = await serverDb.deleteCategory(id);
+    if (!deleted) {
+      res.status(404).json({ error: 'Category not found.' });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+
+// --- Brands CRUD ---
+adminRouter.put(
+  '/brands/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 128);
+    const body = (req.body ?? {}) as PartnerBrand;
+    const saved = await serverDb.saveBrand({ ...body, id });
+    res.json({ brand: saved });
+  })
+);
+
+adminRouter.delete(
+  '/brands/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 128);
+    const deleted = await serverDb.deleteBrand(id);
+    if (!deleted) {
+      res.status(404).json({ error: 'Brand not found.' });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+
+// --- Quotes & Inquiries ---
 adminRouter.patch(
   '/quotes/:ticketId',
   requireAdminAuth,
   asyncHandler(async (req: Request, res: Response) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
+    const ticketId = sanitizeString(req.params.ticketId, 64);
     const body = (req.body ?? {}) as Record<string, unknown>;
-    const status = sanitizeString(body.status, 24) as QuoteStatus;
-    if (!['pending', 'reviewed', 'sent', 'closed'].includes(status)) {
+    const status = body.status ? (sanitizeString(body.status, 24) as QuoteStatus) : undefined;
+    if (status && !['new', 'pending', 'contacted', 'completed', 'cancelled'].includes(status)) {
       res.status(400).json({ error: 'Invalid quote status.' });
       return;
     }
-    const updated = await serverDb.updateQuoteStatus(ticketId, status);
+    const adminNotes =
+      typeof body.adminNotes === 'string' ? sanitizeString(body.adminNotes, 1500) : undefined;
+
+    const updated = await serverDb.updateQuote(ticketId, { status, adminNotes });
     if (!updated) {
       res.status(404).json({ error: 'Quote not found.' });
       return;
@@ -292,11 +381,25 @@ adminRouter.patch(
   })
 );
 
+adminRouter.delete(
+  '/quotes/:ticketId',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const ticketId = sanitizeString(req.params.ticketId, 64);
+    const deleted = await serverDb.deleteQuote(ticketId);
+    if (!deleted) {
+      res.status(404).json({ error: 'Quote not found.' });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+
 adminRouter.patch(
   '/inquiries/:ticketId',
   requireAdminAuth,
   asyncHandler(async (req: Request, res: Response) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
+    const ticketId = sanitizeString(req.params.ticketId, 64);
     const body = (req.body ?? {}) as Record<string, unknown>;
     const status = sanitizeString(body.status, 24) as InquiryStatus;
     if (!['new', 'in_progress', 'resolved'].includes(status)) {
@@ -309,5 +412,141 @@ adminRouter.patch(
       return;
     }
     res.json({ inquiry: updated });
+  })
+);
+
+adminRouter.delete(
+  '/inquiries/:ticketId',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const ticketId = sanitizeString(req.params.ticketId, 64);
+    const deleted = await serverDb.deleteInquiry(ticketId);
+    if (!deleted) {
+      res.status(404).json({ error: 'Inquiry not found.' });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+
+// --- Homepage, Website Content, Company Settings, SEO ---
+adminRouter.put(
+  '/homepage-sections/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 64);
+    const body = (req.body ?? {}) as HomepageSectionConfig;
+    const saved = await serverDb.saveHomepageSection({ ...body, id });
+    res.json({ section: saved });
+  })
+);
+
+adminRouter.put(
+  '/website-content/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 64);
+    const body = (req.body ?? {}) as WebsiteContentRecord;
+    const saved = await serverDb.saveWebsiteContent({ ...body, id });
+    res.json({ content: saved });
+  })
+);
+
+adminRouter.put(
+  '/company-settings',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as CompanySettingsRecord;
+    const saved = await serverDb.saveCompanySettings(body);
+    res.json({ settings: saved });
+  })
+);
+
+adminRouter.put(
+  '/seo-settings/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 64);
+    const body = (req.body ?? {}) as SeoSettingsRecord;
+    const saved = await serverDb.saveSeoSettings({ ...body, id });
+    res.json({ seo: saved });
+  })
+);
+
+// --- Media Library ---
+adminRouter.post(
+  '/media-library',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Omit<MediaAssetRecord, 'id' | 'createdAt'>;
+    const saved = await serverDb.registerMediaAsset(body);
+    res.status(201).json({ asset: saved });
+  })
+);
+
+adminRouter.delete(
+  '/media-library/:id',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const id = sanitizeString(req.params.id, 128);
+    const deleted = await serverDb.deleteMediaLibraryRecord(id);
+    if (!deleted) {
+      res.status(404).json({ error: 'Media asset not found.' });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+
+// --- Admin Profiles & Invites ---
+adminRouter.post(
+  '/invites',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const email = sanitizeString(body.email, 160).toLowerCase();
+    const fullName = sanitizeString(body.fullName, 120);
+    const role = sanitizeString(body.role, 32) as AdminRole;
+    const invitedBy = sanitizeString(body.invitedBy, 160) || 'admin';
+    if (!email || !fullName || !['super_admin', 'admin', 'editor'].includes(role)) {
+      res.status(400).json({ error: 'Valid email, fullName, and role are required.' });
+      return;
+    }
+    const saved = await serverDb.saveAdminInvite({
+      id: email,
+      email,
+      fullName,
+      role,
+      active: true,
+      invitedBy,
+    });
+    res.status(201).json({ invite: saved });
+  })
+);
+
+adminRouter.delete(
+  '/invites/:email',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const email = sanitizeString(req.params.email, 160).toLowerCase();
+    await serverDb.deleteAdminInvite(email);
+    res.json({ ok: true });
+  })
+);
+
+adminRouter.patch(
+  '/profiles/:uid',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const uid = sanitizeString(req.params.uid, 128);
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const role = sanitizeString(body.role, 32) as AdminRole;
+    const active = Boolean(body.active);
+    const ok = await serverDb.updateAdminProfileRole(uid, role, active);
+    if (!ok) {
+      res.status(404).json({ error: 'Profile not found.' });
+      return;
+    }
+    res.json({ ok: true });
   })
 );

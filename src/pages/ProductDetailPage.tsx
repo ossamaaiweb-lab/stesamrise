@@ -16,7 +16,7 @@ interface ProductDetailPageProps {
 export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) {
   const { language, isRtl, t } = useLanguage();
   const { addItem, openDrawer } = useQuote();
-  const { products, categories, brands, companySettings } = useSiteData();
+  const { products, categories, brands, companySettings, loading } = useSiteData();
 
   const product = products.find((p) => p.slug === slug && p.published);
 
@@ -33,6 +33,21 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   }, [slug, product?.id]);
 
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
+
+  if (loading && products.length === 0) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div className="aspect-square bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse" />
+          <div className="space-y-4">
+            <div className="h-8 w-2/3 bg-[#F4F6F8] rounded-lg animate-pulse" />
+            <div className="h-4 w-1/3 bg-[#F4F6F8] rounded animate-pulse" />
+            <div className="h-32 bg-[#F4F6F8] rounded-xl animate-pulse" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!product) {
     return (

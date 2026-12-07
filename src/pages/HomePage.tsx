@@ -29,6 +29,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     products,
     homepageSections,
     companySettings,
+    loading,
     getContentBlock,
   } = useSiteData();
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
@@ -170,7 +171,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                {shownCats.map((category) => (
+                {loading && publishedCategories.length === 0
+                  ? [1, 2, 3, 4].map((n) => (
+                      <div
+                        key={n}
+                        className="h-72 bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse"
+                      />
+                    ))
+                  : shownCats.map((category) => (
                   <div
                     key={category.id}
                     className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300"
@@ -296,7 +304,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {featured.map((product) => (
+                {loading && publishedProducts.length === 0
+                  ? [1, 2, 3].map((n) => (
+                      <div
+                        key={n}
+                        className="h-96 bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse"
+                      />
+                    ))
+                  : featured.map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}

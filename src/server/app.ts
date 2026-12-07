@@ -47,15 +47,26 @@ export function createApp() {
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     next();
   });
 
   app.use('/api/media', mediaRouter);
-  app.use(express.json({ limit: '150kb' }));
+  app.use(express.json({ limit: '512kb' }));
 
   const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
   if (fs.existsSync(uploadsDir)) {
-    app.use('/uploads', express.static(uploadsDir));
+    app.use(
+      '/uploads',
+      express.static(uploadsDir, {
+        setHeaders: (res, filePath) => {
+          res.setHeader('X-Content-Type-Options', 'nosniff');
+          if (filePath.toLowerCase().endsWith('.svg')) {
+            res.setHeader('Content-Security-Policy', 'sandbox');
+          }
+        },
+      })
+    );
   }
 
   const authLimiter = createRateLimiter(15 * 60 * 1000, 20);

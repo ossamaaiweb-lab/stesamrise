@@ -9,7 +9,7 @@ interface CategoriesPageProps {
 
 export function CategoriesPage({ onNavigate }: CategoriesPageProps) {
   const { language, isRtl, t } = useLanguage();
-  const { categories, products } = useSiteData();
+  const { categories, products, loading } = useSiteData();
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   const publishedCategories = categories.filter((c) => c.published);
@@ -31,7 +31,14 @@ export function CategoriesPage({ onNavigate }: CategoriesPageProps) {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {publishedCategories.map((category, idx) => {
+          {loading && publishedCategories.length === 0
+            ? [1, 2, 3, 4].map((n) => (
+                <div
+                  key={n}
+                  className="h-64 bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse"
+                />
+              ))
+            : publishedCategories.map((category, idx) => {
             const count = publishedProducts.filter((p) => p.categoryId === category.id).length;
             return (
               <div

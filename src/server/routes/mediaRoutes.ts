@@ -3,8 +3,8 @@ import express, { Request, Response, Router } from 'express';
 import fs from 'fs';
 import path from 'path';
 import { asyncHandler } from '../asyncHandler.ts';
+import { requireAdminAuth } from '../auth.ts';
 import { serverDb } from '../database.ts';
-import { FirebaseAuthRequest, requireFirebaseAdmin } from '../firebaseTokenVerify.ts';
 import { sanitizeString } from '../validators.ts';
 
 export const mediaRouter = Router();
@@ -49,7 +49,7 @@ function hasValidMagicBytes(buf: Buffer, mimeType: string): boolean {
     const text = buf.toString('utf8').toLowerCase();
     return (
       text.includes('<svg') &&
-      !/<script|<foreignobject|<iframe|<object|<embed|javascript:|on[a-z]+\s*=/i.test(text)
+      !/<script|<foreignobject|<iframe|<object|<embed|<animate|<set|javascript:|on[a-z]+\s*=/i.test(text)
     );
   }
   return false;
@@ -81,6 +81,10 @@ mediaRouter.get(
 
     const localPath = path.resolve(UPLOAD_DIR, rawName);
     if (localPath.startsWith(UPLOAD_DIR + path.sep) && fs.existsSync(localPath)) {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      if (rawName.toLowerCase().endsWith('.svg')) {
+        res.setHeader('Content-Security-Policy', 'sandbox');
+      }
       res.sendFile(localPath);
       return;
     }
@@ -91,8 +95,8 @@ mediaRouter.get(
 
 mediaRouter.post(
   '/upload',
-  requireFirebaseAdmin,
-  asyncHandler(async (req: FirebaseAuthRequest, res: Response) => {
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as Record<string, unknown>;
     const mimeType = sanitizeString(body.mimeType, 80).toLowerCase();
     const folderRaw = sanitizeString(body.folder, 40).toLowerCase();
@@ -160,7 +164,7 @@ mediaRouter.post(
     } catch {
       res.status(503).json({
         error:
-          'Stockage serveur indisponible : veuillez configurer DATABASE_URL (Neon) dans Vercel ou activer Firebase Storage.',
+          'Stockage serveur indisponible : veuillez configurer DATABASE_URL (Neon) dans Vercel.',
       });
     }
   })
@@ -168,8 +172,8 @@ mediaRouter.post(
 
 mediaRouter.delete(
   '/:fileName',
-  requireFirebaseAdmin,
-  asyncHandler(async (req: FirebaseAuthRequest, res: Response) => {
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
     const rawName = sanitizeString(req.params.fileName, 140);
     if (!/^[a-z0-9\-]+\.(jpg|png|webp|svg)$/i.test(rawName)) {
       res.status(400).json({ error: 'Invalid media filename.' });

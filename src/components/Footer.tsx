@@ -10,7 +10,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const { language, t } = useLanguage();
-  const { categories, companySettings, getContentBlock } = useSiteData();
+  const { categories, companySettings, loading, getContentBlock } = useSiteData();
 
   const companyName =
     language === 'fr' ? companySettings.companyNameFr : companySettings.companyNameAr;
@@ -135,7 +135,11 @@ export function Footer({ onNavigate }: FooterProps) {
               {t.footer.categoriesTitle}
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              {publishedCategories.map((cat) => (
+              {loading && publishedCategories.length === 0
+                ? [1, 2, 3, 4].map((n) => (
+                    <li key={n} className="h-4 w-36 bg-white/10 rounded animate-pulse" />
+                  ))
+                : publishedCategories.map((cat) => (
                 <li key={cat.id}>
                   <a
                     href={`/products?category=${cat.id}`}

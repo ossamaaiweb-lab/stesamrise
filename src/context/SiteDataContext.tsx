@@ -1,7 +1,5 @@
-import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { db } from '../lib/firebase';
-import { fetchPublicSiteBundle } from '../lib/firestoreService';
+import { fetchPublicSiteBundle } from '../lib/apiService';
 import {
   Category,
   CompanySettingsRecord,
@@ -40,9 +38,9 @@ interface SiteDataContextValue {
 const SiteDataContext = createContext<SiteDataContextValue | undefined>(undefined);
 
 export function SiteDataProvider({ children }: { children: React.ReactNode }) {
-  const [categories, setCategories] = useState<Category[]>(SEED_CATEGORIES);
-  const [brands, setBrands] = useState<PartnerBrand[]>(SEED_BRANDS);
-  const [products, setProducts] = useState<Product[]>(SEED_PRODUCTS);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [brands, setBrands] = useState<PartnerBrand[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
   const [homepageSections, setHomepageSections] =
     useState<HomepageSectionConfig[]>(SEED_HOMEPAGE_SECTIONS);
   const [websiteContent, setWebsiteContent] =
@@ -91,14 +89,21 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         setCompanySettings(cs);
         setIsLiveSynced(true);
       }
-      if (bundle.categories.length > 0 || bundle.companySettings) {
+      const hasLiveCatalog =
+        Boolean(bundle.companySettings) ||
+        bundle.categories.length > 0 ||
+        bundle.brands.length > 0 ||
+        bundle.products.length > 0;
+
+      if (hasLiveCatalog) {
         setCategories(bundle.categories);
-      }
-      if (bundle.brands.length > 0 || bundle.companySettings) {
         setBrands(bundle.brands);
-      }
-      if (bundle.products.length > 0 || bundle.companySettings) {
         setProducts(bundle.products);
+      } else {
+        // Unseeded Firestore fallback
+        setCategories(SEED_CATEGORIES);
+        setBrands(SEED_BRANDS);
+        setProducts(SEED_PRODUCTS);
       }
       if (bundle.homepageSections.length > 0) {
         setHomepageSections(bundle.homepageSections);
@@ -134,7 +139,10 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
       const bundle = await fetchPublicSiteBundle();
       applyBundle(bundle);
     } catch {
-      // Retain deterministic initial catalog if offline/unseeded
+      // Fall back to deterministic initial catalog only if offline/unseeded and no live data yet
+      setCategories((prev) => (prev.length > 0 ? prev : SEED_CATEGORIES));
+      setBrands((prev) => (prev.length > 0 ? prev : SEED_BRANDS));
+      setProducts((prev) => (prev.length > 0 ? prev : SEED_PRODUCTS));
     } finally {
       setLoading(false);
     }
@@ -142,54 +150,6 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void refreshSiteData();
-
-    // Real-time listeners for instant public frontend synchronization
-    const unsubSettings = onSnapshot(
-      doc(db, 'company_settings', 'main'),
-      () => {
-        void refreshSiteData();
-      },
-      () => {
-        // Ignore transient listener errors when unseeded
-      }
-    );
-
-    const unsubProducts = onSnapshot(
-      query(collection(db, 'products'), where('published', '==', true)),
-      () => {
-        void refreshSiteData();
-      },
-      () => {
-        // Ignore transient listener errors
-      }
-    );
-
-    const unsubCategories = onSnapshot(
-      query(collection(db, 'categories'), where('published', '==', true)),
-      () => {
-        void refreshSiteData();
-      },
-      () => {
-        // Ignore transient listener errors
-      }
-    );
-
-    const unsubHome = onSnapshot(
-      collection(db, 'homepage_sections'),
-      () => {
-        void refreshSiteData();
-      },
-      () => {
-        // Ignore transient listener errors
-      }
-    );
-
-    return () => {
-      unsubSettings();
-      unsubProducts();
-      unsubCategories();
-      unsubHome();
-    };
   }, [refreshSiteData]);
 
   const getContentBlock = (key: WebsiteContentRecord['contentKey']) =>

@@ -24,6 +24,9 @@ import fs from "fs";
 import path from "path";
 
 // src/shared/seedData.ts
+var HERO_IMAGE = "/src/assets/images/hero_industrial_supplies_1796311422317.jpg";
+var ABOUT_WAREHOUSE_IMAGE = "/src/assets/images/about_industrial_warehouse_1796311423394.jpg";
+var DEFAULT_LOGO_URL = "/assets/ste-sam-rise-logo.jpg";
 var IMG_PENDANT_LAMP = "/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg";
 var IMG_WALL_LAMP = "/src/assets/images/product_modern_wall_lamp_1796317949237.jpg";
 var IMG_TABLE_LAMP = "/src/assets/images/product_modern_table_lamp_1796317949932.jpg";
@@ -9776,24 +9779,449 @@ var SEED_PRODUCTS = [
     }
   }
 ];
-
-// src/shared/catalogData.ts
-var CATEGORIES = SEED_CATEGORIES;
-var PRODUCTS = SEED_PRODUCTS;
-var PARTNER_BRANDS = SEED_BRANDS;
+var SEED_HOMEPAGE_SECTIONS = [
+  {
+    id: "hero",
+    sectionKey: "hero",
+    displayOrder: 1,
+    visible: true,
+    bgImage: HERO_IMAGE,
+    eyebrowFr: "Distribution Industrielle & \xC9lectrique \xB7 Maroc",
+    eyebrowAr: "\u0627\u0644\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \xB7 \u0627\u0644\u0645\u063A\u0631\u0628",
+    titleFr: "Votre partenaire de confiance en Boulonnerie, Visserie et Mat\xE9riel \xC9lectrique",
+    titleAr: "\u0634\u0631\u064A\u0643\u0643\u0645 \u0627\u0644\u0645\u0648\u062B\u0648\u0642 \u0641\u064A \u0645\u062C\u0627\u0644 \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
+    subtitleFr: "D\xE9couvrez une large gamme de produits de qualit\xE9 pour r\xE9pondre aux besoins des professionnels et des particuliers.",
+    subtitleAr: "\u0627\u0643\u062A\u0634\u0641\u0648\u0627 \u0645\u062C\u0645\u0648\u0639\u0629 \u0648\u0627\u0633\u0639\u0629 \u0645\u0646 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u0639\u0627\u0644\u064A\u0629 \u0627\u0644\u062C\u0648\u062F\u0629 \u0644\u062A\u0644\u0628\u064A\u0629 \u0627\u062D\u062A\u064A\u0627\u062C\u0627\u062A \u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F.",
+    primaryBtnLabelFr: "D\xE9couvrir nos produits",
+    primaryBtnLabelAr: "\u0627\u0643\u062A\u0634\u0641 \u0645\u0646\u062A\u062C\u0627\u062A\u0646\u0627",
+    primaryBtnLink: "/products",
+    secondaryBtnLabelFr: "Voir le panier",
+    secondaryBtnLabelAr: "\u0639\u0631\u0636 \u0627\u0644\u0633\u0644\u0629",
+    secondaryBtnLink: "quote_drawer"
+  },
+  {
+    id: "categories",
+    sectionKey: "categories",
+    displayOrder: 2,
+    visible: true,
+    eyebrowFr: "Gammes de produits",
+    eyebrowAr: "\u062A\u0634\u0643\u064A\u0644\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A",
+    titleFr: "Familles techniques pour tous vos projets",
+    titleAr: "\u0641\u0626\u0627\u062A \u0645\u062A\u062E\u0635\u0635\u0629 \u0644\u062C\u0645\u064A\u0639 \u0645\u0634\u0627\u0631\u064A\u0639\u0643\u0645",
+    subtitleFr: "De l\u2019assemblage m\xE9canique lourd \xE0 l\u2019\xE9quipement \xE9lectrique domestique et tertiaire, parcourez nos univers sp\xE9cialis\xE9s.",
+    subtitleAr: "\u0645\u0646 \u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0645\u064A\u0643\u0627\u0646\u064A\u0643\u064A \u0627\u0644\u062B\u0642\u064A\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629 \u0648\u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629\u060C \u062A\u0635\u0641\u062D\u0648\u0627 \u0623\u0642\u0633\u0627\u0645\u0646\u0627 \u0627\u0644\u0645\u062A\u062E\u0635\u0635\u0629.",
+    featuredCategoryIds: []
+  },
+  {
+    id: "why_us",
+    sectionKey: "why_us",
+    displayOrder: 3,
+    visible: true,
+    eyebrowFr: "Engagements qualit\xE9",
+    eyebrowAr: "\u0645\u0639\u0627\u064A\u064A\u0631 \u0627\u0644\u062C\u0648\u062F\u0629",
+    titleFr: "Pourquoi choisir notre entreprise ?",
+    titleAr: "\u0644\u0645\u0627\u0630\u0627 \u062A\u062E\u062A\u0627\u0631\u0648\u0646 \u0634\u0631\u0643\u062A\u0646\u0627\u061F"
+  },
+  {
+    id: "featured_products",
+    sectionKey: "featured_products",
+    displayOrder: 4,
+    visible: true,
+    eyebrowFr: "S\xE9lection d\xE9monstrative",
+    eyebrowAr: "\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A \u0646\u0645\u0648\u0630\u062C\u064A\u0629",
+    titleFr: "Produits phares du catalogue",
+    titleAr: "\u0645\u0646\u062A\u062C\u0627\u062A \u0645\u062E\u062A\u0627\u0631\u0629 \u0645\u0646 \u0627\u0644\u0643\u062A\u0627\u0644\u0648\u062C",
+    subtitleFr: "Contenu de d\xE9monstration : les r\xE9f\xE9rences, variantes et visuels ci-dessous illustrent la structure du catalogue en attendant l\u2019importation de vos fiches r\xE9elles.",
+    subtitleAr: "\u0645\u062D\u062A\u0648\u0649 \u062A\u062C\u0631\u064A\u0628\u064A: \u0627\u0644\u0645\u0631\u0627\u062C\u0639 \u0648\u0627\u0644\u0623\u0628\u0639\u0627\u062F \u0648\u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0623\u062F\u0646\u0627\u0647 \u062A\u0645\u062B\u0644 \u0628\u0646\u064A\u0629 \u0627\u0644\u0643\u062A\u0627\u0644\u0648\u062C \u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0625\u062F\u0631\u0627\u062C \u0645\u0646\u062A\u062C\u0627\u062A\u0643\u0645 \u0627\u0644\u0641\u0639\u0644\u064A\u0629.",
+    featuredProductIds: ["prod-1", "prod-2", "prod-3", "prod-9", "prod-11", "prod-13"]
+  },
+  {
+    id: "promo_banner",
+    sectionKey: "promo_banner",
+    displayOrder: 5,
+    visible: false,
+    eyebrowFr: "Offre Sp\xE9ciale Chantiers & Entreprises",
+    eyebrowAr: "\u0639\u0631\u0636 \u062E\u0627\u0635 \u0644\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A \u0648\u0627\u0644\u0645\u0634\u0627\u0631\u064A\u0639",
+    titleFr: "Tarifs d\xE9gressifs en MAD sur commandes group\xE9es",
+    titleAr: "\u0623\u0633\u0639\u0627\u0631 \u062A\u0641\u0636\u064A\u0644\u064A\u0629 \u0628\u0627\u0644\u062F\u0631\u0647\u0645 \u0627\u0644\u0645\u063A\u0631\u0628\u064A \u0644\u0644\u0637\u0644\u0628\u0627\u062A \u0628\u0627\u0644\u062C\u0645\u0644\u0629",
+    subtitleFr: "Pr\xE9parez votre liste de devis en ligne et recevez une offre chiffr\xE9e sous 24h ouvr\xE9es.",
+    subtitleAr: "\u0623\u0639\u062F\u0648\u0627 \u0642\u0627\u0626\u0645\u0629 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0627\u0644\u0633\u0639\u0631 \u0639\u0628\u0631 \u0627\u0644\u0645\u0648\u0642\u0639 \u0648\u0627\u062D\u0635\u0644\u0648\u0627 \u0639\u0644\u0649 \u062A\u0633\u0639\u064A\u0631 \u062F\u0642\u064A\u0642 \u062E\u0644\u0627\u0644 24 \u0633\u0627\u0639\u0629.",
+    primaryBtnLabelFr: "Demander un devis",
+    primaryBtnLabelAr: "\u0627\u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631",
+    primaryBtnLink: "/products"
+  },
+  {
+    id: "about_preview",
+    sectionKey: "about_preview",
+    displayOrder: 6,
+    visible: true,
+    bgImage: ABOUT_WAREHOUSE_IMAGE,
+    eyebrowFr: "\xC0 propos de nous",
+    eyebrowAr: "\u0646\u0628\u0630\u0629 \u0639\u0646\u0627",
+    titleFr: "Un partenaire fiable pour les professionnels et les particuliers au Maroc",
+    titleAr: "\u0645\u0648\u0631\u062F \u0645\u0647\u0646\u064A \u0645\u0648\u062B\u0648\u0642 \u0644\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628",
+    bodyFr: "Nous accompagnons les entreprises industrielles, installateurs \xE9lectriciens, artisans et particuliers dans l\u2019approvisionnement en boulonnerie, visserie, quincaillerie technique et mat\xE9riel \xE9lectrique domestique. Notre priorit\xE9 repose sur la clart\xE9 de l\u2019offre, la disponibilit\xE9 des gammes essentielles et la r\xE9activit\xE9 sur chaque demande de devis.",
+    bodyAr: "\u0646\u0648\u0627\u0643\u0628 \u0627\u0644\u0634\u0631\u0643\u0627\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A\u0629 \u0648\u0627\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0641\u064A \u0627\u0644\u062A\u0632\u0648\u062F \u0628\u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0633\u0627\u0645\u064A\u0631 \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u0642\u0646\u064A\u0629 \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629. \u0646\u0631\u0643\u0632 \u0639\u0644\u0649 \u0648\u0636\u0648\u062D \u0627\u0644\u0645\u0648\u0627\u0635\u0641\u0627\u062A \u0648\u062A\u0648\u0641\u0631 \u0627\u0644\u0641\u0626\u0627\u062A \u0627\u0644\u0623\u0633\u0627\u0633\u064A\u0629 \u0648\u0633\u0631\u0639\u0629 \u0627\u0644\u0627\u0633\u062A\u062C\u0627\u0628\u0629 \u0644\u0643\u0644 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631.",
+    primaryBtnLabelFr: "D\xE9couvrir notre entreprise",
+    primaryBtnLabelAr: "\u062A\u0639\u0631\u0641\u0648\u0627 \u0639\u0644\u0649 \u0634\u0631\u0643\u062A\u0646\u0627",
+    primaryBtnLink: "/about"
+  },
+  {
+    id: "cta_banner",
+    sectionKey: "cta_banner",
+    displayOrder: 7,
+    visible: true,
+    titleFr: "Besoin d\u2019un produit ou d\u2019un devis ? Contactez notre \xE9quipe d\xE8s aujourd\u2019hui.",
+    titleAr: "\u0647\u0644 \u062A\u0628\u062D\u062B\u0648\u0646 \u0639\u0646 \u0645\u0646\u062A\u062C \u0645\u0639\u064A\u0646 \u0623\u0648 \u062A\u0631\u063A\u0628\u0648\u0646 \u0641\u064A \u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0639\u0631\u0636 \u0633\u0639\u0631\u061F \u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627 \u0627\u0644\u064A\u0648\u0645.",
+    subtitleFr: "Transmettez vos r\xE9f\xE9rences par formulaire ou discutez directement avec un conseiller sur WhatsApp.",
+    subtitleAr: "\u0623\u0631\u0633\u0644\u0648\u0627 \u0645\u0631\u0627\u062C\u0639\u0643\u0645 \u0639\u0628\u0631 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0637\u0644\u0628 \u0623\u0648 \u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0628\u0627\u0634\u0631\u0629 \u0645\u0639 \u0641\u0631\u064A\u0642\u0646\u0627 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633\u0627\u0628.",
+    primaryBtnLabelFr: "Contacter notre \xE9quipe",
+    primaryBtnLabelAr: "\u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639 \u0641\u0631\u064A\u0642\u0646\u0627",
+    primaryBtnLink: "/contact",
+    secondaryBtnLabelFr: "Discuter sur WhatsApp",
+    secondaryBtnLabelAr: "\u062A\u0648\u0627\u0635\u0644 \u0639\u0628\u0631 \u0648\u0627\u062A\u0633\u0627\u0628"
+  }
+];
+var SEED_WEBSITE_CONTENT = [
+  {
+    id: "about_us",
+    contentKey: "about_us",
+    titleFr: "\xC0 propos de STE SAM RISE",
+    titleAr: "\u0645\u0646 \u0646\u062D\u0646 \u2014 \u0634\u0631\u0643\u0629 STE SAM RISE",
+    subtitleFr: "Votre distributeur d\xE9di\xE9 aux solutions de fixation m\xE9canique, quincaillerie technique et \xE9quipements \xE9lectriques au Maroc.",
+    subtitleAr: "\u0634\u0631\u064A\u0643\u0643\u0645 \u0627\u0644\u0645\u062A\u062E\u0635\u0635 \u0641\u064A \u062A\u0648\u0632\u064A\u0639 \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
+    bodyFr: "STE SAM RISE est structur\xE9e pour r\xE9pondre aux besoins quotidiens d\u2019approvisionnement en boulonnerie, visserie, fixations industrielles, c\xE2blage et appareillage \xE9lectrique. Que vous g\xE9riez un chantier de construction, un atelier de maintenance ou des travaux r\xE9sidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.",
+    bodyAr: "\u062A\u0623\u0633\u0633\u062A \u0634\u0631\u0643\u0629 STE SAM RISE \u0644\u062A\u0644\u0628\u064A\u0629 \u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u062A\u0632\u0648\u062F \u0627\u0644\u064A\u0648\u0645\u064A \u0628\u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0645\u0633\u0627\u0645\u064A\u0631 \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0627\u0644\u0645\u0647\u0646\u064A\u0629 \u0648\u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A \u0648\u0627\u0644\u0623\u062C\u0647\u0632\u0629 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629. \u0633\u0648\u0627\u0621 \u0643\u0646\u062A\u0645 \u062A\u062F\u064A\u0631\u0648\u0646 \u0648\u0631\u0634 \u0628\u0646\u0627\u0621 \u0623\u0648 \u0645\u0635\u0646\u0639\u0627\u064B \u0623\u0648 \u0645\u0634\u0631\u0648\u0639\u0627\u064B \u0633\u0643\u0646\u064A\u0627\u064B\u060C \u0646\u0648\u0641\u0631 \u0644\u0643\u0645 \u062A\u0634\u0643\u064A\u0644\u0629 \u0645\u0646\u0638\u0645\u0629 \u0636\u0645\u0646 \u0648\u0627\u062C\u0647\u0629 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629 \u0648\u0627\u0636\u062D\u0629.",
+    missionTitleFr: "Notre mission",
+    missionTitleAr: "\u0631\u0633\u0627\u0644\u062A\u0646\u0627",
+    missionBodyFr: "Simplifier l\u2019acc\xE8s \xE0 des fournitures industrielles et \xE9lectriques fiables au Maroc, gr\xE2ce \xE0 une information produit structur\xE9e, une \xE9coute technique attentive et des devis \xE9tablis avec transparence.",
+    missionBodyAr: "\u062A\u064A\u0633\u064A\u0631 \u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0648\u062B\u0648\u0642\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628 \u0645\u0646 \u062E\u0644\u0627\u0644 \u0645\u0648\u0627\u0635\u0641\u0627\u062A \u062A\u0642\u0646\u064A\u0629 \u062F\u0642\u064A\u0642\u0629 \u0648\u062E\u062F\u0645\u0629 \u0645\u0631\u0627\u0641\u0642\u0629 \u0633\u0631\u064A\u0639\u0629 \u0648\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0634\u0641\u0627\u0641\u0629.",
+    visionTitleFr: "Notre vision",
+    visionTitleAr: "\u0631\u0624\u064A\u062A\u0646\u0627",
+    visionBodyFr: "Devenir une r\xE9f\xE9rence de confiance pour l\u2019approvisionnement B2B et particulier en r\xE9unissant sous une m\xEAme enseigne l\u2019exigence des standards industriels de fixation et la modernit\xE9 des solutions \xE9lectriques et LED.",
+    visionBodyAr: "\u0623\u0646 \u0646\u0643\u0648\u0646 \u0627\u0644\u0645\u0631\u062C\u0639 \u0627\u0644\u0623\u0648\u0644 \u0644\u062B\u0642\u0629 \u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0639\u0628\u0631 \u0627\u0644\u062C\u0645\u0639 \u0628\u064A\u0646 \u0635\u0631\u0627\u0645\u0629 \u0645\u0639\u0627\u064A\u064A\u0631 \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u062D\u062F\u0627\u062B\u0629 \u062D\u0644\u0648\u0644 \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621 \u0648\u0625\u0636\u0627\u0621\u0629 LED."
+  },
+  {
+    id: "company_values",
+    contentKey: "company_values",
+    titleFr: "Nos valeurs",
+    titleAr: "\u0642\u064A\u0645\u0646\u0627",
+    items: [
+      {
+        id: "val-1",
+        titleFr: "Fiabilit\xE9 technique",
+        titleAr: "\u0627\u0644\u0645\u0648\u062B\u0648\u0642\u064A\u0629 \u0627\u0644\u0641\u0646\u064A\u0629",
+        descriptionFr: "Priorit\xE9 \xE0 la conformit\xE9 d\u2019usage et \xE0 la durabilit\xE9 des mat\xE9riaux propos\xE9s sur chaque poste.",
+        descriptionAr: "\u0627\u0644\u0627\u0647\u062A\u0645\u0627\u0645 \u0628\u062C\u0648\u062F\u0629 \u0627\u0644\u062E\u0627\u0645\u0627\u062A \u0648\u0645\u0644\u0627\u0621\u0645\u062A\u0647\u0627 \u0627\u0644\u0641\u0639\u0644\u064A\u0629 \u0644\u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u062A\u0631\u0643\u064A\u0628 \u0648\u0627\u0644\u0633\u0644\u0627\u0645\u0629."
+      },
+      {
+        id: "val-2",
+        titleFr: "Clart\xE9 & transparence",
+        titleAr: "\u0627\u0644\u0648\u0636\u0648\u062D \u0648\u0627\u0644\u0634\u0641\u0627\u0641\u064A\u0629",
+        descriptionFr: "Des fiches structur\xE9es et des offres chiffr\xE9es sur mesure sans promesses artificielles.",
+        descriptionAr: "\u0628\u0637\u0627\u0642\u0627\u062A \u0645\u0646\u062A\u062C\u0627\u062A \u0645\u0646\u0638\u0645\u0629 \u0648\u0639\u0631\u0648\u0636 \u0623\u0633\u0639\u0627\u0631 \u0645\u062E\u0635\u0635\u0629 \u062F\u0648\u0646 \u0645\u0628\u0627\u0644\u063A\u0629 \u0623\u0648 \u0648\u0639\u0648\u062F \u063A\u064A\u0631 \u062F\u0642\u064A\u0642\u0629."
+      },
+      {
+        id: "val-3",
+        titleFr: "R\xE9activit\xE9 commerciale",
+        titleAr: "\u0633\u0631\u0639\u0629 \u0627\u0644\u0627\u0633\u062A\u062C\u0627\u0628\u0629",
+        descriptionFr: "Traitement rapide des demandes de devis pour limiter les arr\xEAts sur vos chantiers.",
+        descriptionAr: "\u0645\u0639\u0627\u0644\u062C\u0629 \u0633\u0631\u064A\u0639\u0629 \u0644\u0637\u0644\u0628\u0627\u062A \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0644\u062F\u0639\u0645 \u0627\u0633\u062A\u0645\u0631\u0627\u0631\u064A\u0629 \u0623\u0639\u0645\u0627\u0644\u0643\u0645 \u0648\u0645\u0634\u0627\u0631\u064A\u0639\u0643\u0645."
+      },
+      {
+        id: "val-4",
+        titleFr: "Proximit\xE9 client",
+        titleAr: "\u062E\u062F\u0645\u0629 \u0645\u062A\u0645\u062D\u0648\u0631\u0629 \u062D\u0648\u0644 \u0627\u0644\u0639\u0645\u064A\u0644",
+        descriptionFr: "Un accompagnement humain adapt\xE9 aussi bien aux acheteurs industriels qu\u2019aux particuliers.",
+        descriptionAr: "\u0645\u0631\u0627\u0641\u0642\u0629 \u0639\u0645\u0644\u064A\u0629 \u062A\u0646\u0627\u0633\u0628 \u0641\u0631\u0642 \u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A \u0627\u0644\u0635\u0646\u0627\u0639\u064A\u0629 \u0648\u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0639\u0644\u0649 \u062D\u062F \u0633\u0648\u0627\u0621."
+      }
+    ]
+  },
+  {
+    id: "services",
+    contentKey: "services",
+    titleFr: "Nos engagements & services",
+    titleAr: "\u062E\u062F\u0645\u0627\u062A\u0646\u0627 \u0648\u0627\u0644\u062A\u0632\u0627\u0645\u0627\u062A\u0646\u0627",
+    bodyFr: "Chaque commande ou demande de devis fait l\u2019objet d\u2019une v\xE9rification attentive des r\xE9f\xE9rences, diam\xE8tres, calibres ou sections demand\xE9s afin de vous orienter vers des produits pleinement adapt\xE9s \xE0 votre installation.",
+    bodyAr: "\u064A\u062E\u0636\u0639 \u0643\u0644 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631 \u0623\u0648 \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0644\u0645\u0631\u0627\u062C\u0639\u0629 \u062F\u0642\u064A\u0642\u0629 \u0644\u0644\u0645\u0631\u0627\u062C\u0639 \u0648\u0627\u0644\u0623\u0628\u0639\u0627\u062F \u0648\u0627\u0644\u0642\u062F\u0631\u0627\u062A \u0627\u0644\u0645\u0637\u0644\u0648\u0628\u0629 \u0644\u0636\u0645\u0627\u0646 \u062A\u0648\u062C\u064A\u0647\u0643\u0645 \u0646\u062D\u0648 \u0627\u0644\u062D\u0644\u0648\u0644 \u0627\u0644\u0623\u0646\u0633\u0628 \u0644\u0645\u0634\u0627\u0631\u064A\u0639\u0643\u0645.",
+    items: [
+      {
+        id: "srv-1",
+        titleFr: "Qualit\xE9 des produits",
+        titleAr: "\u062C\u0648\u062F\u0629 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A",
+        descriptionFr: "S\xE9lection rigoureuse de fixations m\xE9caniques et composants \xE9lectriques adapt\xE9s aux exigences des chantiers et b\xE2timents.",
+        descriptionAr: "\u0627\u0646\u062A\u0642\u0627\u0621 \u062F\u0642\u064A\u0642 \u0644\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0643\u0648\u0646\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0628\u0645\u0627 \u064A\u0644\u0627\u0626\u0645 \u0645\u062A\u0637\u0644\u0628\u0627\u062A \u0627\u0644\u0623\u0648\u0631\u0627\u0634 \u0648\u0627\u0644\u0645\u0628\u0627\u0646\u064A."
+      },
+      {
+        id: "srv-2",
+        titleFr: "Large choix de r\xE9f\xE9rences",
+        titleAr: "\u062A\u0646\u0648\u0639 \u0643\u0628\u064A\u0631 \u0641\u064A \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A",
+        descriptionFr: "Des solutions compl\xE9mentaires r\xE9unies au m\xEAme endroit : boulonnerie, quincaillerie, c\xE2blage, protection et \xE9clairage LED.",
+        descriptionAr: "\u062D\u0644\u0648\u0644 \u0645\u062A\u0643\u0627\u0645\u0644\u0629 \u0641\u064A \u0645\u0643\u0627\u0646 \u0648\u0627\u062D\u062F: \u0627\u0644\u0628\u0631\u0627\u063A\u064A\u060C \u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A\u060C \u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A\u060C \u0627\u0644\u0642\u0648\u0627\u0637\u0639\u060C \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0648\u0625\u0636\u0627\u0621\u0629 LED."
+      },
+      {
+        id: "srv-3",
+        titleFr: "Prix comp\xE9titifs",
+        titleAr: "\u0623\u0633\u0639\u0627\u0631 \u062A\u0646\u0627\u0641\u0633\u064A\u0629",
+        descriptionFr: "Offres \xE9tudi\xE9es sur devis pour les entreprises du b\xE2timent, industriels, \xE9lectriciens et particuliers.",
+        descriptionAr: "\u0639\u0631\u0648\u0636 \u0645\u062F\u0631\u0648\u0633\u0629 \u062D\u0633\u0628 \u0627\u0644\u0637\u0644\u0628 \u0644\u0634\u0631\u0643\u0627\u062A \u0627\u0644\u0628\u0646\u0627\u0621 \u0648\u0627\u0644\u0645\u0635\u0627\u0646\u0639 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F."
+      },
+      {
+        id: "srv-4",
+        titleFr: "Service client professionnel",
+        titleAr: "\u062E\u062F\u0645\u0629 \u0639\u0645\u0644\u0627\u0621 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629",
+        descriptionFr: "Conseil r\xE9actif par t\xE9l\xE9phone, formulaire ou WhatsApp pour identifier la r\xE9f\xE9rence exacte adapt\xE9e \xE0 votre besoin.",
+        descriptionAr: "\u062A\u0648\u062C\u064A\u0647 \u062A\u0642\u0646\u064A \u0633\u0631\u064A\u0639 \u0639\u0628\u0631 \u0627\u0644\u0647\u0627\u062A\u0641 \u0623\u0648 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628 \u0644\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0645\u0631\u062C\u0639 \u0627\u0644\u0645\u0646\u0627\u0633\u0628 \u0628\u062F\u0642\u0629."
+      }
+    ]
+  },
+  {
+    id: "contact_page",
+    contentKey: "contact_page",
+    titleFr: "Contactez notre \xE9quipe",
+    titleAr: "\u0627\u062A\u0635\u0644\u0648\u0627 \u0628\u0641\u0631\u064A\u0642\u0646\u0627",
+    subtitleFr: "Une question sur une r\xE9f\xE9rence, un besoin en volume ou une demande de devis ? Remplissez le formulaire ci-dessous ou utilisez nos coordonn\xE9es directes.",
+    subtitleAr: "\u0647\u0644 \u0644\u062F\u064A\u0643\u0645 \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u062D\u0648\u0644 \u0645\u0631\u062C\u0639 \u0645\u0639\u064A\u0646 \u0623\u0648 \u062D\u0627\u062C\u0629 \u0644\u0643\u0645\u064A\u0627\u062A \u0645\u0647\u0646\u064A\u0629 \u0623\u0648 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631\u061F \u0639\u0628\u0626\u0648\u0627 \u0627\u0644\u0646\u0645\u0648\u0630\u062C \u0623\u062F\u0646\u0627\u0647 \u0623\u0648 \u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627 \u0645\u0628\u0627\u0634\u0631\u0629."
+  },
+  {
+    id: "footer_nav",
+    contentKey: "footer_nav",
+    titleFr: "Site vitrine et catalogue B2B/B2C configurable.",
+    titleAr: "\u0645\u0648\u0642\u0639 \u0634\u0631\u0643\u0629 \u0648\u0643\u062A\u0627\u0644\u0648\u062C \u0645\u0646\u062A\u062C\u0627\u062A \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u062E\u0635\u064A\u0635.",
+    bodyFr: "Tous droits r\xE9serv\xE9s.",
+    bodyAr: "\u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629.",
+    items: [
+      { id: "home", titleFr: "Accueil", titleAr: "\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629", descriptionFr: "/", descriptionAr: "/" },
+      { id: "about", titleFr: "\xC0 propos", titleAr: "\u0645\u0646 \u0646\u062D\u0646", descriptionFr: "/about", descriptionAr: "/about" },
+      { id: "products", titleFr: "Produits", titleAr: "\u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A", descriptionFr: "/products", descriptionAr: "/products" },
+      { id: "categories", titleFr: "Cat\xE9gories", titleAr: "\u0627\u0644\u0641\u0626\u0627\u062A", descriptionFr: "/categories", descriptionAr: "/categories" },
+      { id: "brands", titleFr: "Marques", titleAr: "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629", descriptionFr: "/brands", descriptionAr: "/brands" },
+      { id: "contact", titleFr: "Contact", titleAr: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627", descriptionFr: "/contact", descriptionAr: "/contact" }
+    ]
+  }
+];
+var SEED_COMPANY_SETTINGS = {
+  id: "main",
+  companyNameFr: "STE SAM RISE",
+  companyNameAr: "\u0634\u0631\u0643\u0629 STE SAM RISE",
+  logoUrl: DEFAULT_LOGO_URL,
+  shortDescriptorFr: "Distribution industrielle de boulonnerie, visserie, quincaillerie et mat\xE9riel \xE9lectrique au Maroc.",
+  shortDescriptorAr: "\u062A\u0648\u0632\u064A\u0639 \u0627\u062D\u062A\u0631\u0627\u0641\u064A \u0644\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u062E\u0631\u062F\u0648\u0627\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
+  phone: "+212 6 61 85 59 18",
+  whatsapp: "212661855918",
+  email: "contact@stesamgold.example",
+  addressFr: "Marrakech, Maroc",
+  addressAr: "\u0645\u0631\u0627\u0643\u0634\u060C \u0627\u0644\u0645\u063A\u0631\u0628",
+  cityFr: "Marrakech",
+  cityAr: "\u0645\u0631\u0627\u0643\u0634",
+  countryFr: "Maroc",
+  countryAr: "\u0627\u0644\u0645\u063A\u0631\u0628",
+  googleMapsUrl: "https://maps.google.com/?q=33.5731,-7.5898",
+  mapLat: "33.5731\xB0 N",
+  mapLng: "7.5898\xB0 W",
+  facebookUrl: "",
+  instagramUrl: "",
+  linkedinUrl: "",
+  businessHoursFr: "Lundi \u2013 Vendredi : 08h30 \u2013 18h00 \xB7 Samedi : 08h30 \u2013 13h00",
+  businessHoursAr: "\u0627\u0644\u0625\u062B\u0646\u064A\u0646 \u2013 \u0627\u0644\u062C\u0645\u0639\u0629: 08:30 \u2013 18:00 \xB7 \u0627\u0644\u0633\u0628\u062A: 08:30 \u2013 13:00",
+  currency: "MAD",
+  defaultLanguage: "fr",
+  showPrices: true,
+  enableQuoteCart: true,
+  maintenanceMode: false
+};
+var SEED_SEO_SETTINGS = [
+  {
+    id: "home",
+    pageKey: "home",
+    titleFr: "STE SAM RISE \u2013 Boulonnerie, Visserie & Mat\xE9riel \xC9lectrique Maroc",
+    titleAr: "\u0634\u0631\u0643\u0629 STE SAM RISE \u2013 \u0628\u064A\u0639 \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628",
+    descriptionFr: "Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et mat\xE9riel \xE9lectrique domestique au Maroc. Demandez votre devis.",
+    descriptionAr: "\u0645\u0648\u0631\u062F \u0645\u0647\u0646\u064A \u0644\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0627\u0644\u0645\u0646\u0632\u0644\u064A\u0629 \u0648\u0627\u0644\u0635\u0646\u0627\u0639\u064A\u0629 \u0648\u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A \u0648\u0625\u0636\u0627\u0621\u0629 LED \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
+    ogTitleFr: "STE SAM RISE \u2013 Distribution Industrielle & \xC9lectrique Maroc",
+    ogTitleAr: "\u0634\u0631\u0643\u0629 STE SAM RISE \u2013 \u0627\u0644\u062A\u0648\u0632\u064A\u0639 \u0627\u0644\u0635\u0646\u0627\u0639\u064A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628",
+    ogDescriptionFr: "Boulonnerie, visserie, quincaillerie, mat\xE9riel \xE9lectrique et \xE9clairage LED.",
+    ogDescriptionAr: "\u0628\u0631\u0627\u063A\u064A\u060C \u062E\u0631\u062F\u0648\u0627\u062A\u060C \u0645\u0639\u062F\u0627\u062A \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0648\u0625\u0636\u0627\u0621\u0629 LED \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
+    ogImage: HERO_IMAGE
+  },
+  {
+    id: "about",
+    pageKey: "about",
+    titleFr: "\xC0 propos \u2013 STE SAM RISE | Quincaillerie & \xC9lectricit\xE9 Maroc",
+    titleAr: "\u0645\u0646 \u0646\u062D\u0646 \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE | \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u0628\u0646\u0627\u0621 \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621",
+    descriptionFr: "D\xE9couvrez notre entreprise, notre mission, nos valeurs et notre engagement envers les professionnels et particuliers au Maroc.",
+    descriptionAr: "\u062A\u0639\u0631\u0641\u0648\u0627 \u0639\u0644\u0649 \u0631\u0633\u0627\u0644\u062A\u0646\u0627 \u0648\u0631\u0624\u064A\u062A\u0646\u0627 \u0648\u0642\u064A\u0645\u0646\u0627 \u0648\u0627\u0644\u062A\u0632\u0627\u0645\u0646\u0627 \u062A\u062C\u0627\u0647 \u0627\u0644\u0645\u0647\u0646\u064A\u064A\u0646 \u0648\u0627\u0644\u0623\u0641\u0631\u0627\u062F \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628.",
+    ogTitleFr: "\xC0 propos de STE SAM RISE",
+    ogTitleAr: "\u0645\u0646 \u0646\u062D\u0646 \u2014 \u0634\u0631\u0643\u0629 STE SAM RISE",
+    ogDescriptionFr: "Distributeur industriel et \xE9lectrique au Maroc.",
+    ogDescriptionAr: "\u0645\u0648\u0632\u0639 \u0645\u0639\u062A\u0645\u062F \u0644\u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0628\u0627\u0644\u0645\u063A\u0631\u0628.",
+    ogImage: ABOUT_WAREHOUSE_IMAGE
+  },
+  {
+    id: "products",
+    pageKey: "products",
+    titleFr: "Catalogue Produits \u2013 STE SAM RISE | Boulonnerie & \xC9lectricit\xE9",
+    titleAr: "\u0643\u062A\u0627\u0644\u0648\u062C \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE | \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629",
+    descriptionFr: "Parcourez notre catalogue de boulons, vis, \xE9crous, rondelles, c\xE2bles, disjoncteurs, prises et \xE9clairage LED au Maroc.",
+    descriptionAr: "\u062A\u0635\u0641\u062D\u0648\u0627 \u0643\u062A\u0627\u0644\u0648\u062C \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0633\u0627\u0645\u064A\u0631 \u0648\u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A \u0648\u0627\u0644\u0642\u0648\u0627\u0637\u0639 \u0648\u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0648\u0625\u0636\u0627\u0621\u0629 LED \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628 \u0648\u0627\u0637\u0644\u0628\u0648\u0627 \u0639\u0631\u0636 \u0633\u0639\u0631.",
+    ogTitleFr: "Catalogue Produits STE SAM RISE",
+    ogTitleAr: "\u0643\u062A\u0627\u0644\u0648\u062C \u0645\u0646\u062A\u062C\u0627\u062A STE SAM RISE",
+    ogDescriptionFr: "Catalogue complet avec prix en MAD et demande de devis en ligne.",
+    ogDescriptionAr: "\u0643\u062A\u0627\u0644\u0648\u062C \u0645\u062A\u0643\u0627\u0645\u0644 \u0628\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0628\u0627\u0644\u062F\u0631\u0647\u0645 \u0627\u0644\u0645\u063A\u0631\u0628\u064A \u0648\u0637\u0644\u0628 \u0639\u0631\u0648\u0636 \u0627\u0644\u0623\u0633\u0639\u0627\u0631.",
+    ogImage: IMG_PENDANT_LAMP
+  },
+  {
+    id: "categories",
+    pageKey: "categories",
+    titleFr: "Cat\xE9gories \u2013 STE SAM RISE | Fixations & \xC9quipement \xC9lectrique",
+    titleAr: "\u0641\u0626\u0627\u062A \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE | \u0623\u062F\u0648\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A \u0648\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621",
+    descriptionFr: "Toutes nos gammes : boulonnerie, visserie, \xE9crous, rondelles, fixations, c\xE2bles, interrupteurs, disjoncteurs et LED.",
+    descriptionAr: "\u062C\u0645\u064A\u0639 \u0627\u0644\u0641\u0626\u0627\u062A: \u0627\u0644\u0628\u0631\u0627\u063A\u064A\u060C \u0627\u0644\u0635\u0648\u0627\u0645\u064A\u0644\u060C \u0627\u0644\u062D\u0644\u0642\u0627\u062A\u060C \u0645\u0633\u062A\u0644\u0632\u0645\u0627\u062A \u0627\u0644\u062A\u062B\u0628\u064A\u062A\u060C \u0627\u0644\u0643\u0627\u0628\u0644\u0627\u062A\u060C \u0627\u0644\u0642\u0648\u0627\u0637\u0639\u060C \u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0648\u0625\u0636\u0627\u0621\u0629 LED.",
+    ogTitleFr: "Cat\xE9gories STE SAM RISE",
+    ogTitleAr: "\u0641\u0626\u0627\u062A STE SAM RISE",
+    ogDescriptionFr: "Explorez nos familles de produits techniques.",
+    ogDescriptionAr: "\u0627\u0643\u062A\u0634\u0641\u0648\u0627 \u062C\u0645\u064A\u0639 \u0641\u0626\u0627\u062A \u0645\u0646\u062A\u062C\u0627\u062A\u0646\u0627 \u0627\u0644\u062A\u0642\u0646\u064A\u0629.",
+    ogImage: IMG_CABLES_BREAKERS
+  },
+  {
+    id: "brands",
+    pageKey: "brands",
+    titleFr: "Marques Partenaires \u2013 STE SAM RISE Maroc",
+    titleAr: "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629 \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u2013 \u0634\u0631\u0643\u0629 STE SAM RISE",
+    descriptionFr: "D\xE9couvrez nos espaces partenaires d\xE9di\xE9s aux fabricants de fixations industrielles et mat\xE9riel \xE9lectrique.",
+    descriptionAr: "\u0645\u0633\u0627\u062D\u0629 \u0645\u062E\u0635\u0635\u0629 \u0644\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629 \u0627\u0644\u0634\u0631\u064A\u0643\u0629 \u0641\u064A \u0645\u062C\u0627\u0644 \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629.",
+    ogTitleFr: "Marques & Partenaires STE SAM RISE",
+    ogTitleAr: "\u0627\u0644\u0639\u0644\u0627\u0645\u0627\u062A \u0627\u0644\u062A\u062C\u0627\u0631\u064A\u0629 STE SAM RISE",
+    ogDescriptionFr: "R\xE9seau de fabricants et partenaires industriels.",
+    ogDescriptionAr: "\u0634\u0628\u0643\u0629 \u0627\u0644\u0645\u0648\u0631\u062F\u064A\u0646 \u0648\u0627\u0644\u0634\u0631\u0643\u0627\u0621 \u0627\u0644\u0635\u0646\u0627\u0639\u064A\u064A\u0646.",
+    ogImage: DEFAULT_LOGO_URL
+  },
+  {
+    id: "contact",
+    pageKey: "contact",
+    titleFr: "Contact & Devis \u2013 STE SAM RISE Maroc",
+    titleAr: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627 \u2013 \u0637\u0644\u0628 \u0639\u0631\u0636 \u0633\u0639\u0631 \u0641\u064A \u0627\u0644\u0645\u063A\u0631\u0628 | \u0634\u0631\u0643\u0629 STE SAM RISE",
+    descriptionFr: "Contactez notre \xE9quipe commerciale par formulaire, t\xE9l\xE9phone ou WhatsApp pour tout devis en boulonnerie et mat\xE9riel \xE9lectrique.",
+    descriptionAr: "\u062A\u0648\u0627\u0635\u0644\u0648\u0627 \u0645\u0639\u0646\u0627 \u0639\u0628\u0631 \u0627\u0644\u0647\u0627\u062A\u0641 \u0623\u0648 \u0648\u0627\u062A\u0633\u0627\u0628 \u0623\u0648 \u0646\u0645\u0648\u0630\u062C \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0644\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0639\u0631\u0636 \u0633\u0639\u0631 \u0641\u064A \u0627\u0644\u0628\u0631\u0627\u063A\u064A \u0648\u0627\u0644\u0645\u0639\u062F\u0627\u062A \u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629.",
+    ogTitleFr: "Contact STE SAM RISE",
+    ogTitleAr: "\u062A\u0648\u0627\u0635\u0644 \u0645\u0639 \u0634\u0631\u0643\u0629 STE SAM RISE",
+    ogDescriptionFr: "Service commercial et technique au Maroc.",
+    ogDescriptionAr: "\u062E\u062F\u0645\u0629 \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A \u0648\u0627\u0644\u0627\u0633\u062A\u0634\u0627\u0631\u0627\u062A \u0627\u0644\u062A\u0642\u0646\u064A\u0629 \u0628\u0627\u0644\u0645\u063A\u0631\u0628.",
+    ogImage: DEFAULT_LOGO_URL
+  }
+];
+var SEED_MEDIA_ASSETS = [
+  {
+    id: "media-logo",
+    url: DEFAULT_LOGO_URL,
+    fileName: "Navy_Gold_Industrial_Power_Logo.png",
+    folder: "general",
+    mimeType: "image/png",
+    sizeBytes: 128e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-hero",
+    url: HERO_IMAGE,
+    fileName: "hero_industrial_supplies.jpg",
+    folder: "homepage",
+    mimeType: "image/jpeg",
+    sizeBytes: 245e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-about",
+    url: ABOUT_WAREHOUSE_IMAGE,
+    fileName: "about_industrial_warehouse.jpg",
+    folder: "homepage",
+    mimeType: "image/jpeg",
+    sizeBytes: 215e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-pendant",
+    url: IMG_PENDANT_LAMP,
+    fileName: "product_modern_pendant_lamp.jpg",
+    folder: "products",
+    mimeType: "image/jpeg",
+    sizeBytes: 184e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-wall-lamp",
+    url: IMG_WALL_LAMP,
+    fileName: "product_modern_wall_lamp.jpg",
+    folder: "products",
+    mimeType: "image/jpeg",
+    sizeBytes: 172e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-table-lamp",
+    url: IMG_TABLE_LAMP,
+    fileName: "product_modern_table_lamp.jpg",
+    folder: "products",
+    mimeType: "image/jpeg",
+    sizeBytes: 169e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-cables",
+    url: IMG_CABLES_BREAKERS,
+    fileName: "cat_electrical_cables_breakers.jpg",
+    folder: "categories",
+    mimeType: "image/jpeg",
+    sizeBytes: 196e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-switches",
+    url: IMG_SWITCHES_LED,
+    fileName: "cat_switches_led_lighting.jpg",
+    folder: "categories",
+    mimeType: "image/jpeg",
+    sizeBytes: 188e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-bolts",
+    url: IMG_BOLTS_SCREWS,
+    fileName: "cat_bolts_screws_nuts.jpg",
+    folder: "categories",
+    mimeType: "image/jpeg",
+    sizeBytes: 204e3,
+    uploadedBy: "system"
+  },
+  {
+    id: "media-anchors",
+    url: IMG_ANCHORS_HW,
+    fileName: "cat_anchors_hardware.jpg",
+    folder: "categories",
+    mimeType: "image/jpeg",
+    sizeBytes: 192e3,
+    uploadedBy: "system"
+  }
+];
 
 // src/server/database.ts
 var DATA_DIR = path.resolve(process.cwd(), "data");
 var DB_FILE = path.join(DATA_DIR, "samgold-db.json");
 function cloneSeed() {
   return {
-    version: 1,
+    version: 2,
     adminCredentialHash: null,
-    categories: JSON.parse(JSON.stringify(CATEGORIES)),
-    brands: JSON.parse(JSON.stringify(PARTNER_BRANDS)),
-    products: JSON.parse(JSON.stringify(PRODUCTS)),
+    categories: JSON.parse(JSON.stringify(SEED_CATEGORIES)),
+    brands: JSON.parse(JSON.stringify(SEED_BRANDS)),
+    products: JSON.parse(JSON.stringify(SEED_PRODUCTS)),
     inquiries: [],
-    quotes: []
+    quotes: [],
+    homepageSections: JSON.parse(JSON.stringify(SEED_HOMEPAGE_SECTIONS)),
+    websiteContent: JSON.parse(JSON.stringify(SEED_WEBSITE_CONTENT)),
+    companySettings: JSON.parse(JSON.stringify(SEED_COMPANY_SETTINGS)),
+    seoSettings: JSON.parse(JSON.stringify(SEED_SEO_SETTINGS)),
+    mediaLibrary: JSON.parse(JSON.stringify(SEED_MEDIA_ASSETS)),
+    adminProfiles: [],
+    adminInvites: []
   };
 }
 var ServerDatabase = class {
@@ -9875,35 +10303,128 @@ var ServerDatabase = class {
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )
     `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS homepage_sections (
+        id TEXT PRIMARY KEY,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        data JSONB NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS website_content (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS company_settings (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS seo_settings (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS media_library (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS admin_profiles (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL
+      )
+    `;
+    await sql`
+      CREATE TABLE IF NOT EXISTS admin_invites (
+        id TEXT PRIMARY KEY,
+        data JSONB NOT NULL
+      )
+    `;
     const existingCats = await sql`SELECT COUNT(*)::int AS count FROM categories`;
     if ((existingCats[0]?.count ?? 0) === 0) {
-      for (let i = 0; i < CATEGORIES.length; i++) {
-        const cat = CATEGORIES[i];
+      for (let i = 0; i < SEED_CATEGORIES.length; i++) {
+        const cat = SEED_CATEGORIES[i];
         await sql`
           INSERT INTO categories (id, sort_order, data)
-          VALUES (${cat.id}, ${i}, ${JSON.stringify(cat)}::jsonb)
+          VALUES (${cat.id}, ${cat.displayOrder ?? i}, ${JSON.stringify(cat)}::jsonb)
           ON CONFLICT (id) DO NOTHING
         `;
       }
     }
     const existingBrands = await sql`SELECT COUNT(*)::int AS count FROM brands`;
     if ((existingBrands[0]?.count ?? 0) === 0) {
-      for (let i = 0; i < PARTNER_BRANDS.length; i++) {
-        const brand = PARTNER_BRANDS[i];
+      for (let i = 0; i < SEED_BRANDS.length; i++) {
+        const brand = SEED_BRANDS[i];
         await sql`
           INSERT INTO brands (id, sort_order, data)
-          VALUES (${brand.id}, ${i}, ${JSON.stringify(brand)}::jsonb)
+          VALUES (${brand.id}, ${brand.displayOrder ?? i}, ${JSON.stringify(brand)}::jsonb)
           ON CONFLICT (id) DO NOTHING
         `;
       }
     }
     const existingProducts = await sql`SELECT COUNT(*)::int AS count FROM products`;
     if ((existingProducts[0]?.count ?? 0) === 0) {
-      for (let i = 0; i < PRODUCTS.length; i++) {
-        const product = PRODUCTS[i];
+      for (let i = 0; i < SEED_PRODUCTS.length; i++) {
+        const product = SEED_PRODUCTS[i];
         await sql`
           INSERT INTO products (id, slug, sort_order, data)
           VALUES (${product.id}, ${product.slug}, ${i}, ${JSON.stringify(product)}::jsonb)
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+    const existingHome = await sql`SELECT COUNT(*)::int AS count FROM homepage_sections`;
+    if ((existingHome[0]?.count ?? 0) === 0) {
+      for (let i = 0; i < SEED_HOMEPAGE_SECTIONS.length; i++) {
+        const sec = SEED_HOMEPAGE_SECTIONS[i];
+        await sql`
+          INSERT INTO homepage_sections (id, sort_order, data)
+          VALUES (${sec.id}, ${sec.displayOrder ?? i}, ${JSON.stringify(sec)}::jsonb)
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+    const existingContent = await sql`SELECT COUNT(*)::int AS count FROM website_content`;
+    if ((existingContent[0]?.count ?? 0) === 0) {
+      for (const item of SEED_WEBSITE_CONTENT) {
+        await sql`
+          INSERT INTO website_content (id, data)
+          VALUES (${item.id}, ${JSON.stringify(item)}::jsonb)
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+    const existingSettings = await sql`SELECT COUNT(*)::int AS count FROM company_settings`;
+    if ((existingSettings[0]?.count ?? 0) === 0) {
+      await sql`
+        INSERT INTO company_settings (id, data)
+        VALUES ('main', ${JSON.stringify(SEED_COMPANY_SETTINGS)}::jsonb)
+        ON CONFLICT (id) DO NOTHING
+      `;
+    }
+    const existingSeo = await sql`SELECT COUNT(*)::int AS count FROM seo_settings`;
+    if ((existingSeo[0]?.count ?? 0) === 0) {
+      for (const seo of SEED_SEO_SETTINGS) {
+        await sql`
+          INSERT INTO seo_settings (id, data)
+          VALUES (${seo.id}, ${JSON.stringify(seo)}::jsonb)
+          ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    }
+    const existingMediaLib = await sql`SELECT COUNT(*)::int AS count FROM media_library`;
+    if ((existingMediaLib[0]?.count ?? 0) === 0) {
+      for (const asset of SEED_MEDIA_ASSETS) {
+        await sql`
+          INSERT INTO media_library (id, data)
+          VALUES (${asset.id}, ${JSON.stringify(asset)}::jsonb)
           ON CONFLICT (id) DO NOTHING
         `;
       }
@@ -9919,14 +10440,26 @@ var ServerDatabase = class {
         const raw = fs.readFileSync(DB_FILE, "utf8");
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.products) && Array.isArray(parsed.brands)) {
+          const seed = cloneSeed();
+          const mergedBrands = parsed.brands.length < seed.brands.length ? [
+            ...parsed.brands,
+            ...seed.brands.filter((sb) => !parsed.brands.some((b) => b.id === sb.id))
+          ] : parsed.brands;
           this.localState = {
-            version: parsed.version ?? 1,
+            version: 2,
             adminCredentialHash: typeof parsed.adminCredentialHash === "string" ? parsed.adminCredentialHash : null,
             categories: parsed.categories,
-            brands: parsed.brands,
+            brands: mergedBrands,
             products: parsed.products,
             inquiries: Array.isArray(parsed.inquiries) ? parsed.inquiries : [],
-            quotes: Array.isArray(parsed.quotes) ? parsed.quotes : []
+            quotes: Array.isArray(parsed.quotes) ? parsed.quotes : [],
+            homepageSections: Array.isArray(parsed.homepageSections) ? parsed.homepageSections : seed.homepageSections,
+            websiteContent: Array.isArray(parsed.websiteContent) ? parsed.websiteContent : seed.websiteContent,
+            companySettings: parsed.companySettings || seed.companySettings,
+            seoSettings: Array.isArray(parsed.seoSettings) ? parsed.seoSettings : seed.seoSettings,
+            mediaLibrary: Array.isArray(parsed.mediaLibrary) ? parsed.mediaLibrary : seed.mediaLibrary,
+            adminProfiles: Array.isArray(parsed.adminProfiles) ? parsed.adminProfiles : [],
+            adminInvites: Array.isArray(parsed.adminInvites) ? parsed.adminInvites : []
           };
           return this.localState;
         }
@@ -9975,22 +10508,111 @@ var ServerDatabase = class {
     state.adminCredentialHash = hash;
     this.persistLocal(state);
   }
+  // --- Categories ---
   async listCategories() {
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       const rows = await this.sql`SELECT data FROM categories ORDER BY sort_order ASC, id ASC`;
       return rows.map((r) => r.data);
     }
-    return this.getLocalState().categories;
+    return [...this.getLocalState().categories].sort(
+      (a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+    );
   }
+  async saveCategory(category) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const record = {
+      ...category,
+      createdAt: category.createdAt || now,
+      updatedAt: now
+    };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO categories (id, sort_order, data)
+        VALUES (${record.id}, ${record.displayOrder ?? 0}, ${JSON.stringify(record)}::jsonb)
+        ON CONFLICT (id) DO UPDATE
+          SET sort_order = EXCLUDED.sort_order,
+              data = EXCLUDED.data
+      `;
+      return record;
+    }
+    const state = this.getLocalState();
+    const idx = state.categories.findIndex((c) => c.id === record.id);
+    if (idx >= 0) {
+      state.categories[idx] = record;
+    } else {
+      state.categories.push(record);
+    }
+    this.persistLocal(state);
+    return record;
+  }
+  async deleteCategory(id) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`DELETE FROM categories WHERE id = ${id} RETURNING id`;
+      return rows.length > 0;
+    }
+    const state = this.getLocalState();
+    const before = state.categories.length;
+    state.categories = state.categories.filter((c) => c.id !== id);
+    if (state.categories.length === before) return false;
+    this.persistLocal(state);
+    return true;
+  }
+  // --- Brands ---
   async listBrands() {
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       const rows = await this.sql`SELECT data FROM brands ORDER BY sort_order ASC, id ASC`;
       return rows.map((r) => r.data);
     }
-    return this.getLocalState().brands;
+    return [...this.getLocalState().brands].sort(
+      (a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+    );
   }
+  async saveBrand(brand) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const record = {
+      ...brand,
+      createdAt: brand.createdAt || now,
+      updatedAt: now
+    };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO brands (id, sort_order, data)
+        VALUES (${record.id}, ${record.displayOrder ?? 0}, ${JSON.stringify(record)}::jsonb)
+        ON CONFLICT (id) DO UPDATE
+          SET sort_order = EXCLUDED.sort_order,
+              data = EXCLUDED.data
+      `;
+      return record;
+    }
+    const state = this.getLocalState();
+    const idx = state.brands.findIndex((b) => b.id === record.id);
+    if (idx >= 0) {
+      state.brands[idx] = record;
+    } else {
+      state.brands.push(record);
+    }
+    this.persistLocal(state);
+    return record;
+  }
+  async deleteBrand(id) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`DELETE FROM brands WHERE id = ${id} RETURNING id`;
+      return rows.length > 0;
+    }
+    const state = this.getLocalState();
+    const before = state.brands.length;
+    state.brands = state.brands.filter((b) => b.id !== id);
+    if (state.brands.length === before) return false;
+    this.persistLocal(state);
+    return true;
+  }
+  // --- Products ---
   async listProducts(filters) {
     let result;
     if (this.databaseUrl) {
@@ -10001,6 +10623,9 @@ var ServerDatabase = class {
       result = rows.map((r) => r.data);
     } else {
       result = [...this.getLocalState().products];
+    }
+    if (filters?.publishedOnly) {
+      result = result.filter((p) => p.published);
     }
     if (filters?.category && filters.category !== "all") {
       result = result.filter((p) => p.categoryId === filters.category);
@@ -10041,10 +10666,13 @@ var ServerDatabase = class {
     const id = `prod-${crypto.randomBytes(4).toString("hex")}`;
     const existing = await this.listProducts({ category: input.categoryId });
     const sameCategory = existing.slice(0, 3).map((p) => p.id);
+    const now = (/* @__PURE__ */ new Date()).toISOString();
     const created = {
       ...input,
       id,
-      relatedIds: sameCategory
+      relatedIds: sameCategory,
+      createdAt: input.createdAt || now,
+      updatedAt: now
     };
     if (this.databaseUrl) {
       await this.ensureNeonReady();
@@ -10059,7 +10687,36 @@ var ServerDatabase = class {
     this.persistLocal(state);
     return created;
   }
+  async saveProduct(product) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const record = {
+      ...product,
+      createdAt: product.createdAt || now,
+      updatedAt: now
+    };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO products (id, slug, sort_order, data)
+        VALUES (${record.id}, ${record.slug}, -1, ${JSON.stringify(record)}::jsonb)
+        ON CONFLICT (id) DO UPDATE
+          SET slug = EXCLUDED.slug,
+              data = EXCLUDED.data
+      `;
+      return record;
+    }
+    const state = this.getLocalState();
+    const idx = state.products.findIndex((p) => p.id === record.id);
+    if (idx >= 0) {
+      state.products[idx] = record;
+    } else {
+      state.products.unshift(record);
+    }
+    this.persistLocal(state);
+    return record;
+  }
   async updateProduct(id, patch) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       const current2 = await this.getProductById(id);
@@ -10067,12 +10724,15 @@ var ServerDatabase = class {
       const updated2 = {
         ...current2,
         ...patch,
+        id: current2.id,
         name: patch.name ? { ...current2.name, ...patch.name } : current2.name,
         shortDescription: patch.shortDescription ? { ...current2.shortDescription, ...patch.shortDescription } : current2.shortDescription,
-        priceUnit: patch.priceUnit ? { ...current2.priceUnit, ...patch.priceUnit } : current2.priceUnit
+        detailedDescription: patch.detailedDescription ? { ...current2.detailedDescription, ...patch.detailedDescription } : current2.detailedDescription,
+        priceUnit: patch.priceUnit ? { ...current2.priceUnit, ...patch.priceUnit } : current2.priceUnit,
+        updatedAt: now
       };
       await this.sql`
-        UPDATE products SET data = ${JSON.stringify(updated2)}::jsonb WHERE id = ${id}
+        UPDATE products SET slug = ${updated2.slug}, data = ${JSON.stringify(updated2)}::jsonb WHERE id = ${id}
       `;
       return updated2;
     }
@@ -10083,9 +10743,12 @@ var ServerDatabase = class {
     const updated = {
       ...current,
       ...patch,
+      id: current.id,
       name: patch.name ? { ...current.name, ...patch.name } : current.name,
       shortDescription: patch.shortDescription ? { ...current.shortDescription, ...patch.shortDescription } : current.shortDescription,
-      priceUnit: patch.priceUnit ? { ...current.priceUnit, ...patch.priceUnit } : current.priceUnit
+      detailedDescription: patch.detailedDescription ? { ...current.detailedDescription, ...patch.detailedDescription } : current.detailedDescription,
+      priceUnit: patch.priceUnit ? { ...current.priceUnit, ...patch.priceUnit } : current.priceUnit,
+      updatedAt: now
     };
     state.products[index] = updated;
     this.persistLocal(state);
@@ -10104,11 +10767,16 @@ var ServerDatabase = class {
     this.persistLocal(state);
     return true;
   }
+  // --- Inquiries ---
   async saveInquiry(payload) {
+    const ticketId = `INQ-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+    const now = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
       ...payload,
-      ticketId: `INQ-${crypto.randomBytes(3).toString("hex").toUpperCase()}`,
-      createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+      id: ticketId,
+      ticketId,
+      createdAt: now,
+      updatedAt: now,
       type: "inquiry",
       status: "new"
     };
@@ -10139,6 +10807,7 @@ var ServerDatabase = class {
     return this.getLocalState().inquiries;
   }
   async updateInquiryStatus(ticketId, status) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       const rows = await this.sql`
@@ -10146,35 +10815,68 @@ var ServerDatabase = class {
       `;
       const current = rows[0]?.data;
       if (!current) return null;
-      const updated = { ...current, status };
+      const updated = { ...current, status, updatedAt: now };
       await this.sql`
         UPDATE inquiries SET data = ${JSON.stringify(updated)}::jsonb WHERE ticket_id = ${ticketId}
       `;
       return updated;
     }
     const state = this.getLocalState();
-    const target = state.inquiries.find((i) => i.ticketId === ticketId);
+    const target = state.inquiries.find((i) => i.ticketId === ticketId || i.id === ticketId);
     if (!target) return null;
     target.status = status;
+    target.updatedAt = now;
     this.persistLocal(state);
     return target;
   }
+  async deleteInquiry(ticketId) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`DELETE FROM inquiries WHERE ticket_id = ${ticketId} RETURNING ticket_id`;
+      return rows.length > 0;
+    }
+    const state = this.getLocalState();
+    const before = state.inquiries.length;
+    state.inquiries = state.inquiries.filter((i) => i.ticketId !== ticketId && i.id !== ticketId);
+    if (state.inquiries.length === before) return false;
+    this.persistLocal(state);
+    return true;
+  }
+  // --- Quotes ---
   async saveQuote(payload) {
     const products = await this.listProducts();
-    const estimatedTotalMad = payload.items.reduce((sum, item) => {
+    const detailedItems = payload.items.map((item, idx) => {
       const product = products.find((p) => p.id === item.productId) || products.find((p) => p.reference === item.reference);
       const hasDiscount = product && typeof product.discountPriceMad === "number" && product.discountPriceMad > 0 && product.discountPriceMad < product.priceMad;
       const unitPrice = product ? hasDiscount ? product.discountPriceMad : product.priceMad : 0;
-      return sum + Math.round(unitPrice * item.quantity * 100) / 100;
-    }, 0);
+      const lineTotal = Math.round(unitPrice * item.quantity * 100) / 100;
+      return {
+        id: `qi-${idx}-${crypto.randomBytes(3).toString("hex")}`,
+        quoteRequestId: "",
+        productId: item.productId,
+        reference: item.reference,
+        productNameFr: product?.name.fr || item.productNameFr || item.reference,
+        productNameAr: product?.name.ar || item.productNameAr || item.reference,
+        variant: item.variant || "Standard",
+        quantity: item.quantity,
+        unitPriceMad: unitPrice,
+        lineTotalMad: lineTotal
+      };
+    });
+    const estimatedTotalMad = detailedItems.reduce((sum, item) => sum + item.lineTotalMad, 0);
+    const ticketId = `DEV-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+    const now = (/* @__PURE__ */ new Date()).toISOString();
     const record = {
       ...payload,
-      ticketId: `DEV-${crypto.randomBytes(3).toString("hex").toUpperCase()}`,
-      createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+      id: ticketId,
+      ticketId,
+      createdAt: now,
+      updatedAt: now,
       type: "quote",
-      status: "pending",
+      status: "new",
       estimatedTotalMad: Number(estimatedTotalMad.toFixed(2)),
-      itemsCount: payload.items.length
+      itemsCount: detailedItems.length,
+      detailedItems: detailedItems.map((di) => ({ ...di, quoteRequestId: ticketId }))
     };
     if (this.databaseUrl) {
       await this.ensureNeonReady();
@@ -10202,7 +10904,8 @@ var ServerDatabase = class {
     }
     return this.getLocalState().quotes;
   }
-  async updateQuoteStatus(ticketId, status) {
+  async updateQuote(ticketId, patch) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
     if (this.databaseUrl) {
       await this.ensureNeonReady();
       const rows = await this.sql`
@@ -10210,19 +10913,271 @@ var ServerDatabase = class {
       `;
       const current = rows[0]?.data;
       if (!current) return null;
-      const updated = { ...current, status };
+      const updated = {
+        ...current,
+        ...patch.status ? { status: patch.status } : {},
+        ...patch.adminNotes !== void 0 ? { adminNotes: patch.adminNotes } : {},
+        updatedAt: now
+      };
       await this.sql`
         UPDATE quotes SET data = ${JSON.stringify(updated)}::jsonb WHERE ticket_id = ${ticketId}
       `;
       return updated;
     }
     const state = this.getLocalState();
-    const target = state.quotes.find((q) => q.ticketId === ticketId);
+    const target = state.quotes.find((q) => q.ticketId === ticketId || q.id === ticketId);
     if (!target) return null;
-    target.status = status;
+    if (patch.status) target.status = patch.status;
+    if (patch.adminNotes !== void 0) target.adminNotes = patch.adminNotes;
+    target.updatedAt = now;
     this.persistLocal(state);
     return target;
   }
+  async deleteQuote(ticketId) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`DELETE FROM quotes WHERE ticket_id = ${ticketId} RETURNING ticket_id`;
+      return rows.length > 0;
+    }
+    const state = this.getLocalState();
+    const before = state.quotes.length;
+    state.quotes = state.quotes.filter((q) => q.ticketId !== ticketId && q.id !== ticketId);
+    if (state.quotes.length === before) return false;
+    this.persistLocal(state);
+    return true;
+  }
+  // --- Homepage Sections ---
+  async listHomepageSections() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM homepage_sections ORDER BY sort_order ASC`;
+      return rows.map((r) => r.data);
+    }
+    return [...this.getLocalState().homepageSections].sort(
+      (a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0)
+    );
+  }
+  async saveHomepageSection(section) {
+    const record = { ...section, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO homepage_sections (id, sort_order, data)
+        VALUES (${record.id}, ${record.displayOrder ?? 0}, ${JSON.stringify(record)}::jsonb)
+        ON CONFLICT (id) DO UPDATE
+          SET sort_order = EXCLUDED.sort_order,
+              data = EXCLUDED.data
+      `;
+      return record;
+    }
+    const state = this.getLocalState();
+    const idx = state.homepageSections.findIndex((s) => s.id === record.id);
+    if (idx >= 0) state.homepageSections[idx] = record;
+    else state.homepageSections.push(record);
+    this.persistLocal(state);
+    return record;
+  }
+  // --- Website Content ---
+  async listWebsiteContent() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM website_content ORDER BY id ASC`;
+      return rows.map((r) => r.data);
+    }
+    return this.getLocalState().websiteContent;
+  }
+  async saveWebsiteContent(record) {
+    const updated = { ...record, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO website_content (id, data)
+        VALUES (${updated.id}, ${JSON.stringify(updated)}::jsonb)
+        ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data
+      `;
+      return updated;
+    }
+    const state = this.getLocalState();
+    const idx = state.websiteContent.findIndex((c) => c.id === updated.id);
+    if (idx >= 0) state.websiteContent[idx] = updated;
+    else state.websiteContent.push(updated);
+    this.persistLocal(state);
+    return updated;
+  }
+  // --- Company Settings ---
+  async getCompanySettings() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM company_settings WHERE id = 'main' LIMIT 1`;
+      return rows[0]?.data || SEED_COMPANY_SETTINGS;
+    }
+    return this.getLocalState().companySettings;
+  }
+  async saveCompanySettings(settings) {
+    const updated = {
+      ...settings,
+      id: "main",
+      updatedAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO company_settings (id, data)
+        VALUES ('main', ${JSON.stringify(updated)}::jsonb)
+        ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data
+      `;
+      return updated;
+    }
+    const state = this.getLocalState();
+    state.companySettings = updated;
+    this.persistLocal(state);
+    return updated;
+  }
+  // --- SEO Settings ---
+  async listSeoSettings() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM seo_settings ORDER BY id ASC`;
+      return rows.map((r) => r.data);
+    }
+    return this.getLocalState().seoSettings;
+  }
+  async saveSeoSettings(seo) {
+    const updated = { ...seo, updatedAt: (/* @__PURE__ */ new Date()).toISOString() };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO seo_settings (id, data)
+        VALUES (${updated.id}, ${JSON.stringify(updated)}::jsonb)
+        ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data
+      `;
+      return updated;
+    }
+    const state = this.getLocalState();
+    const idx = state.seoSettings.findIndex((s) => s.id === updated.id);
+    if (idx >= 0) state.seoSettings[idx] = updated;
+    else state.seoSettings.push(updated);
+    this.persistLocal(state);
+    return updated;
+  }
+  // --- Media Library ---
+  async listMediaLibrary() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM media_library ORDER BY created_at DESC`;
+      return rows.map((r) => r.data);
+    }
+    return this.getLocalState().mediaLibrary;
+  }
+  async registerMediaAsset(asset) {
+    const record = {
+      ...asset,
+      id: `media-${crypto.randomBytes(4).toString("hex")}`,
+      createdAt: (/* @__PURE__ */ new Date()).toISOString()
+    };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO media_library (id, data)
+        VALUES (${record.id}, ${JSON.stringify(record)}::jsonb)
+      `;
+      return record;
+    }
+    const state = this.getLocalState();
+    state.mediaLibrary.unshift(record);
+    this.persistLocal(state);
+    return record;
+  }
+  async deleteMediaLibraryRecord(id) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`DELETE FROM media_library WHERE id = ${id} RETURNING id`;
+      return rows.length > 0;
+    }
+    const state = this.getLocalState();
+    const before = state.mediaLibrary.length;
+    state.mediaLibrary = state.mediaLibrary.filter((m) => m.id !== id);
+    if (state.mediaLibrary.length === before) return false;
+    this.persistLocal(state);
+    return true;
+  }
+  // --- Admin Profiles & Invites ---
+  async listAdminProfiles() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM admin_profiles ORDER BY id ASC`;
+      return rows.map((r) => r.data);
+    }
+    return this.getLocalState().adminProfiles;
+  }
+  async updateAdminProfileRole(uid, role, active) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM admin_profiles WHERE id = ${uid} LIMIT 1`;
+      const current = rows[0]?.data;
+      if (!current) return false;
+      const updated = { ...current, role, active, updatedAt: now };
+      await this.sql`UPDATE admin_profiles SET data = ${JSON.stringify(updated)}::jsonb WHERE id = ${uid}`;
+      return true;
+    }
+    const state = this.getLocalState();
+    const target = state.adminProfiles.find((p) => p.id === uid || p.uid === uid);
+    if (!target) return false;
+    target.role = role;
+    target.active = active;
+    target.updatedAt = now;
+    this.persistLocal(state);
+    return true;
+  }
+  async listAdminInvites() {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`SELECT data FROM admin_invites ORDER BY id ASC`;
+      return rows.map((r) => r.data);
+    }
+    return this.getLocalState().adminInvites;
+  }
+  async saveAdminInvite(invite) {
+    const now = (/* @__PURE__ */ new Date()).toISOString();
+    const record = {
+      ...invite,
+      id: invite.email.trim().toLowerCase(),
+      email: invite.email.trim().toLowerCase(),
+      createdAt: invite.createdAt || now,
+      updatedAt: now
+    };
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`
+        INSERT INTO admin_invites (id, data)
+        VALUES (${record.id}, ${JSON.stringify(record)}::jsonb)
+        ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data
+      `;
+      return record;
+    }
+    const state = this.getLocalState();
+    const idx = state.adminInvites.findIndex((i) => i.id === record.id);
+    if (idx >= 0) state.adminInvites[idx] = record;
+    else state.adminInvites.push(record);
+    this.persistLocal(state);
+    return record;
+  }
+  async deleteAdminInvite(emailLower) {
+    const key = emailLower.trim().toLowerCase();
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      const rows = await this.sql`DELETE FROM admin_invites WHERE id = ${key} RETURNING id`;
+      return rows.length > 0;
+    }
+    const state = this.getLocalState();
+    const before = state.adminInvites.length;
+    state.adminInvites = state.adminInvites.filter((i) => i.id !== key);
+    if (state.adminInvites.length === before) return false;
+    this.persistLocal(state);
+    return true;
+  }
+  // --- Binary Media Storage ---
   async saveMediaAsset(asset) {
     if (!this.databaseUrl) return;
     await this.ensureNeonReady();
@@ -10270,7 +11225,7 @@ var ServerDatabase = class {
         productsCount: products.length,
         inquiriesCount: inquiries.length,
         quotesCount: quotes.length,
-        pendingQuotesCount: quotes.filter((q) => q.status === "pending").length,
+        pendingQuotesCount: quotes.filter((q) => q.status === "pending" || q.status === "new").length,
         newInquiriesCount: inquiries.filter((i) => i.status === "new").length,
         storageMode: "neon-postgres"
       };
@@ -10281,7 +11236,7 @@ var ServerDatabase = class {
       productsCount: state.products.length,
       inquiriesCount: state.inquiries.length,
       quotesCount: state.quotes.length,
-      pendingQuotesCount: state.quotes.filter((q) => q.status === "pending").length,
+      pendingQuotesCount: state.quotes.filter((q) => q.status === "pending" || q.status === "new").length,
       newInquiriesCount: state.inquiries.filter((i) => i.status === "new").length,
       storageMode: "local-json"
     };
@@ -10403,33 +11358,6 @@ function slugify(text) {
 
 // src/server/routes/adminRoutes.ts
 var adminRouter = Router();
-var ALLOWED_SCHEMATICS = [
-  "bolt",
-  "screw",
-  "nut",
-  "washer",
-  "anchor",
-  "bracket",
-  "enclosure",
-  "cable",
-  "switch",
-  "socket",
-  "breaker",
-  "led",
-  "pendant",
-  "wallLamp",
-  "deskLamp"
-];
-var DEFAULT_CATEGORY_IMAGES = {
-  "suspensions-modernes": "/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg",
-  "appliques-murales": "/src/assets/images/product_modern_wall_lamp_1796317949237.jpg",
-  "lampes-bureau-table": "/src/assets/images/product_modern_table_lamp_1796317949932.jpg",
-  "materiel-electrique": "/src/assets/images/cat_electrical_cables_breakers_1796311422801.jpg",
-  "cables-fils": "/src/assets/images/cat_electrical_cables_breakers_1796311422801.jpg",
-  "interrupteurs-prises": "/src/assets/images/cat_switches_led_lighting_1796311422917.jpg",
-  "disjoncteurs-protection": "/src/assets/images/cat_electrical_cables_breakers_1796311422801.jpg",
-  "eclairage-led": "/src/assets/images/cat_switches_led_lighting_1796311422917.jpg"
-};
 adminRouter.get(
   "/status",
   asyncHandler(async (_req, res) => {
@@ -10443,7 +11371,9 @@ adminRouter.post(
   "/bootstrap",
   asyncHandler(async (req, res) => {
     if (process.env.NODE_ENV === "production" && process.env.ALLOW_ADMIN_BOOTSTRAP !== "true") {
-      res.status(403).json({ error: "Admin bootstrap is disabled in production. Configure ADMIN_PASSCODE in environment variables." });
+      res.status(403).json({
+        error: "Admin bootstrap is disabled in production. Configure ADMIN_PASSCODE in environment variables."
+      });
       return;
     }
     if (await isAdminInitialized()) {
@@ -10465,7 +11395,9 @@ adminRouter.post(
   "/login",
   asyncHandler(async (req, res) => {
     if (!await isAdminInitialized()) {
-      res.status(400).json({ error: "Admin credentials are not configured in Vercel environment variables." });
+      res.status(400).json({
+        error: "Admin credentials are not configured in environment variables."
+      });
       return;
     }
     const body = req.body ?? {};
@@ -10499,19 +11431,50 @@ adminRouter.get(
   "/overview",
   requireAdminAuth,
   asyncHandler(async (_req, res) => {
-    const [stats, categories, products, quotes, inquiries] = await Promise.all([
+    const [
+      stats,
+      categories,
+      brands,
+      products,
+      quotes,
+      inquiries,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings,
+      mediaAssets,
+      profiles,
+      invites
+    ] = await Promise.all([
       serverDb.getStats(),
       serverDb.listCategories(),
+      serverDb.listBrands(),
       serverDb.listProducts(),
       serverDb.listQuotes(),
-      serverDb.listInquiries()
+      serverDb.listInquiries(),
+      serverDb.listHomepageSections(),
+      serverDb.listWebsiteContent(),
+      serverDb.getCompanySettings(),
+      serverDb.listSeoSettings(),
+      serverDb.listMediaLibrary(),
+      serverDb.listAdminProfiles(),
+      serverDb.listAdminInvites()
     ]);
     res.json({
       stats,
       categories,
+      brands,
       products,
+      productImages: [],
       quotes,
-      inquiries
+      inquiries,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings,
+      mediaAssets,
+      profiles,
+      adminInvites: invites
     });
   })
 );
@@ -10520,94 +11483,89 @@ adminRouter.post(
   requireAdminAuth,
   asyncHandler(async (req, res) => {
     const body = req.body ?? {};
-    const reference = sanitizeString(body.reference, 40).toUpperCase();
-    const categoryId = sanitizeString(body.categoryId, 64);
-    const nameFr = sanitizeString(body.nameFr, 140);
-    const nameAr = sanitizeString(body.nameAr, 140) || nameFr;
-    const shortDescFr = sanitizeString(body.shortDescriptionFr, 320);
-    const shortDescAr = sanitizeString(body.shortDescriptionAr, 320) || shortDescFr;
-    const priceMad = Number(body.priceMad);
-    const unitFr = sanitizeString(body.priceUnitFr, 40) || "pi\xE8ce";
-    const unitAr = sanitizeString(body.priceUnitAr, 40) || "\u0642\u0637\u0639\u0629";
-    const featured = Boolean(body.featured);
-    const application = body.application === "industrial" || body.application === "residential" ? body.application : "both";
-    const schematicRaw = sanitizeString(body.schematic, 24);
-    const schematic = ALLOWED_SCHEMATICS.includes(schematicRaw) ? schematicRaw : "led";
-    if (reference.length < 3 || nameFr.length < 3 || !Number.isFinite(priceMad) || priceMad <= 0) {
-      res.status(400).json({
-        error: "Valid reference, French name, and positive MAD price are required."
-      });
+    if (body.id && body.name && body.reference) {
+      const saved = await serverDb.saveProduct(body);
+      res.status(201).json({ product: saved });
       return;
     }
-    const categories = await serverDb.listCategories();
-    const categoryExists = categories.some((c) => c.id === categoryId);
-    if (!categoryExists) {
-      res.status(400).json({ error: "Invalid categoryId." });
+    const raw = req.body ?? {};
+    const reference = sanitizeString(raw.reference, 64).toUpperCase();
+    const categoryId = sanitizeString(raw.categoryId, 64);
+    const nameFr = sanitizeString(raw.nameFr, 180);
+    const nameAr = sanitizeString(raw.nameAr, 180) || nameFr;
+    const shortDescFr = sanitizeString(raw.shortDescriptionFr, 500);
+    const shortDescAr = sanitizeString(raw.shortDescriptionAr, 500) || shortDescFr;
+    const priceMad = Number(raw.priceMad);
+    if (reference.length < 2 || nameFr.length < 2 || !Number.isFinite(priceMad) || priceMad <= 0) {
+      res.status(400).json({ error: "Valid reference, name, and positive MAD price are required." });
       return;
     }
     const baseSlug = slugify(`${nameFr}-${reference}`) || `item-${Date.now()}`;
     const existingBySlug = await serverDb.getProductBySlug(baseSlug);
     const slug = existingBySlug ? `${baseSlug}-${Date.now()}` : baseSlug;
-    const image = DEFAULT_CATEGORY_IMAGES[categoryId] || "/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg";
     const created = await serverDb.createProduct({
       slug,
       reference,
       categoryId,
-      featured,
+      featured: Boolean(raw.featured),
       published: true,
       stockQuantity: 25,
       availabilityStatus: "in_stock",
       isDemo: false,
-      application,
+      application: raw.application === "industrial" || raw.application === "residential" ? raw.application : "both",
       name: { fr: nameFr, ar: nameAr },
-      shortDescription: {
-        fr: shortDescFr || nameFr,
-        ar: shortDescAr || nameAr
-      },
-      detailedDescription: {
-        fr: shortDescFr || nameFr,
-        ar: shortDescAr || nameAr
-      },
-      image,
+      shortDescription: { fr: shortDescFr || nameFr, ar: shortDescAr || nameAr },
+      detailedDescription: { fr: shortDescFr || nameFr, ar: shortDescAr || nameAr },
+      image: sanitizeString(raw.image, 500) || "/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg",
       imageFocus: "object-center",
-      schematic,
+      schematic: "led",
       priceMad: Number(priceMad.toFixed(2)),
-      priceUnit: { fr: unitFr, ar: unitAr },
+      priceUnit: {
+        fr: sanitizeString(raw.priceUnitFr, 50) || "pi\xE8ce",
+        ar: sanitizeString(raw.priceUnitAr, 50) || "\u0642\u0637\u0639\u0629"
+      },
       variants: ["Standard"],
-      specs: [
-        {
-          label: { fr: "R\xE9f\xE9rence", ar: "\u0627\u0644\u0645\u0631\u062C\u0639" },
-          value: { fr: reference, ar: reference }
-        }
-      ]
+      specs: [{ label: { fr: "R\xE9f\xE9rence", ar: "\u0627\u0644\u0645\u0631\u062C\u0639" }, value: { fr: reference, ar: reference } }]
     });
     res.status(201).json({ product: created });
+  })
+);
+adminRouter.put(
+  "/products/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 128);
+    const body = req.body ?? {};
+    const saved = await serverDb.saveProduct({ ...body, id });
+    res.json({ product: saved });
   })
 );
 adminRouter.patch(
   "/products/:id",
   requireAdminAuth,
   asyncHandler(async (req, res) => {
-    const id = sanitizeString(req.params.id, 64);
+    const id = sanitizeString(req.params.id, 128);
     const body = req.body ?? {};
     const patch = {};
     if (body.priceMad !== void 0) {
       const num = Number(body.priceMad);
-      if (!Number.isFinite(num) || num <= 0 || num > 1e6) {
+      if (!Number.isFinite(num) || num <= 0 || num > 1e7) {
         res.status(400).json({ error: "Price in MAD must be a positive number." });
         return;
       }
       patch.priceMad = Number(num.toFixed(2));
     }
-    if (typeof body.featured === "boolean") {
-      patch.featured = body.featured;
+    if (typeof body.featured === "boolean") patch.featured = body.featured;
+    if (typeof body.published === "boolean") patch.published = body.published;
+    if (typeof body.stockQuantity === "number") patch.stockQuantity = body.stockQuantity;
+    if (typeof body.availabilityStatus === "string") {
+      patch.availabilityStatus = body.availabilityStatus;
     }
     if (typeof body.nameFr === "string" && typeof body.nameAr === "string") {
-      const fr = sanitizeString(body.nameFr, 140);
-      const ar = sanitizeString(body.nameAr, 140);
-      if (fr.length >= 2 && ar.length >= 2) {
-        patch.name = { fr, ar };
-      }
+      patch.name = {
+        fr: sanitizeString(body.nameFr, 180),
+        ar: sanitizeString(body.nameAr, 180)
+      };
     }
     const updated = await serverDb.updateProduct(id, patch);
     if (!updated) {
@@ -10617,14 +11575,85 @@ adminRouter.patch(
     res.json({ product: updated });
   })
 );
+adminRouter.post(
+  "/products/:id/duplicate",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 128);
+    const source = await serverDb.getProductById(id);
+    if (!source) {
+      res.status(404).json({ error: "Product not found." });
+      return;
+    }
+    const suffix = Date.now().toString(36).slice(-4).toUpperCase();
+    const { id: _oldId, relatedIds: _rel, ...rest } = source;
+    const created = await serverDb.createProduct({
+      ...rest,
+      slug: `${source.slug}-copie-${suffix.toLowerCase()}`,
+      reference: `${source.reference}-${suffix}`,
+      published: false,
+      name: {
+        fr: `${source.name.fr} (Copie)`,
+        ar: `${source.name.ar} (\u0646\u0633\u062E\u0629)`
+      }
+    });
+    res.status(201).json({ product: created });
+  })
+);
 adminRouter.delete(
   "/products/:id",
   requireAdminAuth,
   asyncHandler(async (req, res) => {
-    const id = sanitizeString(req.params.id, 64);
+    const id = sanitizeString(req.params.id, 128);
     const deleted = await serverDb.deleteProduct(id);
     if (!deleted) {
       res.status(404).json({ error: "Product not found." });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+adminRouter.put(
+  "/categories/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 128);
+    const body = req.body ?? {};
+    const saved = await serverDb.saveCategory({ ...body, id });
+    res.json({ category: saved });
+  })
+);
+adminRouter.delete(
+  "/categories/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 128);
+    const deleted = await serverDb.deleteCategory(id);
+    if (!deleted) {
+      res.status(404).json({ error: "Category not found." });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+adminRouter.put(
+  "/brands/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 128);
+    const body = req.body ?? {};
+    const saved = await serverDb.saveBrand({ ...body, id });
+    res.json({ brand: saved });
+  })
+);
+adminRouter.delete(
+  "/brands/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 128);
+    const deleted = await serverDb.deleteBrand(id);
+    if (!deleted) {
+      res.status(404).json({ error: "Brand not found." });
       return;
     }
     res.json({ ok: true });
@@ -10634,14 +11663,15 @@ adminRouter.patch(
   "/quotes/:ticketId",
   requireAdminAuth,
   asyncHandler(async (req, res) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
+    const ticketId = sanitizeString(req.params.ticketId, 64);
     const body = req.body ?? {};
-    const status = sanitizeString(body.status, 24);
-    if (!["pending", "reviewed", "sent", "closed"].includes(status)) {
+    const status = body.status ? sanitizeString(body.status, 24) : void 0;
+    if (status && !["new", "pending", "contacted", "completed", "cancelled"].includes(status)) {
       res.status(400).json({ error: "Invalid quote status." });
       return;
     }
-    const updated = await serverDb.updateQuoteStatus(ticketId, status);
+    const adminNotes = typeof body.adminNotes === "string" ? sanitizeString(body.adminNotes, 1500) : void 0;
+    const updated = await serverDb.updateQuote(ticketId, { status, adminNotes });
     if (!updated) {
       res.status(404).json({ error: "Quote not found." });
       return;
@@ -10649,11 +11679,24 @@ adminRouter.patch(
     res.json({ quote: updated });
   })
 );
+adminRouter.delete(
+  "/quotes/:ticketId",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const ticketId = sanitizeString(req.params.ticketId, 64);
+    const deleted = await serverDb.deleteQuote(ticketId);
+    if (!deleted) {
+      res.status(404).json({ error: "Quote not found." });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
 adminRouter.patch(
   "/inquiries/:ticketId",
   requireAdminAuth,
   asyncHandler(async (req, res) => {
-    const ticketId = sanitizeString(req.params.ticketId, 40);
+    const ticketId = sanitizeString(req.params.ticketId, 64);
     const body = req.body ?? {};
     const status = sanitizeString(body.status, 24);
     if (!["new", "in_progress", "resolved"].includes(status)) {
@@ -10668,137 +11711,135 @@ adminRouter.patch(
     res.json({ inquiry: updated });
   })
 );
+adminRouter.delete(
+  "/inquiries/:ticketId",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const ticketId = sanitizeString(req.params.ticketId, 64);
+    const deleted = await serverDb.deleteInquiry(ticketId);
+    if (!deleted) {
+      res.status(404).json({ error: "Inquiry not found." });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+adminRouter.put(
+  "/homepage-sections/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 64);
+    const body = req.body ?? {};
+    const saved = await serverDb.saveHomepageSection({ ...body, id });
+    res.json({ section: saved });
+  })
+);
+adminRouter.put(
+  "/website-content/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 64);
+    const body = req.body ?? {};
+    const saved = await serverDb.saveWebsiteContent({ ...body, id });
+    res.json({ content: saved });
+  })
+);
+adminRouter.put(
+  "/company-settings",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    const saved = await serverDb.saveCompanySettings(body);
+    res.json({ settings: saved });
+  })
+);
+adminRouter.put(
+  "/seo-settings/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 64);
+    const body = req.body ?? {};
+    const saved = await serverDb.saveSeoSettings({ ...body, id });
+    res.json({ seo: saved });
+  })
+);
+adminRouter.post(
+  "/media-library",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    const saved = await serverDb.registerMediaAsset(body);
+    res.status(201).json({ asset: saved });
+  })
+);
+adminRouter.delete(
+  "/media-library/:id",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const id = sanitizeString(req.params.id, 128);
+    const deleted = await serverDb.deleteMediaLibraryRecord(id);
+    if (!deleted) {
+      res.status(404).json({ error: "Media asset not found." });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
+adminRouter.post(
+  "/invites",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    const email = sanitizeString(body.email, 160).toLowerCase();
+    const fullName = sanitizeString(body.fullName, 120);
+    const role = sanitizeString(body.role, 32);
+    const invitedBy = sanitizeString(body.invitedBy, 160) || "admin";
+    if (!email || !fullName || !["super_admin", "admin", "editor"].includes(role)) {
+      res.status(400).json({ error: "Valid email, fullName, and role are required." });
+      return;
+    }
+    const saved = await serverDb.saveAdminInvite({
+      id: email,
+      email,
+      fullName,
+      role,
+      active: true,
+      invitedBy
+    });
+    res.status(201).json({ invite: saved });
+  })
+);
+adminRouter.delete(
+  "/invites/:email",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const email = sanitizeString(req.params.email, 160).toLowerCase();
+    await serverDb.deleteAdminInvite(email);
+    res.json({ ok: true });
+  })
+);
+adminRouter.patch(
+  "/profiles/:uid",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const uid = sanitizeString(req.params.uid, 128);
+    const body = req.body ?? {};
+    const role = sanitizeString(body.role, 32);
+    const active = Boolean(body.active);
+    const ok = await serverDb.updateAdminProfileRole(uid, role, active);
+    if (!ok) {
+      res.status(404).json({ error: "Profile not found." });
+      return;
+    }
+    res.json({ ok: true });
+  })
+);
 
 // src/server/routes/mediaRoutes.ts
-import crypto4 from "crypto";
+import crypto3 from "crypto";
 import express, { Router as Router2 } from "express";
 import fs2 from "fs";
 import path2 from "path";
-
-// src/server/firebaseTokenVerify.ts
-import crypto3 from "crypto";
-var firebaseConfig = {
-  projectId: process.env.FIREBASE_PROJECT_ID || "gen-lang-client-0198873667",
-  firestoreDatabaseId: process.env.FIREBASE_DATABASE_ID || "ai-studio-atlasfixnergie-e5d8551c-3ac5-4cd9-9b3f-75240e52a0db"
-};
-var CERTS_URL = "https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com";
-var BOOTSTRAPPED_ADMIN_EMAILS = /* @__PURE__ */ new Set([
-  "ossamaaiweb@gmail.com",
-  "badreddineelmassoudi@gmail.com"
-]);
-var certCache = null;
-async function fetchGooglePublicCerts() {
-  if (certCache && certCache.expiresAt > Date.now()) {
-    return certCache.certs;
-  }
-  const res = await fetch(CERTS_URL);
-  if (!res.ok) {
-    throw new Error("Unable to load Google public certificates.");
-  }
-  const cacheControl = res.headers.get("cache-control") || "";
-  const maxAgeMatch = cacheControl.match(/max-age=(\d+)/i);
-  const ttlMs = maxAgeMatch ? Number(maxAgeMatch[1]) * 1e3 : 3600 * 1e3;
-  const certs = await res.json();
-  certCache = {
-    certs,
-    expiresAt: Date.now() + Math.max(ttlMs, 6e4)
-  };
-  return certs;
-}
-async function verifyFirebaseIdToken(idToken) {
-  const parts = idToken.split(".");
-  if (parts.length !== 3) return null;
-  const [headerB64, payloadB64, sigB64] = parts;
-  let header;
-  let payload;
-  try {
-    header = JSON.parse(Buffer.from(headerB64, "base64url").toString("utf8"));
-    payload = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
-  } catch {
-    return null;
-  }
-  if (header.alg !== "RS256" || !header.kid) return null;
-  const nowSec = Math.floor(Date.now() / 1e3);
-  const expectedIssuer = `https://securetoken.google.com/${firebaseConfig.projectId}`;
-  if (payload.aud !== firebaseConfig.projectId || payload.iss !== expectedIssuer || !payload.sub || typeof payload.exp !== "number" || payload.exp <= nowSec || typeof payload.iat !== "number" || payload.iat > nowSec + 300) {
-    return null;
-  }
-  const certs = await fetchGooglePublicCerts();
-  const certPem = certs[header.kid];
-  if (!certPem) return null;
-  const verifier = crypto3.createVerify("RSA-SHA256");
-  verifier.update(`${headerB64}.${payloadB64}`);
-  verifier.end();
-  const signature = Buffer.from(sigB64, "base64url");
-  if (!verifier.verify(certPem, signature)) {
-    return null;
-  }
-  const email = (payload.email || "").toLowerCase();
-  if (!email || payload.email_verified !== true) {
-    return null;
-  }
-  return {
-    uid: payload.sub,
-    email,
-    emailVerified: true
-  };
-}
-async function checkAdminViaFirestoreRest(idToken, uid, email) {
-  if (BOOTSTRAPPED_ADMIN_EMAILS.has(email)) return true;
-  const base = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents`;
-  try {
-    const profileRes = await fetch(`${base}/profiles/${encodeURIComponent(uid)}`, {
-      headers: { Authorization: `Bearer ${idToken}` }
-    });
-    if (profileRes.ok) {
-      const doc = await profileRes.json();
-      const active = doc.fields?.active?.booleanValue === true;
-      const role = doc.fields?.role?.stringValue || "";
-      if (active && ["super_admin", "admin", "editor"].includes(role)) {
-        return true;
-      }
-    }
-    const inviteRes = await fetch(`${base}/admin_invites/${encodeURIComponent(email)}`, {
-      headers: { Authorization: `Bearer ${idToken}` }
-    });
-    if (inviteRes.ok) {
-      const inviteDoc = await inviteRes.json();
-      if (inviteDoc.fields?.active?.booleanValue === true) {
-        return true;
-      }
-    }
-  } catch {
-    return false;
-  }
-  return false;
-}
-async function requireFirebaseAdmin(req, res, next) {
-  const authHeader = req.headers.authorization || "";
-  if (!authHeader.startsWith("Bearer ")) {
-    res.status(401).json({ error: "Authentication required." });
-    return;
-  }
-  const token = authHeader.slice(7).trim();
-  try {
-    const verified = await verifyFirebaseIdToken(token);
-    if (!verified) {
-      res.status(401).json({ error: "Invalid or expired Firebase ID token." });
-      return;
-    }
-    const authorized = await checkAdminViaFirestoreRest(token, verified.uid, verified.email);
-    if (!authorized) {
-      res.status(403).json({ error: "Administrator privileges required." });
-      return;
-    }
-    req.firebaseUser = verified;
-    next();
-  } catch (err) {
-    console.error("Firebase token check failed:", err);
-    res.status(401).json({ error: "Unable to verify authentication token." });
-  }
-}
-
-// src/server/routes/mediaRoutes.ts
 var mediaRouter = Router2();
 var UPLOAD_DIR = path2.resolve(process.cwd(), "public", "uploads");
 var MAX_FILE_BYTES = 5 * 1024 * 1024;
@@ -10825,7 +11866,7 @@ function hasValidMagicBytes(buf, mimeType) {
   }
   if (mimeType === "image/svg+xml") {
     const text = buf.toString("utf8").toLowerCase();
-    return text.includes("<svg") && !/<script|<foreignobject|<iframe|<object|<embed|javascript:|on[a-z]+\s*=/i.test(text);
+    return text.includes("<svg") && !/<script|<foreignobject|<iframe|<object|<embed|<animate|<set|javascript:|on[a-z]+\s*=/i.test(text);
   }
   return false;
 }
@@ -10852,6 +11893,10 @@ mediaRouter.get(
     }
     const localPath = path2.resolve(UPLOAD_DIR, rawName);
     if (localPath.startsWith(UPLOAD_DIR + path2.sep) && fs2.existsSync(localPath)) {
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      if (rawName.toLowerCase().endsWith(".svg")) {
+        res.setHeader("Content-Security-Policy", "sandbox");
+      }
       res.sendFile(localPath);
       return;
     }
@@ -10860,7 +11905,7 @@ mediaRouter.get(
 );
 mediaRouter.post(
   "/upload",
-  requireFirebaseAdmin,
+  requireAdminAuth,
   asyncHandler(async (req, res) => {
     const body = req.body ?? {};
     const mimeType = sanitizeString(body.mimeType, 80).toLowerCase();
@@ -10885,7 +11930,7 @@ mediaRouter.post(
       return;
     }
     const safeFolder = ["products", "categories", "brands", "homepage", "general"].includes(folderRaw) ? folderRaw : "general";
-    const safeFileName = `${safeFolder}-${crypto4.randomUUID()}.${ext}`;
+    const safeFileName = `${safeFolder}-${crypto3.randomUUID()}.${ext}`;
     if (process.env.DATABASE_URL?.trim()) {
       await serverDb.saveMediaAsset({
         storagePath: safeFileName,
@@ -10916,14 +11961,14 @@ mediaRouter.post(
       });
     } catch {
       res.status(503).json({
-        error: "Stockage serveur indisponible : veuillez configurer DATABASE_URL (Neon) dans Vercel ou activer Firebase Storage."
+        error: "Stockage serveur indisponible : veuillez configurer DATABASE_URL (Neon) dans Vercel."
       });
     }
   })
 );
 mediaRouter.delete(
   "/:fileName",
-  requireFirebaseAdmin,
+  requireAdminAuth,
   asyncHandler(async (req, res) => {
     const rawName = sanitizeString(req.params.fileName, 140);
     if (!/^[a-z0-9\-]+\.(jpg|png|webp|svg)$/i.test(rawName)) {
@@ -10957,21 +12002,53 @@ publicRouter.get(
     res.json({
       ok: true,
       service: "STE SAM RISE API",
-      timestamp: (/* @__PURE__ */ new Date()).toISOString(),
-      stats: await serverDb.getStats()
+      timestamp: (/* @__PURE__ */ new Date()).toISOString()
+    });
+  })
+);
+publicRouter.get(
+  "/site-bundle",
+  asyncHandler(async (_req, res) => {
+    const [
+      allCategories,
+      allBrands,
+      allProducts,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings
+    ] = await Promise.all([
+      serverDb.listCategories(),
+      serverDb.listBrands(),
+      serverDb.listProducts({ publishedOnly: true }),
+      serverDb.listHomepageSections(),
+      serverDb.listWebsiteContent(),
+      serverDb.getCompanySettings(),
+      serverDb.listSeoSettings()
+    ]);
+    res.json({
+      categories: allCategories.filter((c) => c.published),
+      brands: allBrands.filter((b) => b.published),
+      products: allProducts,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings
     });
   })
 );
 publicRouter.get(
   "/categories",
   asyncHandler(async (_req, res) => {
-    res.json({ categories: await serverDb.listCategories() });
+    const cats = await serverDb.listCategories();
+    res.json({ categories: cats.filter((c) => c.published) });
   })
 );
 publicRouter.get(
   "/brands",
   asyncHandler(async (_req, res) => {
-    res.json({ brands: await serverDb.listBrands() });
+    const brands = await serverDb.listBrands();
+    res.json({ brands: brands.filter((b) => b.published) });
   })
 );
 publicRouter.get(
@@ -10985,7 +12062,8 @@ publicRouter.get(
       category: category || void 0,
       query: query || void 0,
       application: application || void 0,
-      featured
+      featured,
+      publishedOnly: true
     });
     res.json({ products, total: products.length });
   })
@@ -10999,7 +12077,7 @@ publicRouter.get(
       return;
     }
     const product = await serverDb.getProductBySlug(slug);
-    if (!product) {
+    if (!product || !product.published) {
       res.status(404).json({ error: "Product not found." });
       return;
     }
@@ -11125,13 +12203,24 @@ function createApp() {
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
     res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     next();
   });
   app2.use("/api/media", mediaRouter);
-  app2.use(express2.json({ limit: "150kb" }));
+  app2.use(express2.json({ limit: "512kb" }));
   const uploadsDir = path3.resolve(process.cwd(), "public", "uploads");
   if (fs3.existsSync(uploadsDir)) {
-    app2.use("/uploads", express2.static(uploadsDir));
+    app2.use(
+      "/uploads",
+      express2.static(uploadsDir, {
+        setHeaders: (res, filePath) => {
+          res.setHeader("X-Content-Type-Options", "nosniff");
+          if (filePath.toLowerCase().endsWith(".svg")) {
+            res.setHeader("Content-Security-Policy", "sandbox");
+          }
+        }
+      })
+    );
   }
   const authLimiter = createRateLimiter(15 * 60 * 1e3, 20);
   const submitLimiter = createRateLimiter(15 * 60 * 1e3, 30);

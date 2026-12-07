@@ -13,7 +13,39 @@ publicRouter.get(
       ok: true,
       service: 'STE SAM RISE API',
       timestamp: new Date().toISOString(),
-      stats: await serverDb.getStats(),
+    });
+  })
+);
+
+publicRouter.get(
+  '/site-bundle',
+  asyncHandler(async (_req: Request, res: Response) => {
+    const [
+      allCategories,
+      allBrands,
+      allProducts,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings,
+    ] = await Promise.all([
+      serverDb.listCategories(),
+      serverDb.listBrands(),
+      serverDb.listProducts({ publishedOnly: true }),
+      serverDb.listHomepageSections(),
+      serverDb.listWebsiteContent(),
+      serverDb.getCompanySettings(),
+      serverDb.listSeoSettings(),
+    ]);
+
+    res.json({
+      categories: allCategories.filter((c) => c.published),
+      brands: allBrands.filter((b) => b.published),
+      products: allProducts,
+      homepageSections,
+      websiteContent,
+      companySettings,
+      seoSettings,
     });
   })
 );
@@ -21,14 +53,16 @@ publicRouter.get(
 publicRouter.get(
   '/categories',
   asyncHandler(async (_req: Request, res: Response) => {
-    res.json({ categories: await serverDb.listCategories() });
+    const cats = await serverDb.listCategories();
+    res.json({ categories: cats.filter((c) => c.published) });
   })
 );
 
 publicRouter.get(
   '/brands',
   asyncHandler(async (_req: Request, res: Response) => {
-    res.json({ brands: await serverDb.listBrands() });
+    const brands = await serverDb.listBrands();
+    res.json({ brands: brands.filter((b) => b.published) });
   })
 );
 
@@ -45,6 +79,7 @@ publicRouter.get(
       query: query || undefined,
       application: application || undefined,
       featured,
+      publishedOnly: true,
     });
     res.json({ products, total: products.length });
   })
@@ -59,7 +94,7 @@ publicRouter.get(
       return;
     }
     const product = await serverDb.getProductBySlug(slug);
-    if (!product) {
+    if (!product || !product.published) {
       res.status(404).json({ error: 'Product not found.' });
       return;
     }

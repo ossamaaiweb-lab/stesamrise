@@ -4,7 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 
 export function BrandsPage() {
   const { language, t } = useLanguage();
-  const { brands } = useSiteData();
+  const { brands, loading } = useSiteData();
   const [sector, setSector] = useState<'all' | 'fasteners' | 'electrical' | 'lighting'>('all');
 
   const visibleBrands = brands.filter(
@@ -55,7 +55,14 @@ export function BrandsPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleBrands.map((brand) => (
+          {loading && brands.length === 0
+            ? [1, 2, 3].map((n) => (
+                <div
+                  key={n}
+                  className="h-48 bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse"
+                />
+              ))
+            : visibleBrands.map((brand) => (
             <div
               key={brand.id}
               className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between space-y-5"

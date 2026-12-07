@@ -1,18 +1,9 @@
-import {
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signOut,
-  User,
-} from 'firebase/auth';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { auth } from '../lib/firebase';
-import { ensureInitialFirestoreSeed } from '../lib/firestoreService';
+import { ADMIN_TOKEN_STORAGE_KEY } from '../lib/apiService';
 import { AdminProfileRecord } from '../shared/catalogTypes';
 
-const ADMIN_TOKEN_STORAGE_KEY = 'samrise_admin_token';
-
 interface AuthContextValue {
-  user: User | null;
+  user: { email: string } | null;
   profile: AdminProfileRecord | null;
   loading: boolean;
   authError: string;
@@ -27,8 +18,8 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 function buildAdminProfile(email: string): AdminProfileRecord {
   return {
-    id: 'vercel-admin',
-    uid: 'vercel-admin',
+    id: 'neon-admin',
+    uid: 'neon-admin',
     email,
     fullName: email.split('@')[0] || 'Admin',
     role: 'super_admin',
@@ -39,7 +30,7 @@ function buildAdminProfile(email: string): AdminProfileRecord {
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<{ email: string } | null>(null);
   const [profile, setProfile] = useState<AdminProfileRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState('');
@@ -48,6 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const token =
       typeof window !== 'undefined' ? window.localStorage.getItem(ADMIN_TOKEN_STORAGE_KEY) : null;
     if (!token) {
+      setUser(null);
       setProfile(null);
       setLoading(false);
       return;
@@ -59,16 +51,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
       if (!res.ok) {
         window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+        setUser(null);
         setProfile(null);
         setLoading(false);
         return;
       }
       const data = (await res.json()) as { email?: string };
-      await ensureInitialFirestoreSeed(data.email || 'admin@stesamrise.ma').catch(() => {});
-      setProfile(buildAdminProfile(data.email || 'admin@stesamrise.ma'));
+      const email = data.email || 'admin@stesamrise.ma';
+      setUser({ email });
+      setProfile(buildAdminProfile(email));
       setAuthError('');
     } catch {
       window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
+      setUser(null);
       setProfile(null);
     } finally {
       setLoading(false);
@@ -103,20 +98,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         window.localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, data.token);
       }
 
-      // Silently bridge Firebase Auth if matching account exists (non-blocking)
-      try {
-        const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-        setUser(cred.user);
-        await ensureInitialFirestoreSeed(data.email || email.trim()).catch(() => {});
-      } catch {
-        // Ignore Firebase Auth errors; Vercel session is authoritative
-      }
-
-      setProfile(buildAdminProfile(data.email || email.trim()));
+      const resolvedEmail = data.email || email.trim();
+      setUser({ email: resolvedEmail });
+      setProfile(buildAdminProfile(resolvedEmail));
       setAuthError('');
       return true;
     } catch {
-      setAuthError('Impossible de contacter le serveur de connexion Vercel.');
+      setAuthError('Impossible de contacter le serveur de connexion.');
       return false;
     }
   };
@@ -125,19 +113,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return false;
   };
 
-  const requestPasswordReset = async (email: string) => {
-    setAuthError('');
-    await sendPasswordResetEmail(auth, email.trim());
+  const requestPasswordReset = async (_email: string) => {
+    setAuthError(
+      'La réinitialisation du mot de passe se fait via les variables d’environnement (ADMIN_PASSCODE) sur Vercel.'
+    );
   };
 
   const logout = async () => {
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem(ADMIN_TOKEN_STORAGE_KEY);
-    }
-    try {
-      await signOut(auth);
-    } catch {
-      // Ignore Firebase signOut errors
     }
     setUser(null);
     setProfile(null);
