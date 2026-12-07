@@ -10347,36 +10347,39 @@ var ServerDatabase = class {
         data JSONB NOT NULL
       )
     `;
-    const existingCats = await sql`SELECT COUNT(*)::int AS count FROM categories`;
-    if ((existingCats[0]?.count ?? 0) === 0) {
-      for (let i = 0; i < SEED_CATEGORIES.length; i++) {
-        const cat = SEED_CATEGORIES[i];
+    const existingCatRows = await sql`SELECT id FROM categories`;
+    const existingCatIds = new Set(existingCatRows.map((r) => r.id));
+    for (let i = 0; i < SEED_CATEGORIES.length; i++) {
+      const cat = SEED_CATEGORIES[i];
+      if (!existingCatIds.has(cat.id)) {
         await sql`
           INSERT INTO categories (id, sort_order, data)
           VALUES (${cat.id}, ${cat.displayOrder ?? i}, ${JSON.stringify(cat)}::jsonb)
-          ON CONFLICT (id) DO NOTHING
+          ON CONFLICT DO NOTHING
         `;
       }
     }
-    const existingBrands = await sql`SELECT COUNT(*)::int AS count FROM brands`;
-    if ((existingBrands[0]?.count ?? 0) === 0) {
-      for (let i = 0; i < SEED_BRANDS.length; i++) {
-        const brand = SEED_BRANDS[i];
+    const existingBrandRows = await sql`SELECT id FROM brands`;
+    const existingBrandIds = new Set(existingBrandRows.map((r) => r.id));
+    for (let i = 0; i < SEED_BRANDS.length; i++) {
+      const brand = SEED_BRANDS[i];
+      if (!existingBrandIds.has(brand.id)) {
         await sql`
           INSERT INTO brands (id, sort_order, data)
           VALUES (${brand.id}, ${brand.displayOrder ?? i}, ${JSON.stringify(brand)}::jsonb)
-          ON CONFLICT (id) DO NOTHING
+          ON CONFLICT DO NOTHING
         `;
       }
     }
-    const existingProducts = await sql`SELECT COUNT(*)::int AS count FROM products`;
-    if ((existingProducts[0]?.count ?? 0) === 0) {
-      for (let i = 0; i < SEED_PRODUCTS.length; i++) {
-        const product = SEED_PRODUCTS[i];
+    const existingProdRows = await sql`SELECT id FROM products`;
+    const existingProdIds = new Set(existingProdRows.map((r) => r.id));
+    for (let i = 0; i < SEED_PRODUCTS.length; i++) {
+      const product = SEED_PRODUCTS[i];
+      if (!existingProdIds.has(product.id)) {
         await sql`
           INSERT INTO products (id, slug, sort_order, data)
           VALUES (${product.id}, ${product.slug}, ${i}, ${JSON.stringify(product)}::jsonb)
-          ON CONFLICT (id) DO NOTHING
+          ON CONFLICT DO NOTHING
         `;
       }
     }
