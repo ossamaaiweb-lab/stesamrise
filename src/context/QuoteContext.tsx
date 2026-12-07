@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { trackMetaAddToCart } from '../lib/metaPixel';
 import { Product, QuoteItem } from '../shared/catalogTypes';
 
 interface QuoteContextValue {
@@ -47,6 +48,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const addItem = (product: Product, variant?: string, quantity = 1) => {
     const selectedVariant = variant || product.variants[0] || 'Standard';
     const safeQty = Math.max(1, Math.min(10000, Math.round(Number(quantity) || 1)));
+    trackMetaAddToCart(product, safeQty);
 
     setItems((prev) => {
       const existingIndex = prev.findIndex(

@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { trackMetaLead } from '../lib/metaPixel';
 import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import {
   openWhatsApp,
@@ -74,6 +75,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
       })),
     };
 
+    trackMetaLead(estimatedTotal);
     openWhatsApp(orderPayload, companySettings.whatsapp);
     clearItems();
     closeDrawer();

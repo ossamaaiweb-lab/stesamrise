@@ -5,6 +5,7 @@ import { ProductImage, TechnicalSchematic } from '../components/ProductMedia';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { trackMetaViewContent } from '../lib/metaPixel';
 import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import { buildWhatsAppUrl } from '../shared/brandConfig';
 
@@ -30,6 +31,9 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     setActiveImage(product?.image || product?.galleryImages?.[0] || '');
     setQuantity(1);
     setAdded(false);
+    if (product) {
+      trackMetaViewContent(product);
+    }
   }, [slug, product?.id]);
 
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
