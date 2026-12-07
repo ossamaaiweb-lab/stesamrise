@@ -279,6 +279,141 @@ export async function syncCategoriesFromFirestore(): Promise<number> {
   return categories.length;
 }
 
+export async function syncProductsFromFirestore(): Promise<number> {
+  const cfg = (await import('../../firebase-applet-config.json')).default;
+  const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents:runQuery`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'products' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'published' },
+            op: 'EQUAL',
+            value: { booleanValue: true },
+          },
+        },
+        limit: 500,
+      },
+    }),
+  });
+  if (!res.ok) {
+    throw new Error('Impossible de lire les produits depuis Firestore.');
+  }
+
+  type FsVal = {
+    stringValue?: string;
+    integerValue?: string;
+    doubleValue?: number;
+    booleanValue?: boolean;
+    arrayValue?: { values?: FsVal[] };
+    mapValue?: { fields?: Record<string, FsVal> };
+  };
+
+  const rows = (await res.json()) as Array<{
+    document?: { name: string; fields?: Record<string, FsVal> };
+  }>;
+
+  const num = (v?: FsVal, fallback = 0): number => {
+    if (!v) return fallback;
+    if (typeof v.doubleValue === 'number') return v.doubleValue;
+    if (v.integerValue !== undefined) return Number(v.integerValue);
+    return fallback;
+  };
+
+  const products: Product[] = [];
+  for (const row of rows) {
+    const doc = row.document;
+    if (!doc?.fields) continue;
+    const f = doc.fields;
+    const id = doc.name.split('/').pop() || '';
+    if (!id) continue;
+
+    const gallery = (f.galleryImages?.arrayValue?.values || [])
+      .map((v) => v.stringValue || '')
+      .filter(Boolean);
+    const mainImage =
+      f.mainImage?.stringValue ||
+      gallery[0] ||
+      '/src/assets/images/product_modern_pendant_lamp_1796317949110.jpg';
+    const variants = (f.variants?.arrayValue?.values || [])
+      .map((v) => v.stringValue || '')
+      .filter(Boolean);
+    const specs = (f.specs?.arrayValue?.values || []).map((v) => ({
+      label: {
+        fr: v.mapValue?.fields?.label?.mapValue?.fields?.fr?.stringValue || '',
+        ar: v.mapValue?.fields?.label?.mapValue?.fields?.ar?.stringValue || '',
+      },
+      value: {
+        fr: v.mapValue?.fields?.value?.mapValue?.fields?.fr?.stringValue || '',
+        ar: v.mapValue?.fields?.value?.mapValue?.fields?.ar?.stringValue || '',
+      },
+    }));
+    const relatedIds = (f.relatedIds?.arrayValue?.values || [])
+      .map((v) => v.stringValue || '')
+      .filter(Boolean);
+
+    products.push({
+      id,
+      slug: f.slug?.stringValue || id,
+      reference: f.reference?.stringValue || id.toUpperCase(),
+      categoryId: f.categoryId?.stringValue || 'suspensions-modernes',
+      brandId: f.brandId?.stringValue || '',
+      featured: Boolean(f.featured?.booleanValue),
+      published: f.published?.booleanValue !== false,
+      isDemo: Boolean(f.isDemo?.booleanValue),
+      application: (f.application?.stringValue || 'both') as Product['application'],
+      name: {
+        fr: f.nameFr?.stringValue || id,
+        ar: f.nameAr?.stringValue || f.nameFr?.stringValue || id,
+      },
+      shortDescription: {
+        fr: f.shortDescFr?.stringValue || '',
+        ar: f.shortDescAr?.stringValue || '',
+      },
+      detailedDescription: {
+        fr: f.detailedDescFr?.stringValue || f.shortDescFr?.stringValue || '',
+        ar: f.detailedDescAr?.stringValue || f.shortDescAr?.stringValue || '',
+      },
+      image: mainImage,
+      galleryImages: gallery.length > 0 ? gallery : [mainImage],
+      imageFocus: f.imageFocus?.stringValue || 'object-center',
+      schematic: (f.schematic?.stringValue || 'led') as Product['schematic'],
+      priceMad: num(f.priceMad, 0),
+      discountPriceMad: f.discountPriceMad ? num(f.discountPriceMad, 0) : null,
+      priceUnit: {
+        fr: f.priceUnitFr?.stringValue || 'pièce',
+        ar: f.priceUnitAr?.stringValue || 'قطعة',
+      },
+      stockQuantity: num(f.stockQuantity, 25),
+      availabilityStatus: (f.availabilityStatus?.stringValue || 'in_stock') as Product['availabilityStatus'],
+      variants: variants.length > 0 ? variants : ['Standard'],
+      specs,
+      relatedIds,
+      seoTitle: {
+        fr: f.seoTitleFr?.stringValue || '',
+        ar: f.seoTitleAr?.stringValue || '',
+      },
+      seoDescription: {
+        fr: f.seoDescFr?.stringValue || '',
+        ar: f.seoDescAr?.stringValue || '',
+      },
+    });
+  }
+
+  if (products.length === 0) {
+    throw new Error('Aucun produit trouvé dans Firestore.');
+  }
+
+  await apiJson('/api/admin/products/sync', {
+    method: 'POST',
+    body: JSON.stringify({ products }),
+  });
+  return products.length;
+}
+
 export async function saveBrandRecord(
   input: Omit<PartnerBrand, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }
 ): Promise<string> {

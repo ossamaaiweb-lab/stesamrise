@@ -734,6 +734,31 @@ class ServerDatabase {
     return true;
   }
 
+  async syncProducts(products: Product[]): Promise<number> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      for (let i = 0; i < products.length; i++) {
+        const p = products[i];
+        await this.sql`
+          INSERT INTO products (id, slug, sort_order, data)
+          VALUES (${p.id}, ${p.slug}, ${i}, ${JSON.stringify(p)}::jsonb)
+          ON CONFLICT (id) DO UPDATE
+            SET slug = EXCLUDED.slug,
+                data = EXCLUDED.data
+        `;
+      }
+      return products.length;
+    }
+    const state = this.getLocalState();
+    for (const p of products) {
+      const idx = state.products.findIndex((existing) => existing.id === p.id);
+      if (idx >= 0) state.products[idx] = p;
+      else state.products.unshift(p);
+    }
+    this.persistLocal(state);
+    return products.length;
+  }
+
   // --- Inquiries ---
   async saveInquiry(payload: InquiryPayload): Promise<StoredInquiry> {
     const ticketId = `INQ-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;

@@ -305,6 +305,20 @@ adminRouter.delete(
   })
 );
 
+adminRouter.post(
+  '/products/sync',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as { products?: Product[] };
+    if (!Array.isArray(body.products) || body.products.length === 0) {
+      res.status(400).json({ error: 'Products array is required.' });
+      return;
+    }
+    const count = await serverDb.syncProducts(body.products);
+    res.json({ count });
+  })
+);
+
 // --- Categories CRUD ---
 adminRouter.put(
   '/categories/:id',

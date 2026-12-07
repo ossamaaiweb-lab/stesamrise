@@ -10792,6 +10792,30 @@ var ServerDatabase = class {
     this.persistLocal(state);
     return true;
   }
+  async syncProducts(products) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      for (let i = 0; i < products.length; i++) {
+        const p = products[i];
+        await this.sql`
+          INSERT INTO products (id, slug, sort_order, data)
+          VALUES (${p.id}, ${p.slug}, ${i}, ${JSON.stringify(p)}::jsonb)
+          ON CONFLICT (id) DO UPDATE
+            SET slug = EXCLUDED.slug,
+                data = EXCLUDED.data
+        `;
+      }
+      return products.length;
+    }
+    const state = this.getLocalState();
+    for (const p of products) {
+      const idx = state.products.findIndex((existing) => existing.id === p.id);
+      if (idx >= 0) state.products[idx] = p;
+      else state.products.unshift(p);
+    }
+    this.persistLocal(state);
+    return products.length;
+  }
   // --- Inquiries ---
   async saveInquiry(payload) {
     const ticketId = `INQ-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
@@ -11636,6 +11660,19 @@ adminRouter.delete(
       return;
     }
     res.json({ ok: true });
+  })
+);
+adminRouter.post(
+  "/products/sync",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    if (!Array.isArray(body.products) || body.products.length === 0) {
+      res.status(400).json({ error: "Products array is required." });
+      return;
+    }
+    const count = await serverDb.syncProducts(body.products);
+    res.json({ count });
   })
 );
 adminRouter.put(

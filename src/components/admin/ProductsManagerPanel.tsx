@@ -8,6 +8,7 @@ import {
   FileSpreadsheet,
   Image as ImageIcon,
   Plus,
+  RefreshCw,
   Search,
   Star,
   Trash2,
@@ -21,6 +22,7 @@ import {
   quickPatchProduct,
   saveProductRecord,
   slugifyText,
+  syncProductsFromFirestore,
 } from '../../lib/firestoreService';
 import { uploadOptimizedImage } from '../../lib/mediaUpload';
 import { ProductDraft } from '../../lib/productExcelImport';
@@ -198,6 +200,25 @@ export function ProductsManagerPanel({
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 2500);
+  };
+
+  const [syncingFs, setSyncingFs] = useState(false);
+
+  const handleSyncFirestore = async () => {
+    setSyncingFs(true);
+    try {
+      const count = await syncProductsFromFirestore();
+      await onRefresh();
+      showToast(
+        language === 'fr'
+          ? `${count} produits restaurés depuis Firestore.`
+          : `تمت استعادة ${count} منتجاً من Firestore.`
+      );
+    } catch (err) {
+      showToast((err as Error).message || 'Erreur Firestore');
+    } finally {
+      setSyncingFs(false);
+    }
   };
 
   const filteredProducts = useMemo(() => {
@@ -405,6 +426,15 @@ export function ProductsManagerPanel({
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
             <span>{language === 'fr' ? 'Importer Excel' : 'استيراد Excel'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleSyncFirestore}
+            disabled={syncingFs}
+            className="inline-flex items-center gap-2 px-3 py-2.5 text-xs font-semibold text-[#10243A] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer shrink-0 disabled:opacity-50"
+          >
+            <RefreshCw className={`w-4 h-4 ${syncingFs ? 'animate-spin' : ''}`} />
+            <span>{language === 'fr' ? 'Restaurer Firestore' : 'استعادة Firestore'}</span>
           </button>
           <button
             type="button"
