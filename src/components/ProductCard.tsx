@@ -37,14 +37,14 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
   };
 
   return (
-    <article className="group bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300">
+    <article className="group bg-white border border-[#E2E6EC] rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#0B1F3A]/30">
       <a
         href={`/products/${product.slug}`}
         onClick={(e) => {
           e.preventDefault();
           onSelectProduct(product.slug);
         }}
-        className="relative aspect-[4/3] bg-[#F4F6F8] overflow-hidden block"
+        className="relative aspect-[4/3] bg-[#F5F6F8] overflow-hidden block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B1F3A]"
       >
         <ProductImage
           src={product.image}
@@ -53,12 +53,12 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
           focusClass={product.imageFocus}
           className="transition-transform duration-300 group-hover:scale-[1.03]"
         />
-        <div className="absolute top-3 start-3 bg-white/95 backdrop-blur-sm border border-slate-200 rounded-md p-1.5 text-[#10243A]">
+        <div className="absolute top-3 start-3 bg-white/95 backdrop-blur-sm border border-[#E2E6EC] rounded-lg p-1.5 text-[#0B1F3A]">
           <TechnicalSchematic type={product.schematic} className="w-5 h-5" />
         </div>
         {companySettings.showPrices && (
           <div
-            className="absolute top-3 end-3 bg-[#10243A]/95 backdrop-blur-sm text-white px-2.5 py-1 rounded-md shadow-xs flex items-center gap-1.5"
+            className="absolute top-3 end-3 bg-[#0B1F3A]/95 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg shadow-xs flex items-center gap-1.5"
             dir="ltr"
           >
             {crossedPrice !== null && (
@@ -72,16 +72,16 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
           </div>
         )}
         {isOutOfStock && (
-          <div className="absolute bottom-3 start-3 bg-red-600/95 text-white px-2 py-0.5 rounded text-[11px] font-semibold">
+          <div className="absolute bottom-3 start-3 bg-red-700/95 text-white px-2.5 py-0.5 rounded-md text-[11px] font-semibold">
             {language === 'fr' ? 'Rupture de stock' : 'نفد المخزون'}
           </div>
         )}
       </a>
 
       <div className="p-5 flex-1 flex flex-col">
-        <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-2">
+        <div className="flex items-center justify-between gap-2 text-xs text-[#475569] mb-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="font-tech font-medium text-[#1769AA] shrink-0">
+            <span className="font-tech font-semibold text-[#0B1F3A] shrink-0">
               {product.reference}
             </span>
             {product.isDemo && (
@@ -105,50 +105,50 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
           )}
         </div>
 
-        <h3 className="text-base font-semibold text-[#10243A] leading-snug mb-1">
+        <h3 className="font-heading text-base font-bold text-[#0B1F3A] leading-snug mb-1.5">
           <a
             href={`/products/${product.slug}`}
             onClick={(e) => {
               e.preventDefault();
               onSelectProduct(product.slug);
             }}
-            className="hover:text-[#1769AA] transition-colors"
+            className="hover:text-[#D4A017] transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2"
           >
             {product.name[language]}
           </a>
         </h3>
 
         {companySettings.showPrices && (
-          <p className="text-xs font-medium text-[#1769AA] mb-2">
+          <p className="text-xs font-medium text-[#475569] mb-2">
             {t.products.priceLabel}:{' '}
             {crossedPrice !== null && (
-              <span className="line-through text-slate-400 me-1.5 tabular-nums" dir="ltr">
+              <span className="line-through text-[#475569] me-1.5 tabular-nums" dir="ltr">
                 {crossedPrice.toFixed(2)}
               </span>
             )}
-            <span className="font-bold text-[#10243A] tabular-nums" dir="ltr">
+            <span className="font-bold text-[#0B1F3A] tabular-nums" dir="ltr">
               {activePrice.toFixed(2)} {currency}
             </span>{' '}
-            <span className="text-slate-500">/ {product.priceUnit[language]}</span>
+            <span className="text-[#475569]">/ {product.priceUnit[language]}</span>
           </p>
         )}
 
-        <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 mb-4 flex-1">
+        <p className="text-sm text-[#334155] leading-relaxed line-clamp-2 mb-4 flex-1">
           {product.shortDescription[language]}
         </p>
 
-        <div className="pt-4 border-t border-slate-100 flex items-center gap-2">
+        <div className="pt-4 border-t border-[#E2E6EC] flex items-center gap-2">
           {companySettings.enableQuoteCart && (
             <button
               type="button"
               disabled={isOutOfStock}
               onClick={handleDirectAdd}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+              className={`flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold rounded-[11px] transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2 ${
                 isOutOfStock
-                  ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                  ? 'bg-slate-200 text-slate-600 cursor-not-allowed'
                   : justAdded
-                  ? 'bg-[#10243A] text-white cursor-pointer'
-                  : 'bg-[#F28C28] hover:bg-[#d97719] text-white cursor-pointer'
+                  ? 'bg-[#0B1F3A] text-white cursor-pointer'
+                  : 'bg-[#D4A017] hover:bg-[#c29114] text-[#0B1F3A] cursor-pointer'
               }`}
             >
               {isOutOfStock ? (
@@ -156,9 +156,9 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
               ) : (
                 <>
                   {justAdded ? (
-                    <Check className="w-3.5 h-3.5" />
+                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
                   ) : (
-                    <ShoppingCart className="w-3.5 h-3.5" />
+                    <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
                   )}
                   <span>{justAdded ? t.products.addedFeedback : t.products.requestQuote}</span>
                 </>
@@ -171,10 +171,10 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
             onClick={() => (justAdded ? openDrawer() : onSelectProduct(product.slug))}
             className={`${
               companySettings.enableQuoteCart ? '' : 'flex-1'
-            } inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold text-[#10243A] bg-[#F4F6F8] hover:bg-slate-200/80 rounded-lg transition-colors whitespace-nowrap cursor-pointer`}
+            } min-h-[44px] inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold text-[#0B1F3A] bg-white hover:bg-[#F5F6F8] border border-[#0B1F3A] rounded-[11px] transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2`}
           >
             <span>{justAdded ? t.nav.quoteList : t.products.viewDetails}</span>
-            <ArrowIcon className="w-3.5 h-3.5" />
+            <ArrowIcon className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       </div>

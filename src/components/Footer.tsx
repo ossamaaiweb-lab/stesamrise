@@ -47,7 +47,7 @@ export function Footer({ onNavigate }: FooterProps) {
   const publishedCategories = categories.filter((c) => c.published).slice(0, 8);
 
   return (
-    <footer className="bg-[#10243A] text-white border-t border-white/10">
+    <footer className="bg-[#0B1F3A] text-white border-t border-white/10">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Brand & description */}
@@ -59,16 +59,16 @@ export function Footer({ onNavigate }: FooterProps) {
                 onNavigate('/');
               }}
               aria-label={companyName}
-              className="inline-flex items-center bg-white px-3.5 py-2 rounded-lg"
+              className="inline-flex items-center bg-white px-3.5 py-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
             >
               <CompanyLogo className="h-10 w-auto max-w-[200px]" />
             </a>
             <p className="text-sm text-slate-300 leading-relaxed">{descriptor}</p>
             <div className="pt-2">
-              <p className="text-xs font-semibold text-slate-400 mb-2">
+              <p className="text-xs font-semibold text-[#D4A017] mb-2">
                 {t.footer.socialTitle}
               </p>
-              <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs text-slate-200">
                 {socialItems.map((social) =>
                   social.url ? (
                     <a
@@ -76,7 +76,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-2.5 py-1.5 rounded border border-white/15 hover:border-[#F28C28] hover:text-white transition-colors"
+                      className="min-h-[36px] inline-flex items-center px-3 py-1.5 rounded-lg border border-white/20 hover:border-[#D4A017] hover:text-[#D4A017] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
                     >
                       {social.label}
                     </a>
@@ -88,7 +88,7 @@ export function Footer({ onNavigate }: FooterProps) {
                         e.preventDefault();
                         onNavigate('/contact');
                       }}
-                      className="px-2.5 py-1.5 rounded border border-white/15 hover:border-[#F28C28] hover:text-white transition-colors"
+                      className="min-h-[36px] inline-flex items-center px-3 py-1.5 rounded-lg border border-white/20 hover:border-[#D4A017] hover:text-[#D4A017] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
                     >
                       {social.label}
                     </a>
@@ -100,7 +100,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Column 2: Quick links */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">
+            <h3 className="text-sm font-bold text-[#D4A017] mb-4">
               {t.footer.quickLinks}
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
@@ -120,7 +120,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate(link.path);
                     }}
-                    className="hover:text-[#F28C28] transition-colors"
+                    className="hover:text-[#D4A017] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] rounded"
                   >
                     {link.label}
                   </a>
@@ -131,7 +131,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Column 3: Product categories */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">
+            <h3 className="text-sm font-bold text-[#D4A017] mb-4">
               {t.footer.categoriesTitle}
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
@@ -147,7 +147,7 @@ export function Footer({ onNavigate }: FooterProps) {
                       e.preventDefault();
                       onNavigate(`/products?category=${cat.id}`);
                     }}
-                    className="hover:text-[#F28C28] transition-colors"
+                    className="hover:text-[#D4A017] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017] rounded"
                   >
                     {cat.name[language]}
                   </a>
@@ -158,22 +158,22 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Column 4: Contact information */}
           <div>
-            <h3 className="text-sm font-semibold text-white mb-4">
+            <h3 className="text-sm font-bold text-[#D4A017] mb-4">
               {t.footer.contactTitle}
             </h3>
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#F28C28] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#D4A017] shrink-0 mt-0.5" />
                 <span>{fullAddress}</span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#F28C28] shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-[#D4A017] shrink-0 mt-0.5" />
                 <span className="tabular-nums" dir="ltr">
                   {companySettings.phone}
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-[#F28C28] shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[#D4A017] shrink-0 mt-0.5" />
                 <span className="break-all" dir="ltr">
                   {companySettings.email}
                 </span>
@@ -183,7 +183,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold bg-[#F28C28] hover:bg-[#d97719] text-white rounded-lg transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 text-xs font-bold bg-[#D4A017] hover:bg-[#be8e12] text-[#0B1F3A] rounded-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.home.ctaWhatsappBtn}</span>

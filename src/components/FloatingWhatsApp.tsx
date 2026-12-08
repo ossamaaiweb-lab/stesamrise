@@ -17,12 +17,12 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.nav.whatsapp}
-      className={`fixed bottom-4 z-30 inline-flex items-center gap-2 h-11 px-4 rounded-full bg-[#10243A] hover:bg-[#1769AA] text-white shadow-lg border border-white/15 transition-transform duration-200 hover:-translate-y-0.5 ${
+      className={`fixed bottom-20 lg:bottom-5 z-30 inline-flex items-center gap-2 min-h-[44px] px-4 rounded-full bg-white hover:bg-[#F5F6F8] text-[#0B1F3A] shadow-lg border border-[#E2E6EC] transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
         isRtl ? 'left-4 sm:left-6' : 'right-4 sm:right-6'
       }`}
     >
-      <MessageCircle className="w-5 h-5 text-[#F28C28]" />
-      <span className="text-xs font-semibold hidden sm:inline whitespace-nowrap">
+      <MessageCircle className="w-5 h-5 text-[#D4A017]" />
+      <span className="text-xs font-bold hidden sm:inline whitespace-nowrap">
         {t.nav.whatsapp}
       </span>
     </a>

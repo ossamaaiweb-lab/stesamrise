@@ -112,8 +112,8 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   );
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+    <header className="sticky top-0 z-40 bg-white border-b border-[#E2E6EC]">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-4 lg:gap-8">
         <a
           href="/"
           onClick={(e) => {
@@ -121,13 +121,13 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             handleNav('/');
           }}
           aria-label={companyName}
-          className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1769AA] rounded-md"
+          className="inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] rounded-md"
         >
           <CompanyLogo className="h-9 sm:h-11 w-auto max-w-[175px] sm:max-w-[210px]" />
         </a>
 
         <nav
-          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#10243A]/75"
+          className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#334155]"
           aria-label="Navigation principale"
         >
           {navItems.map((item) => {
@@ -140,14 +140,14 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   handleNav(item.path);
                 }}
-                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#1769AA] ${
-                  active ? 'text-[#10243A] font-semibold' : ''
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors hover:text-[#0B1F3A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] rounded ${
+                  active ? 'text-[#0B1F3A] font-semibold' : ''
                 }`}
               >
                 {item.label}
                 {active && (
                   <span
-                    className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#F28C28] rounded-full"
+                    className="absolute inset-x-0 -bottom-0.5 h-0.5 bg-[#D4A017] rounded-full"
                     aria-hidden="true"
                   />
                 )}
@@ -192,16 +192,14 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             <button
               type="button"
               onClick={openDrawer}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#10243A] bg-[#F4F6F8] hover:bg-slate-200/70 border border-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              aria-label={t.nav.quoteList}
+              className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#0B1F3A] hover:bg-[#132f54] rounded-[11px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+              aria-label={`${t.nav.quoteList} (${totalCount})`}
             >
-              <ShoppingCart className="w-4 h-4 text-[#1769AA]" />
-              <span className="hidden sm:inline">{t.nav.quoteList}</span>
-              {totalCount > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1 text-[11px] font-bold text-white bg-[#F28C28] rounded-md tabular-nums">
-                  {totalCount}
-                </span>
-              )}
+              <ShoppingCart className="w-4 h-4 text-[#D4A017]" />
+              <span className="hidden sm:inline">
+                {t.nav.quoteList} ({totalCount})
+              </span>
+              <span className="sm:hidden tabular-nums">{totalCount}</span>
             </button>
           )}
 
@@ -209,7 +207,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#1769AA] hover:bg-[#10243A] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] rounded-[11px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
           >
             <MessageCircle className="w-4 h-4" />
             <span>{t.nav.whatsapp}</span>
@@ -218,7 +216,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-[#10243A] hover:bg-[#F4F6F8] transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-[11px] border border-[#E2E6EC] text-[#0B1F3A] hover:bg-[#F5F6F8] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileOpen}
           >

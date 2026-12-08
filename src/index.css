@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #10243A;
+  --color-navy: #0B1F3A;
   --color-industrial: #1769AA;
-  --color-surface: #F4F6F8;
-  --color-accent: #F28C28;
-  --font-latin: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-surface: #F5F6F8;
+  --color-accent: #D4A017;
+  --font-latin: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
   --font-mono-tech: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -21,9 +22,16 @@
     font-family: var(--font-arabic);
   }
 
+  html:not([lang="ar"]) h1,
+  html:not([lang="ar"]) h2,
+  html:not([lang="ar"]) h3,
+  html:not([lang="ar"]) .font-heading {
+    font-family: var(--font-heading);
+  }
+
   body {
     background-color: #ffffff;
-    color: #10243a;
+    color: #334155;
     overflow-x: hidden;
   }
 

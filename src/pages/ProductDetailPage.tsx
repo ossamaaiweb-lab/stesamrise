@@ -64,13 +64,15 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
 
   if (loading && products.length === 0) {
     return (
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          <div className="aspect-square bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse" />
-          <div className="space-y-4">
-            <div className="h-8 w-2/3 bg-[#F4F6F8] rounded-lg animate-pulse" />
-            <div className="h-4 w-1/3 bg-[#F4F6F8] rounded animate-pulse" />
-            <div className="h-32 bg-[#F4F6F8] rounded-xl animate-pulse" />
+      <div className="bg-[#F5F6F8] min-h-[70vh]">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div className="lg:col-span-6 aspect-[4/3] bg-white border border-[#E2E6EC] rounded-[20px] animate-pulse" />
+            <div className="lg:col-span-6 space-y-4">
+              <div className="h-9 w-2/3 bg-white rounded-xl animate-pulse" />
+              <div className="h-5 w-1/3 bg-white rounded-lg animate-pulse" />
+              <div className="h-40 bg-white rounded-2xl animate-pulse" />
+            </div>
           </div>
         </div>
       </div>
@@ -79,17 +81,19 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
 
   if (!product) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-[#10243A]">{t.productDetail.notFoundTitle}</h1>
-        <p className="text-sm text-slate-600">{t.productDetail.notFoundBody}</p>
-        <button
-          type="button"
-          onClick={() => onNavigate('/products')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#1769AA] rounded-lg cursor-pointer"
-        >
-          <BackArrow className="w-4 h-4" />
-          <span>{t.productDetail.backToCatalog}</span>
-        </button>
+      <div className="bg-[#F5F6F8] min-h-[70vh] flex items-center justify-center px-4 py-20">
+        <div className="max-w-xl w-full bg-white border border-[#E2E6EC] rounded-2xl p-8 text-center space-y-4">
+          <h1 className="text-2xl font-bold text-[#0B1F3A]">{t.productDetail.notFoundTitle}</h1>
+          <p className="text-sm text-[#475569]">{t.productDetail.notFoundBody}</p>
+          <button
+            type="button"
+            onClick={() => onNavigate('/products')}
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] rounded-[11px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
+          >
+            <BackArrow className="w-4 h-4" />
+            <span>{t.productDetail.backToCatalog}</span>
+          </button>
+        </div>
       </div>
     );
   }
@@ -101,14 +105,15 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   );
   const relatedProducts =
     explicitRelated.length > 0
-      ? explicitRelated
+      ? explicitRelated.slice(0, 3)
       : products
           .filter((p) => p.published && p.id !== product.id && p.categoryId === product.categoryId)
           .slice(0, 3);
+
   const activeVariant = selectedVariant || product.variants[0] || 'Standard';
   const gallery =
     product.galleryImages && product.galleryImages.length > 0
-      ? product.galleryImages
+      ? product.galleryImages.slice(0, 4)
       : product.image
       ? [product.image]
       : [];
@@ -120,6 +125,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     crossedPrice !== null && crossedPrice > effectivePrice
       ? Math.round(((crossedPrice - effectivePrice) / crossedPrice) * 100)
       : null;
+  const isOutOfStock = product.availabilityStatus === 'out_of_stock';
 
   const whatsappProductMsg =
     language === 'fr'
@@ -127,12 +133,14 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
       : `السلام عليكم، أود الحصول على عرض سعر ومعلومات حول المنتج: ${product.name.ar} (المرجع: ${product.reference}، الخيار: ${activeVariant}).`;
 
   const handleAddToQuote = () => {
+    if (isOutOfStock) return;
     addItem({ ...product, priceMad: effectivePrice }, activeVariant, quantity);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };
 
   const handleQuickQuote = () => {
+    if (isOutOfStock) return;
     addItem({ ...product, priceMad: effectivePrice }, activeVariant, quantity);
     openDrawer();
   };
@@ -155,13 +163,13 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
       : 'حسب الطلب';
 
   return (
-    <div className="bg-white">
+    <div className="bg-[#F5F6F8] pb-24 lg:pb-0">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-        <div className="mb-8 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+        <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#475569]">
           <button
             type="button"
             onClick={() => onNavigate('/products')}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#1769AA] hover:text-[#10243A] cursor-pointer"
+            className="inline-flex items-center gap-1.5 min-h-[44px] px-1 font-semibold text-[#0B1F3A] hover:text-[#1769AA] cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
           >
             <BackArrow className="w-3.5 h-3.5" />
             <span>{t.productDetail.backToCatalog}</span>
@@ -172,58 +180,60 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
               <button
                 type="button"
                 onClick={() => onNavigate(`/products?category=${category.id}`)}
-                className="hover:text-[#10243A] cursor-pointer"
+                className="min-h-[44px] px-1 hover:text-[#0B1F3A] cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
               >
                 {category.name[language]}
               </button>
             </>
           )}
           <span aria-hidden="true">/</span>
-          <span className="font-tech text-[#10243A]">{product.reference}</span>
-        </div>
+          <span className="font-tech font-medium text-[#0B1F3A]">{product.reference}</span>
+        </nav>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Product Gallery */}
-          <div className="lg:col-span-6 space-y-3">
-            <div
-              onClick={() => mainImageUrl && setZoomOpen(true)}
-              className="group relative aspect-[4/3] bg-[#F4F6F8] border border-slate-200 rounded-xl overflow-hidden cursor-zoom-in"
-            >
-              <ProductImage
-                src={mainImageUrl}
-                alt={product.name[language]}
-                schematic={product.schematic}
-                focusClass={product.imageFocus}
-              />
-              <div className="absolute top-4 start-4 bg-white/95 border border-slate-200 rounded-lg p-2.5 text-[#10243A]">
-                <TechnicalSchematic type={product.schematic} className="w-7 h-7" />
+          <div className="lg:col-span-6 space-y-4">
+            <div className="group relative aspect-[4/3] bg-white border border-[#E2E6EC] rounded-[20px] overflow-hidden shadow-xs">
+              <button
+                type="button"
+                onClick={() => mainImageUrl && setZoomOpen(true)}
+                aria-label={language === 'fr' ? 'Agrandir l’image du produit' : 'تكبير صورة المنتج'}
+                className="w-full h-full block cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B1F3A]"
+              >
+                <ProductImage
+                  src={mainImageUrl}
+                  alt={product.name[language]}
+                  schematic={product.schematic}
+                  focusClass={product.imageFocus}
+                />
+              </button>
+              <div className="absolute top-4 start-4 bg-white/95 border border-[#E2E6EC] rounded-xl p-2.5 text-[#0B1F3A] pointer-events-none">
+                <TechnicalSchematic type={product.schematic} className="w-6 h-6" />
               </div>
               {mainImageUrl && (
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setZoomOpen(true);
-                  }}
+                  onClick={() => setZoomOpen(true)}
                   aria-label={language === 'fr' ? 'Agrandir l’image' : 'تكبير الصورة'}
-                  className="absolute bottom-4 end-4 bg-white/95 hover:bg-white border border-slate-200 rounded-lg p-2 text-[#10243A] shadow-xs transition-opacity opacity-90 group-hover:opacity-100 cursor-pointer"
+                  className="absolute bottom-4 end-4 min-w-[44px] min-h-[44px] inline-flex items-center justify-center bg-white/95 hover:bg-white border border-[#E2E6EC] rounded-xl text-[#0B1F3A] shadow-xs transition-opacity opacity-95 group-hover:opacity-100 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
                 >
-                  <ZoomIn className="w-4 h-4" />
+                  <ZoomIn className="w-5 h-5" />
                 </button>
               )}
             </div>
 
             {gallery.length > 1 && (
-              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-4 gap-3">
                 {gallery.map((imgUrl, idx) => (
                   <button
                     key={`${imgUrl}-${idx}`}
                     type="button"
                     onClick={() => setActiveImage(imgUrl)}
-                    className={`aspect-[4/3] rounded-lg overflow-hidden border-2 bg-[#F4F6F8] cursor-pointer transition-all ${
+                    aria-label={`${product.name[language]} ${idx + 1}`}
+                    className={`aspect-square rounded-xl overflow-hidden border-2 bg-white cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
                       mainImageUrl === imgUrl
-                        ? 'border-[#F28C28]'
-                        : 'border-slate-200 hover:border-[#1769AA]'
+                        ? 'border-[#D4A017] ring-2 ring-[#D4A017]/25'
+                        : 'border-[#E2E6EC] hover:border-[#0B1F3A]'
                     }`}
                   >
                     <img
@@ -237,17 +247,17 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
             )}
           </div>
 
-          {/* Right: Contiguous Purchase / Quote Module */}
+          {/* Right: Product Info & Actions */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                <span className="font-tech font-semibold text-[#1769AA]">
+            <div className="bg-white border border-[#E2E6EC] rounded-2xl p-6 sm:p-8 space-y-5">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569]">
+                <span className="font-tech font-semibold text-[#0B1F3A] bg-[#F5F6F8] border border-[#E2E6EC] px-2.5 py-1 rounded-md">
                   {t.productDetail.referenceLabel}: {product.reference}
                 </span>
                 {brand && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="font-semibold text-[#10243A]">
+                    <span className="font-semibold text-[#0B1F3A]">
                       {brand.name[language]}
                     </span>
                   </>
@@ -255,200 +265,198 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                 <span aria-hidden="true">·</span>
                 <span
                   className={`font-semibold ${
-                    product.availabilityStatus === 'out_of_stock'
-                      ? 'text-red-600'
-                      : 'text-emerald-700'
+                    isOutOfStock ? 'text-red-700' : 'text-emerald-700'
                   }`}
                 >
                   {availabilityText}
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#10243A] leading-tight text-balance">
+              <h1 className="text-[28px] sm:text-[38px] font-bold text-[#0B1F3A] leading-[1.15] text-balance">
                 {product.name[language]}
               </h1>
 
               {companySettings.showPrices && (
-                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <span className="text-[30px] sm:text-[36px] font-bold text-[#0B1F3A] tabular-nums leading-none" dir="ltr">
+                    {effectivePrice.toFixed(2)} {currency}
+                  </span>
                   {crossedPrice !== null && (
-                    <span className="text-base line-through text-slate-400 tabular-nums" dir="ltr">
+                    <span className="text-lg line-through text-[#475569] tabular-nums" dir="ltr">
                       {crossedPrice.toFixed(2)} {currency}
                     </span>
                   )}
-                  <span className="text-2xl font-bold text-[#10243A] tabular-nums" dir="ltr">
-                    {effectivePrice.toFixed(2)} {currency}
-                  </span>
                   {discountPercent !== null && discountPercent > 0 && (
                     <span
-                      className="px-2 py-0.5 text-xs font-bold text-white bg-[#F28C28] rounded-md tabular-nums"
+                      className="px-2.5 py-1 text-xs font-bold text-[#0B1F3A] bg-[#D4A017] rounded-lg tabular-nums"
                       dir="ltr"
                     >
                       -{discountPercent}%
                     </span>
                   )}
-                  <span className="text-sm text-slate-500">
+                  <span className="text-sm text-[#475569]">
                     / {product.priceUnit[language]} · {t.products.priceLabel}
                   </span>
                 </div>
               )}
 
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
                 {product.detailedDescription[language]}
               </p>
-            </div>
 
-            {product.variants.length > 0 && (
-              <div className="space-y-2.5 pt-2 border-t border-slate-200">
-                <p className="text-xs font-semibold text-[#10243A]">
-                  {t.productDetail.variantsTitle}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {product.variants.map((variant) => (
-                    <button
-                      key={variant}
-                      type="button"
-                      onClick={() => setSelectedVariant(variant)}
-                      className={`px-3 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
-                        activeVariant === variant
-                          ? 'bg-[#10243A] text-white border-[#10243A]'
-                          : 'bg-[#F4F6F8] text-[#10243A] border-slate-200 hover:border-[#1769AA]'
-                      }`}
-                    >
-                      {variant}
-                    </button>
-                  ))}
+              {product.variants.length > 0 && (
+                <div className="space-y-2.5 pt-4 border-t border-[#E2E6EC]">
+                  <p className="text-xs font-semibold text-[#0B1F3A]">
+                    {t.productDetail.variantsTitle}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {product.variants.map((variant) => (
+                      <button
+                        key={variant}
+                        type="button"
+                        onClick={() => setSelectedVariant(variant)}
+                        className={`min-h-[44px] px-3.5 py-2 text-xs font-semibold rounded-[10px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+                          activeVariant === variant
+                            ? 'bg-[#0B1F3A] text-white border-[#0B1F3A]'
+                            : 'bg-[#F5F6F8] text-[#0B1F3A] border-[#E2E6EC] hover:border-[#0B1F3A]'
+                        }`}
+                      >
+                        {variant}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-
-            <div className="p-5 bg-[#F4F6F8] border border-slate-200 rounded-xl space-y-4">
-              {companySettings.enableQuoteCart && (
-                <>
-                  <div className="flex items-center gap-4">
-                    <label className="text-xs font-semibold text-[#10243A]" htmlFor="pdp-qty">
-                      {t.quoteDrawer.qtyLabel}
-                    </label>
-                    <div className="inline-flex items-center bg-white border border-slate-200 rounded-lg">
-                      <button
-                        type="button"
-                        onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-                        className="p-2.5 text-[#10243A] hover:bg-slate-100 rounded-s-lg cursor-pointer"
-                        aria-label="-"
-                      >
-                        <Minus className="w-4 h-4" />
-                      </button>
-                      <input
-                        id="pdp-qty"
-                        type="number"
-                        min={1}
-                        max={10000}
-                        value={quantity}
-                        onChange={(e) =>
-                          setQuantity(Math.max(1, Math.min(10000, parseInt(e.target.value, 10) || 1)))
-                        }
-                        className="w-16 py-2 text-center text-sm font-bold tabular-nums bg-white text-[#10243A] focus:outline-none"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setQuantity((prev) => Math.min(10000, prev + 1))}
-                        className="p-2.5 text-[#10243A] hover:bg-slate-100 rounded-e-lg cursor-pointer"
-                        aria-label="+"
-                      >
-                        <Plus className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <button
-                      type="button"
-                      disabled={product.availabilityStatus === 'out_of_stock'}
-                      onClick={handleQuickQuote}
-                      className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg transition-colors ${
-                        product.availabilityStatus === 'out_of_stock'
-                          ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                          : 'text-white bg-[#F28C28] hover:bg-[#d97719] cursor-pointer'
-                      }`}
-                    >
-                      <ShoppingCart className="w-4 h-4" />
-                      <span>
-                        {product.availabilityStatus === 'out_of_stock'
-                          ? language === 'fr'
-                            ? 'Rupture de stock'
-                            : 'نفد المخزون'
-                          : t.productDetail.quickQuoteBtn}
-                      </span>
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={product.availabilityStatus === 'out_of_stock'}
-                      onClick={handleAddToQuote}
-                      className={`inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border border-slate-200 rounded-lg transition-colors ${
-                        product.availabilityStatus === 'out_of_stock'
-                          ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                          : 'text-[#10243A] bg-white hover:bg-slate-100 cursor-pointer'
-                      }`}
-                    >
-                      {added ? (
-                        <Check className="w-4 h-4 text-[#1769AA]" />
-                      ) : (
-                        <Plus className="w-4 h-4" />
-                      )}
-                      <span>
-                        {added ? t.products.addedFeedback : t.productDetail.addToQuoteBtn}
-                      </span>
-                    </button>
-                  </div>
-                </>
               )}
 
-              <a
-                href={buildWhatsAppUrl(whatsappProductMsg, companySettings.whatsapp)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#1769AA] hover:bg-[#10243A] rounded-lg transition-colors"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>{t.productDetail.whatsappBtn}</span>
-              </a>
+              <div className="pt-4 border-t border-[#E2E6EC] space-y-3.5">
+                {companySettings.enableQuoteCart && (
+                  <>
+                    <div className="flex items-center gap-4">
+                      <label className="text-xs font-semibold text-[#0B1F3A]" htmlFor="pdp-qty">
+                        {t.quoteDrawer.qtyLabel}
+                      </label>
+                      <div className="inline-flex items-center bg-[#F5F6F8] border border-[#E2E6EC] rounded-[11px]">
+                        <button
+                          type="button"
+                          onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#0B1F3A] hover:bg-slate-200/70 rounded-s-[11px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
+                          aria-label={language === 'fr' ? 'Diminuer la quantité' : 'إنقاص الكمية'}
+                        >
+                          <Minus className="w-4 h-4" />
+                        </button>
+                        <input
+                          id="pdp-qty"
+                          type="number"
+                          min={1}
+                          max={10000}
+                          value={quantity}
+                          onChange={(e) =>
+                            setQuantity(Math.max(1, Math.min(10000, parseInt(e.target.value, 10) || 1)))
+                          }
+                          className="w-16 min-h-[44px] text-center text-sm font-bold tabular-nums bg-white text-[#0B1F3A] border-x border-[#E2E6EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setQuantity((prev) => Math.min(10000, prev + 1))}
+                          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[#0B1F3A] hover:bg-slate-200/70 rounded-e-[11px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A]"
+                          aria-label={language === 'fr' ? 'Augmenter la quantité' : 'زيادة الكمية'}
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
 
-              <div className="pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] font-medium text-slate-600">
-                <div className="flex items-center gap-2">
-                  <Truck className="w-4 h-4 text-[#1769AA] shrink-0" />
-                  <span>
-                    {language === 'fr' ? 'Livraison partout au Maroc' : 'التوصيل لجميع مدن المغرب'}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Headphones className="w-4 h-4 text-[#1769AA] shrink-0" />
-                  <span>
-                    {language === 'fr' ? 'Support technique WhatsApp' : 'دعم تقني عبر واتساب'}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#1769AA] shrink-0" />
-                  <span>
-                    {language === 'fr' ? 'Offres spéciales B2B & Chantiers' : 'عروض خاصة للشركات والمقاولات'}
-                  </span>
+                    <div className="flex flex-col sm:flex-row gap-3">
+                      <button
+                        type="button"
+                        disabled={isOutOfStock}
+                        onClick={handleQuickQuote}
+                        className={`flex-[1.35] h-[54px] inline-flex items-center justify-center gap-2 px-6 text-sm font-bold rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+                          isOutOfStock
+                            ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                            : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] cursor-pointer shadow-xs'
+                        }`}
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                        <span>
+                          {isOutOfStock
+                            ? language === 'fr'
+                              ? 'Rupture de stock'
+                              : 'نفد المخزون'
+                            : t.productDetail.quickQuoteBtn}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isOutOfStock}
+                        onClick={handleAddToQuote}
+                        className={`flex-1 h-[54px] inline-flex items-center justify-center gap-2 px-5 text-sm font-semibold border-2 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+                          isOutOfStock
+                            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                            : 'text-[#0B1F3A] border-[#0B1F3A] bg-white hover:bg-[#0B1F3A]/5 cursor-pointer'
+                        }`}
+                      >
+                        {added ? (
+                          <Check className="w-4 h-4 text-[#0B1F3A]" />
+                        ) : (
+                          <Plus className="w-4 h-4" />
+                        )}
+                        <span>
+                          {added ? t.products.addedFeedback : t.productDetail.addToQuoteBtn}
+                        </span>
+                      </button>
+                    </div>
+                  </>
+                )}
+
+                <a
+                  href={buildWhatsAppUrl(whatsappProductMsg, companySettings.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B1F3A] hover:bg-[#132f54] rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+                >
+                  <MessageCircle className="w-4 h-4 text-[#D4A017]" />
+                  <span>{t.productDetail.whatsappBtn}</span>
+                </a>
+
+                <div className="pt-3 border-t border-[#E2E6EC] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-[#334155]">
+                  <div className="flex items-center gap-2">
+                    <Truck className="w-4 h-4 text-[#0B1F3A] shrink-0" />
+                    <span>
+                      {language === 'fr' ? 'Livraison partout au Maroc' : 'التوصيل لجميع مدن المغرب'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Headphones className="w-4 h-4 text-[#0B1F3A] shrink-0" />
+                    <span>
+                      {language === 'fr' ? 'Support technique WhatsApp' : 'دعم تقني عبر واتساب'}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-[#0B1F3A] shrink-0" />
+                    <span>
+                      {language === 'fr' ? 'Offres B2B et chantiers' : 'عروض B2B والمقاولات'}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {product.specs.length > 0 && (
-              <div className="space-y-3 pt-2">
-                <h2 className="text-sm font-bold text-[#10243A]">
+              <div className="bg-white border border-[#E2E6EC] rounded-2xl p-6 space-y-3">
+                <h2 className="text-base font-bold text-[#0B1F3A]">
                   {t.productDetail.specsTitle}
                 </h2>
-                <div className="border border-slate-200 rounded-xl overflow-hidden">
+                <div className="border border-[#E2E6EC] rounded-2xl overflow-hidden">
                   <table className="w-full text-sm text-start">
-                    <tbody className="divide-y divide-slate-200">
+                    <tbody className="divide-y divide-[#E2E6EC]">
                       {product.specs.map((spec, idx) => (
-                        <tr key={`${spec.label.fr}-${idx}`} className="bg-white odd:bg-[#F4F6F8]/60">
-                          <th className="py-3 px-4 font-semibold text-[#10243A] text-start w-2/5">
+                        <tr key={`${spec.label.fr}-${idx}`} className="bg-white odd:bg-[#F5F6F8]">
+                          <th className="py-3 px-4 font-semibold text-[#0B1F3A] text-start w-2/5">
                             {spec.label[language]}
                           </th>
-                          <td className="py-3 px-4 text-slate-600 tabular-nums">
+                          <td className="py-3 px-4 text-[#334155] tabular-nums">
                             {spec.value[language]}
                           </td>
                         </tr>
@@ -462,8 +470,8 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
         </div>
 
         {relatedProducts.length > 0 && (
-          <section className="mt-16 pt-12 border-t border-slate-200">
-            <h2 className="text-xl sm:text-2xl font-bold text-[#10243A] mb-6">
+          <section className="mt-16 pt-12 border-t border-[#E2E6EC]">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] mb-6">
               {t.productDetail.relatedTitle}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -471,7 +479,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                 <ProductCard
                   key={rel.id}
                   product={rel}
-                  onSelectProduct={(s) => onNavigate(`/products/${s}`)}
+                  onSelectProduct={(nextSlug) => onNavigate(`/products/${nextSlug}`)}
                 />
               ))}
             </div>
@@ -479,9 +487,44 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
         )}
       </div>
 
+      {/* Mobile Sticky Bottom Action Bar */}
+      {companySettings.enableQuoteCart && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E2E6EC] px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+          {companySettings.showPrices && (
+            <div className="min-w-0">
+              <p className="text-lg font-bold text-[#0B1F3A] tabular-nums leading-tight" dir="ltr">
+                {effectivePrice.toFixed(2)} {currency}
+              </p>
+              <p className="text-[11px] text-[#475569] truncate">
+                {t.products.priceLabel}
+              </p>
+            </div>
+          )}
+          <button
+            type="button"
+            disabled={isOutOfStock}
+            onClick={handleQuickQuote}
+            className={`flex-1 max-w-[230px] h-[46px] inline-flex items-center justify-center gap-2 px-4 text-sm font-bold rounded-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+              isOutOfStock
+                ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] cursor-pointer'
+            }`}
+          >
+            <ShoppingCart className="w-4 h-4" />
+            <span>
+              {isOutOfStock
+                ? language === 'fr'
+                  ? 'Rupture de stock'
+                  : 'نفد المخزون'
+                : t.productDetail.quickQuoteBtn}
+            </span>
+          </button>
+        </div>
+      )}
+
       {zoomOpen && mainImageUrl && (
         <div
-          className="fixed inset-0 z-50 bg-[#10243A]/85 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0B1F3A]/85 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setZoomOpen(false)}
           role="dialog"
           aria-modal="true"
@@ -491,7 +534,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
             type="button"
             onClick={() => setZoomOpen(false)}
             aria-label={language === 'fr' ? 'Fermer' : 'إغلاق'}
-            className="absolute top-4 end-4 p-2.5 rounded-full bg-white text-[#10243A] hover:bg-slate-100 shadow-lg cursor-pointer"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center absolute top-4 end-4 p-2.5 rounded-full bg-white text-[#0B1F3A] hover:bg-slate-100 shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -499,7 +542,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
             src={mainImageUrl}
             alt={product.name[language]}
             onClick={(e) => e.stopPropagation()}
-            className="max-w-full max-h-[88vh] object-contain rounded-xl bg-white shadow-2xl"
+            className="max-w-full max-h-[88vh] object-contain rounded-[20px] bg-white shadow-2xl"
           />
         </div>
       )}
