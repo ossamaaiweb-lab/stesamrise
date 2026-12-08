@@ -1,4 +1,5 @@
 import { Request, Response, Router } from 'express';
+import { resolveProductPriceDisplay } from '../../lib/priceDisplay.ts';
 import { InquiryPayload, Language, QuotePayload } from '../../shared/catalogTypes.ts';
 import { asyncHandler } from '../asyncHandler.ts';
 import { serverDb } from '../database.ts';
@@ -246,13 +247,10 @@ publicRouter.get(
     ].join(',');
 
     const lines = products.map((p) => {
-      const hasDiscount =
-        typeof p.discountPriceMad === 'number' &&
-        p.discountPriceMad > 0 &&
-        p.discountPriceMad < p.priceMad;
+      const { activePrice, crossedPrice } = resolveProductPriceDisplay(p);
+      const regularPrice = crossedPrice ?? activePrice;
+      const salePrice = crossedPrice !== null ? activePrice : null;
 
-      // In this catalog, discountPriceMad is sometimes used as crossed-out old price;
-      // use the lower selling price as active price if needed, or standard priceMad.
       const availability =
         p.availabilityStatus === 'out_of_stock'
           ? 'out of stock'
@@ -260,7 +258,10 @@ publicRouter.get(
           ? 'available for order'
           : 'in stock';
 
-      const rawImg = p.image || '/assets/ste-sam-rise-logo.jpg';
+      const rawImg =
+        p.image && !p.image.startsWith('data:')
+          ? p.image
+          : '/assets/ste-sam-rise-logo.jpg';
       const imageLink = rawImg.startsWith('/') ? `${origin}${rawImg}` : rawImg;
       const productLink = `${origin}/products/${p.slug}`;
       const brandName = (p.brandId && brandMap.get(p.brandId)) || 'STE SAM RISE';
@@ -271,8 +272,8 @@ publicRouter.get(
         escapeCsvCell((p.shortDescription.fr || p.name.fr).slice(0, 9999)),
         escapeCsvCell(availability),
         escapeCsvCell('new'),
-        escapeCsvCell(`${p.priceMad.toFixed(2)} ${currency}`),
-        escapeCsvCell(hasDiscount ? `${p.discountPriceMad!.toFixed(2)} ${currency}` : ''),
+        escapeCsvCell(`${regularPrice.toFixed(2)} ${currency}`),
+        escapeCsvCell(salePrice !== null ? `${salePrice.toFixed(2)} ${currency}` : ''),
         escapeCsvCell(productLink),
         escapeCsvCell(imageLink),
         escapeCsvCell(brandName),
