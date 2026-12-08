@@ -21,6 +21,14 @@
   ],
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/index?seoFile=sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/index?seoFile=robots"
+    },
+    {
       "source": "/products/:slug",
       "has": [
         {

@@ -12838,6 +12838,77 @@ publicRouter.get(
     await renderProductShareHtml(req, res, req.params.slug);
   })
 );
+function getPublicOrigin(req) {
+  const host = req.get("x-forwarded-host") || req.get("host") || "www.stesamrise.com";
+  const proto = req.get("x-forwarded-proto") || req.protocol || "https";
+  const envOrigin = process.env.APP_URL?.trim();
+  return envOrigin && /^https?:\/\/[^/]+$/i.test(envOrigin) ? envOrigin : `${proto}://${host}`;
+}
+async function renderSitemapXml(req, res) {
+  const origin = getPublicOrigin(req);
+  const products = await serverDb.listProducts({ publishedOnly: true });
+  const today = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+  const staticPaths = [
+    { path: "/", priority: "1.0", changefreq: "daily" },
+    { path: "/products", priority: "0.9", changefreq: "daily" },
+    { path: "/categories", priority: "0.8", changefreq: "weekly" },
+    { path: "/brands", priority: "0.7", changefreq: "weekly" },
+    { path: "/about", priority: "0.7", changefreq: "monthly" },
+    { path: "/contact", priority: "0.8", changefreq: "monthly" }
+  ];
+  const urls = staticPaths.map(
+    (entry) => `  <url>
+    <loc>${escapeHtmlAttr(`${origin}${entry.path}`)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${entry.changefreq}</changefreq>
+    <priority>${entry.priority}</priority>
+  </url>`
+  );
+  for (const p of products) {
+    const lastmod = (p.updatedAt || p.createdAt || "").split("T")[0] || today;
+    urls.push(
+      `  <url>
+    <loc>${escapeHtmlAttr(`${origin}/products/${p.slug}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>`
+    );
+  }
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.join(
+    "\n"
+  )}
+</urlset>`;
+  res.setHeader("Content-Type", "application/xml; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=1800");
+  res.send(xml);
+}
+function renderRobotsTxt(req, res) {
+  const origin = getPublicOrigin(req);
+  const txt = [
+    "User-agent: *",
+    "Allow: /",
+    "Disallow: /admin",
+    "Disallow: /admin/login",
+    "Disallow: /api/admin",
+    "",
+    `Sitemap: ${origin}/sitemap.xml`
+  ].join("\n");
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=3600");
+  res.send(txt);
+}
+publicRouter.get(
+  "/sitemap.xml",
+  asyncHandler(async (req, res) => {
+    await renderSitemapXml(req, res);
+  })
+);
+publicRouter.get("/robots.txt", (req, res) => {
+  renderRobotsTxt(req, res);
+});
 
 // src/server/app.ts
 function createRateLimiter(windowMs, maxRequests) {
@@ -12879,6 +12950,14 @@ function createApp() {
   app2.use("/api/media", mediaRouter);
   app2.use(express2.json({ limit: "512kb" }));
   app2.use((req, res, next) => {
+    if (req.query.seoFile === "sitemap" || req.path === "/sitemap.xml") {
+      void renderSitemapXml(req, res).catch(next);
+      return;
+    }
+    if (req.query.seoFile === "robots" || req.path === "/robots.txt") {
+      renderRobotsTxt(req, res);
+      return;
+    }
     if (typeof req.query.shareSlug === "string" && req.query.shareSlug.trim()) {
       void renderProductShareHtml(req, res, req.query.shareSlug).catch(next);
       return;
