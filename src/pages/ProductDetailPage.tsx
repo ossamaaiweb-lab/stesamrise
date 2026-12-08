@@ -371,7 +371,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                         type="button"
                         disabled={isOutOfStock}
                         onClick={handleQuickQuote}
-                        className={`flex-[1.35] h-[54px] inline-flex items-center justify-center gap-2 px-6 text-sm font-bold rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+                        className={`w-full sm:w-auto sm:flex-[1.35] min-h-[54px] inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
                           isOutOfStock
                             ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                             : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] cursor-pointer shadow-xs'
@@ -391,7 +391,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                         type="button"
                         disabled={isOutOfStock}
                         onClick={handleAddToQuote}
-                        className={`flex-1 h-[54px] inline-flex items-center justify-center gap-2 px-5 text-sm font-semibold border-2 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+                        className={`w-full sm:w-auto sm:flex-1 min-h-[54px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold border-2 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
                           isOutOfStock
                             ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
                             : 'text-[#0B1F3A] border-[#0B1F3A] bg-white hover:bg-[#0B1F3A]/5 cursor-pointer'
