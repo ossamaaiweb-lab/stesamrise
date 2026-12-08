@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { submitPublicQuoteRequest } from '../lib/apiService';
 import { trackMetaLead } from '../lib/metaPixel';
 import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import {
@@ -21,6 +22,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
   const { products, companySettings } = useSiteData();
 
   const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -50,7 +52,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
       .toFixed(2)
   );
 
-  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+  const handleWhatsAppSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -65,6 +67,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
     const orderPayload: WhatsAppOrder = {
       customerName: fullName.trim(),
+      phone: phone.trim() || undefined,
       address: city.trim(),
       items: items.map((item) => ({
         sku: item.reference,
@@ -74,6 +77,29 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
         unitPrice: resolveLiveUnitPrice(item),
       })),
     };
+
+    // Persist quote request to Neon database so it appears in /admin
+    void submitPublicQuoteRequest(
+      {
+        fullName: fullName.trim(),
+        email: '',
+        phone: phone.trim(),
+        city: city.trim(),
+        language,
+        items: items.map((item) => ({
+          productId: item.productId,
+          reference: item.reference,
+          productNameFr: item.name.fr,
+          productNameAr: item.name.ar,
+          variant: item.variant,
+          quantity: item.quantity,
+          unitPriceMad: resolveLiveUnitPrice(item),
+        })),
+      },
+      products
+    ).catch(() => {
+      // Non-fatal: still open WhatsApp even if offline
+    });
 
     trackMetaLead(estimatedTotal);
     openWhatsApp(orderPayload, companySettings.whatsapp);
@@ -240,7 +266,12 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
               </div>
 
               <div className="px-4 py-3 bg-[#10243A] text-white rounded-xl flex items-center justify-between">
-                <span className="text-xs font-semibold">{t.quoteDrawer.estimatedTotal}</span>
+                <div>
+                  <span className="text-xs font-semibold block">{t.quoteDrawer.estimatedTotal}</span>
+                  <span className="text-[10px] text-slate-300">
+                    {language === 'fr' ? 'Prix TTC (TVA 20% incluse)' : 'السعر شامل الضريبة (TTC)'}
+                  </span>
+                </div>
                 <span className="text-base font-bold tabular-nums" dir="ltr">
                   {estimatedTotal.toFixed(2).replace('.', ',')} {currency}
                 </span>
@@ -277,6 +308,16 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
                   />
                 </div>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (errorMsg) setErrorMsg('');
+                  }}
+                  placeholder={language === 'fr' ? 'Téléphone (optionnel)' : 'رقم الهاتف (اختياري)'}
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
+                />
 
                 <button
                   type="submit"

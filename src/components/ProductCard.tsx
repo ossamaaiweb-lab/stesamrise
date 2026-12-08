@@ -141,19 +141,28 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
           {companySettings.enableQuoteCart && (
             <button
               type="button"
+              disabled={isOutOfStock}
               onClick={handleDirectAdd}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
-                justAdded
-                  ? 'bg-[#10243A] text-white'
-                  : 'bg-[#F28C28] hover:bg-[#d97719] text-white'
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
+                isOutOfStock
+                  ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                  : justAdded
+                  ? 'bg-[#10243A] text-white cursor-pointer'
+                  : 'bg-[#F28C28] hover:bg-[#d97719] text-white cursor-pointer'
               }`}
             >
-              {justAdded ? (
-                <Check className="w-3.5 h-3.5" />
+              {isOutOfStock ? (
+                <span>{language === 'fr' ? 'Rupture de stock' : 'نفد المخزون'}</span>
               ) : (
-                <ShoppingCart className="w-3.5 h-3.5" />
+                <>
+                  {justAdded ? (
+                    <Check className="w-3.5 h-3.5" />
+                  ) : (
+                    <ShoppingCart className="w-3.5 h-3.5" />
+                  )}
+                  <span>{justAdded ? t.products.addedFeedback : t.products.requestQuote}</span>
+                </>
               )}
-              <span>{justAdded ? t.products.addedFeedback : t.products.requestQuote}</span>
             </button>
           )}
 

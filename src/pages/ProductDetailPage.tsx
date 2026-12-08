@@ -304,17 +304,33 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   <div className="flex flex-col sm:flex-row gap-3">
                     <button
                       type="button"
+                      disabled={product.availabilityStatus === 'out_of_stock'}
                       onClick={handleQuickQuote}
-                      className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#F28C28] hover:bg-[#d97719] rounded-lg transition-colors cursor-pointer"
+                      className={`flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-lg transition-colors ${
+                        product.availabilityStatus === 'out_of_stock'
+                          ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                          : 'text-white bg-[#F28C28] hover:bg-[#d97719] cursor-pointer'
+                      }`}
                     >
                       <ShoppingCart className="w-4 h-4" />
-                      <span>{t.productDetail.quickQuoteBtn}</span>
+                      <span>
+                        {product.availabilityStatus === 'out_of_stock'
+                          ? language === 'fr'
+                            ? 'Rupture de stock'
+                            : 'نفد المخزون'
+                          : t.productDetail.quickQuoteBtn}
+                      </span>
                     </button>
 
                     <button
                       type="button"
+                      disabled={product.availabilityStatus === 'out_of_stock'}
                       onClick={handleAddToQuote}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#10243A] bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer"
+                      className={`inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border border-slate-200 rounded-lg transition-colors ${
+                        product.availabilityStatus === 'out_of_stock'
+                          ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                          : 'text-[#10243A] bg-white hover:bg-slate-100 cursor-pointer'
+                      }`}
                     >
                       {added ? (
                         <Check className="w-4 h-4 text-[#1769AA]" />

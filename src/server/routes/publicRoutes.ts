@@ -152,8 +152,20 @@ publicRouter.post(
     const language: Language = isValidLanguage(body.language) ? body.language : 'fr';
     const rawItems = Array.isArray(body.items) ? body.items : [];
 
-    if (fullName.length < 2 || !isValidEmail(email) || !isValidPhone(phone)) {
-      res.status(400).json({ error: 'Valid contact details (name, email, phone) are required.' });
+    if (fullName.length < 2) {
+      res.status(400).json({ error: 'Valid full name is required.' });
+      return;
+    }
+    if (email && !isValidEmail(email)) {
+      res.status(400).json({ error: 'Valid email address is required.' });
+      return;
+    }
+    if (phone && !isValidPhone(phone)) {
+      res.status(400).json({ error: 'Valid phone number is required.' });
+      return;
+    }
+    if (!email && !phone && !city) {
+      res.status(400).json({ error: 'City, phone, or email is required.' });
       return;
     }
     if (rawItems.length === 0 || rawItems.length > 50) {

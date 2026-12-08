@@ -5,7 +5,12 @@ import { serverDb } from './database.ts';
 const SESSION_SECRET =
   process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16
     ? process.env.ADMIN_SESSION_SECRET
-    : crypto.randomBytes(32).toString('hex');
+    : (() => {
+        if (process.env.NODE_ENV === 'production') {
+          console.warn('SECURITY WARNING: ADMIN_SESSION_SECRET is missing or < 16 chars in production.');
+        }
+        return crypto.randomBytes(32).toString('hex');
+      })();
 
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
 export const ADMIN_COOKIE_NAME = 'samrise_admin_session';
@@ -67,9 +72,13 @@ export function hasEnvPasscode(): boolean {
 }
 
 export function verifyAdminEmail(candidateEmail: string): boolean {
+  const normalized = candidateEmail.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalized) || normalized.length > 160) {
+    return false;
+  }
   const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   if (!envEmail) return true;
-  return candidateEmail.trim().toLowerCase() === envEmail;
+  return normalized === envEmail;
 }
 
 export async function isAdminInitialized(): Promise<boolean> {

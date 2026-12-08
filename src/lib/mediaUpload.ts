@@ -48,8 +48,10 @@ async function optimizeImageBlob(
         return;
       }
 
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
       ctx.drawImage(img, 0, 0, width, height);
-      const targetMime = 'image/webp';
+      const targetMime = 'image/jpeg';
       canvas.toBlob(
         (compressed) => {
           if (compressed && compressed.size > 0 && (compressed.size <= file.size || file.size > 1_500_000)) {
@@ -57,14 +59,14 @@ async function optimizeImageBlob(
             resolve({
               blob: compressed,
               mimeType: targetMime,
-              fileName: `${cleanBase}.webp`,
+              fileName: `${cleanBase}.jpg`,
             });
           } else {
             resolve({ blob: file, mimeType: file.type, fileName: file.name });
           }
         },
         targetMime,
-        0.8
+        0.82
       );
     };
 

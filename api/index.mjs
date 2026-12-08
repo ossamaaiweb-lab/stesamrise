@@ -11404,7 +11404,12 @@ var ServerDatabase = class {
 var serverDb = new ServerDatabase();
 
 // src/server/auth.ts
-var SESSION_SECRET = process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16 ? process.env.ADMIN_SESSION_SECRET : crypto2.randomBytes(32).toString("hex");
+var SESSION_SECRET = process.env.ADMIN_SESSION_SECRET && process.env.ADMIN_SESSION_SECRET.length >= 16 ? process.env.ADMIN_SESSION_SECRET : (() => {
+  if (process.env.NODE_ENV === "production") {
+    console.warn("SECURITY WARNING: ADMIN_SESSION_SECRET is missing or < 16 chars in production.");
+  }
+  return crypto2.randomBytes(32).toString("hex");
+})();
 var TOKEN_TTL_MS = 1e3 * 60 * 60 * 8;
 var ADMIN_COOKIE_NAME = "samrise_admin_session";
 function getEncryptionKey() {
@@ -11458,9 +11463,13 @@ function hasEnvPasscode() {
   return Boolean(pass && pass.length > 0);
 }
 function verifyAdminEmail(candidateEmail) {
+  const normalized = candidateEmail.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(normalized) || normalized.length > 160) {
+    return false;
+  }
   const envEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   if (!envEmail) return true;
-  return candidateEmail.trim().toLowerCase() === envEmail;
+  return normalized === envEmail;
 }
 async function isAdminInitialized() {
   return hasEnvPasscode() || Boolean(await serverDb.getAdminHash());
@@ -12654,8 +12663,20 @@ publicRouter.post(
     const notes = sanitizeString(body.notes, 1500);
     const language = isValidLanguage(body.language) ? body.language : "fr";
     const rawItems = Array.isArray(body.items) ? body.items : [];
-    if (fullName.length < 2 || !isValidEmail(email) || !isValidPhone(phone)) {
-      res.status(400).json({ error: "Valid contact details (name, email, phone) are required." });
+    if (fullName.length < 2) {
+      res.status(400).json({ error: "Valid full name is required." });
+      return;
+    }
+    if (email && !isValidEmail(email)) {
+      res.status(400).json({ error: "Valid email address is required." });
+      return;
+    }
+    if (phone && !isValidPhone(phone)) {
+      res.status(400).json({ error: "Valid phone number is required." });
+      return;
+    }
+    if (!email && !phone && !city) {
+      res.status(400).json({ error: "City, phone, or email is required." });
       return;
     }
     if (rawItems.length === 0 || rawItems.length > 50) {
