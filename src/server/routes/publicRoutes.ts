@@ -273,3 +273,85 @@ publicRouter.get(
     res.send(`\uFEFF${header}\n${lines.join('\n')}`);
   })
 );
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+async function renderProductShareHtml(req: Request, res: Response, rawSlug: unknown) {
+  const slug = sanitizeString(rawSlug, 140);
+  const product = slug ? await serverDb.getProductBySlug(slug) : undefined;
+  const settings = await serverDb.getCompanySettings();
+
+  const host = req.get('x-forwarded-host') || req.get('host') || 'www.stesamrise.com';
+  const proto = req.get('x-forwarded-proto') || req.protocol || 'https';
+  const envOrigin = process.env.APP_URL?.trim();
+  const origin =
+    envOrigin && /^https?:\/\/[^/]+$/i.test(envOrigin) ? envOrigin : `${proto}://${host}`;
+  const currency = settings.currency || 'MAD';
+
+  if (!product || !product.published) {
+    res.redirect(302, `${origin}/products`);
+    return;
+  }
+
+  const title = `${product.name.fr} (${product.reference}) — ${product.priceMad} ${currency} | STE SAM RISE`;
+  const description =
+    product.shortDescription.fr ||
+    `${product.name.fr} — ${product.priceMad} ${currency} sur STE SAM RISE`;
+  const rawImg = product.image || '/assets/ste-sam-rise-logo.jpg';
+  const imageUrl = rawImg.startsWith('/') ? `${origin}${rawImg}` : rawImg;
+  const productUrl = `${origin}/products/${product.slug}`;
+
+  const html = `<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtmlAttr(title)}</title>
+  <meta name="description" content="${escapeHtmlAttr(description)}" />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="STE SAM RISE" />
+  <meta property="og:title" content="${escapeHtmlAttr(title)}" />
+  <meta property="og:description" content="${escapeHtmlAttr(description)}" />
+  <meta property="og:url" content="${escapeHtmlAttr(productUrl)}" />
+  <meta property="og:image" content="${escapeHtmlAttr(imageUrl)}" />
+  <meta property="og:image:alt" content="${escapeHtmlAttr(product.name.fr)}" />
+  <meta property="product:price:amount" content="${product.priceMad.toFixed(2)}" />
+  <meta property="product:price:currency" content="${escapeHtmlAttr(currency)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${escapeHtmlAttr(title)}" />
+  <meta name="twitter:description" content="${escapeHtmlAttr(description)}" />
+  <meta name="twitter:image" content="${escapeHtmlAttr(imageUrl)}" />
+  <meta http-equiv="refresh" content="0;url=${escapeHtmlAttr(productUrl)}" />
+</head>
+<body>
+  <p>Redirection vers <a href="${escapeHtmlAttr(productUrl)}">${escapeHtmlAttr(product.name.fr)}</a>...</p>
+</body>
+</html>`;
+
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.send(html);
+}
+
+publicRouter.get(
+  '/index',
+  asyncHandler(async (req: Request, res: Response) => {
+    if (typeof req.query.shareSlug === 'string' && req.query.shareSlug) {
+      await renderProductShareHtml(req, res, req.query.shareSlug);
+      return;
+    }
+    res.status(404).json({ error: 'API endpoint not found.' });
+  })
+);
+
+publicRouter.get(
+  '/share/:slug',
+  asyncHandler(async (req: Request, res: Response) => {
+    await renderProductShareHtml(req, res, req.params.slug);
+  })
+);

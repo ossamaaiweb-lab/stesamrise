@@ -21,6 +21,17 @@
   ],
   "rewrites": [
     {
+      "source": "/products/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|WhatsApp|Twitterbot|LinkedInBot|Slackbot|TelegramBot).*"
+        }
+      ],
+      "destination": "/api/index?shareSlug=:slug"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index"
     },

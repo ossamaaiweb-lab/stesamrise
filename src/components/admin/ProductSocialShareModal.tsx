@@ -185,6 +185,17 @@ export function ProductSocialShareModal({
     }
   };
 
+  const handleFacebookShareClick = async () => {
+    try {
+      await navigator.clipboard.writeText(caption);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 4000);
+    } catch {
+      // ignore clipboard errors
+    }
+    window.open(facebookShareUrl, '_blank', 'noopener,noreferrer');
+  };
+
   const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(caption)}`;
   const facebookShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
     productUrl
@@ -238,16 +249,15 @@ export function ProductSocialShareModal({
                   <ExternalLink className="w-3 h-3 opacity-80" />
                 </a>
 
-                <a
-                  href={facebookShareUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#1877F2] hover:bg-[#1465d0] rounded-lg"
+                <button
+                  type="button"
+                  onClick={handleFacebookShareClick}
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#1877F2] hover:bg-[#1465d0] rounded-lg cursor-pointer"
                 >
                   <Facebook className="w-4 h-4" />
                   <span>{language === 'fr' ? 'Partager sur Facebook' : 'مشاركة عبر فيسبوك'}</span>
                   <ExternalLink className="w-3 h-3 opacity-80" />
-                </a>
+                </button>
 
                 <button
                   type="button"
