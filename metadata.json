@@ -1,6 +1,6 @@
 {
-  "name": "STE SAM GOLD",
-  "description": "Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et matériel électrique au Maroc.",
+  "name": "STE SAM RISE",
+  "description": "Fournisseur professionnel au Maroc : Équipements Électriques, Éclairage Public et Solutions Domotiques.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

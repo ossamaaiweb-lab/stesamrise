@@ -9777,10 +9777,10 @@ export const SEED_HOMEPAGE_SECTIONS: HomepageSectionConfig[] = [
     displayOrder: 1,
     visible: true,
     bgImage: HERO_IMAGE,
-    eyebrowFr: 'Distribution Industrielle & Électrique · Maroc',
-    eyebrowAr: 'التوزيع الصناعي والكهربائي · المغرب',
-    titleFr: 'Votre partenaire de confiance en Boulonnerie, Visserie et Matériel Électrique',
-    titleAr: 'شريككم الموثوق في مجال البراغي ومستلزمات التثبيت والمعدات الكهربائية',
+    eyebrowFr: 'Équipements Électriques • Éclairage Public • Solutions Domotiques',
+    eyebrowAr: 'المعدات الكهربائية • الإنارة العمومية • الحلول الذكية',
+    titleFr: 'Votre partenaire de confiance en Équipements Électriques, Éclairage Public et Solutions Domotiques',
+    titleAr: 'شريككم الموثوق في المعدات الكهربائية والإنارة العمومية والحلول الذكية (Domotique)',
     subtitleFr:
       'Découvrez une large gamme de produits de qualité pour répondre aux besoins des professionnels et des particuliers.',
     subtitleAr: 'اكتشفوا مجموعة واسعة من المنتجات عالية الجودة لتلبية احتياجات المهنيين والأفراد.',
@@ -9798,12 +9798,12 @@ export const SEED_HOMEPAGE_SECTIONS: HomepageSectionConfig[] = [
     visible: true,
     eyebrowFr: 'Gammes de produits',
     eyebrowAr: 'تشكيلة المنتجات',
-    titleFr: 'Familles techniques pour tous vos projets',
-    titleAr: 'فئات متخصصة لجميع مشاريعكم',
+    titleFr: 'Nos spécialités pour tous vos projets',
+    titleAr: 'تخصصاتنا لجميع مشاريعكم',
     subtitleFr:
-      'De l’assemblage mécanique lourd à l’équipement électrique domestique et tertiaire, parcourez nos univers spécialisés.',
+      'Équipements Électriques, Éclairage Public et Solutions Domotiques pour bâtiments, chantiers et espaces résidentiels.',
     subtitleAr:
-      'من أدوات التثبيت الميكانيكي الثقيل إلى المعدات الكهربائية المنزلية والتجارية، تصفحوا أقسامنا المتخصصة.',
+      'المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique) للمشاريع والأوراش والمباني.',
     featuredCategoryIds: [],
   },
   {
@@ -9856,11 +9856,11 @@ export const SEED_HOMEPAGE_SECTIONS: HomepageSectionConfig[] = [
     eyebrowFr: 'À propos de nous',
     eyebrowAr: 'نبذة عنا',
     titleFr: 'Un partenaire fiable pour les professionnels et les particuliers au Maroc',
-    titleAr: 'مورد مهني موثوق لمستلزمات التثبيت والمعدات الكهربائية في المغرب',
+    titleAr: 'مورد مهني موثوق للمعدات الكهربائية والإنارة العمومية والحلول الذكية في المغرب',
     bodyFr:
-      'Nous accompagnons les entreprises industrielles, installateurs électriciens, artisans et particuliers dans l’approvisionnement en boulonnerie, visserie, quincaillerie technique et matériel électrique domestique. Notre priorité repose sur la clarté de l’offre, la disponibilité des gammes essentielles et la réactivité sur chaque demande de devis.',
+      'Nous accompagnons les entreprises, installateurs électriciens, architectes et particuliers dans l’approvisionnement en Équipements Électriques, Éclairage Public et Solutions Domotiques. Notre priorité repose sur la clarté de l’offre, la disponibilité des gammes essentielles et la réactivité sur chaque demande de devis.',
     bodyAr:
-      'نواكب الشركات الصناعية والمقاولات والكهربائيين والأفراد في التزود بالبراغي والمسامير والخردوات التقنية والمعدات الكهربائية المنزلية. نركز على وضوح المواصفات وتوفر الفئات الأساسية وسرعة الاستجابة لكل طلب عرض سعر.',
+      'نواكب الشركات والمقاولات والكهربائيين والأفراد في التزود بالمعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique). نركز على وضوح المواصفات وتوفر الفئات الأساسية وسرعة الاستجابة لكل طلب عرض سعر.',
     primaryBtnLabelFr: 'Découvrir notre entreprise',
     primaryBtnLabelAr: 'تعرفوا على شركتنا',
     primaryBtnLink: '/about',
@@ -9890,25 +9890,25 @@ export const SEED_WEBSITE_CONTENT: WebsiteContentRecord[] = [
     titleFr: 'À propos de STE SAM RISE',
     titleAr: 'من نحن — شركة STE SAM RISE',
     subtitleFr:
-      'Votre distributeur dédié aux solutions de fixation mécanique, quincaillerie technique et équipements électriques au Maroc.',
+      'Votre spécialiste au Maroc en Équipements Électriques, Éclairage Public et Solutions Domotiques.',
     subtitleAr:
-      'شريككم المتخصص في توزيع مستلزمات التثبيت الصناعي والخردوات والمعدات الكهربائية في المغرب.',
+      'شريككم المتخصص في المغرب للمعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique).',
     bodyFr:
-      'STE SAM RISE est structurée pour répondre aux besoins quotidiens d’approvisionnement en boulonnerie, visserie, fixations industrielles, câblage et appareillage électrique. Que vous gériez un chantier de construction, un atelier de maintenance ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
+      'STE SAM RISE est structurée pour répondre aux besoins quotidiens d’approvisionnement en Équipements Électriques, Éclairage Public et Solutions Domotiques. Que vous gériez un chantier, un projet d’infrastructure ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
     bodyAr:
-      'تأسست شركة STE SAM RISE لتلبية متطلبات التزود اليومي بالبراغي ومسامير التثبيت والخردوات المهنية والكابلات والأجهزة الكهربائية. سواء كنتم تديرون ورش بناء أو مصنعاً أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
+      'تأسست شركة STE SAM RISE لتلبية متطلبات التزود اليومي بالمعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique). سواء كنتم تديرون مشروعاً عمومياً أو ورش بناء أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
     missionTitleFr: 'Notre mission',
     missionTitleAr: 'رسالتنا',
     missionBodyFr:
-      'Simplifier l’accès à des fournitures industrielles et électriques fiables au Maroc, grâce à une information produit structurée, une écoute technique attentive et des devis établis avec transparence.',
+      'Simplifier l’accès aux équipements électriques, à l’éclairage public et aux solutions domotiques fiables au Maroc, grâce à une information produit structurée, une écoute technique attentive et des devis établis avec transparence.',
     missionBodyAr:
-      'تيسير الحصول على مستلزمات التثبيت والمعدات الكهربائية الموثوقة في المغرب من خلال مواصفات تقنية دقيقة وخدمة مرافقة سريعة وعروض أسعار شفافة.',
+      'تيسير الحصول على المعدات الكهربائية وحلول الإنارة العمومية والأنظمة الذكية الموثوقة في المغرب من خلال مواصفات تقنية دقيقة وخدمة مرافقة سريعة وعروض أسعار شفافة.',
     visionTitleFr: 'Notre vision',
     visionTitleAr: 'رؤيتنا',
     visionBodyFr:
-      'Devenir une référence de confiance pour l’approvisionnement B2B et particulier en réunissant sous une même enseigne l’exigence des standards industriels de fixation et la modernité des solutions électriques et LED.',
+      'Devenir une référence de confiance pour l’approvisionnement B2B et particulier en réunissant sous une même enseigne Équipements Électriques, Éclairage Public et Solutions Domotiques.',
     visionBodyAr:
-      'أن نكون المرجع الأول لثقة المهنيين والأفراد عبر الجمع بين صرامة معايير التثبيت الصناعي وحداثة حلول الكهرباء وإضاءة LED.',
+      'أن نكون المرجع الأول لثقة المهنيين والأفراد عبر الجمع تحت سقف واحد بين المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique).',
   },
   {
     id: 'company_values',
@@ -9963,18 +9963,18 @@ export const SEED_WEBSITE_CONTENT: WebsiteContentRecord[] = [
         titleFr: 'Qualité des produits',
         titleAr: 'جودة المنتجات',
         descriptionFr:
-          'Sélection rigoureuse de fixations mécaniques et composants électriques adaptés aux exigences des chantiers et bâtiments.',
+          'Sélection rigoureuse d’équipements électriques, d’éclairage public et de solutions domotiques conformes aux exigences des projets modernes.',
         descriptionAr:
-          'انتقاء دقيق لمستلزمات التثبيت والمكونات الكهربائية بما يلائم متطلبات الأوراش والمباني.',
+          'انتقاء دقيق للمعدات الكهربائية وحلول الإنارة العمومية والأنظمة الذكية بما يلائم متطلبات المشاريع الحديثة.',
       },
       {
         id: 'srv-2',
         titleFr: 'Large choix de références',
         titleAr: 'تنوع كبير في المنتجات',
         descriptionFr:
-          'Des solutions complémentaires réunies au même endroit : boulonnerie, quincaillerie, câblage, protection et éclairage LED.',
+          'Des solutions complémentaires réunies au même endroit : Équipements Électriques, Éclairage Public et Solutions Domotiques.',
         descriptionAr:
-          'حلول متكاملة في مكان واحد: البراغي، الخردوات، الكابلات، القواطع، المفاتيح وإضاءة LED.',
+          'حلول متكاملة في مكان واحد: المعدات الكهربائية، الإنارة العمومية، والحلول الذكية (Domotique).',
       },
       {
         id: 'srv-3',
@@ -10028,9 +10028,9 @@ export const SEED_COMPANY_SETTINGS: CompanySettingsRecord = {
   companyNameAr: 'شركة STE SAM RISE',
   logoUrl: DEFAULT_LOGO_URL,
   shortDescriptorFr:
-    'Distribution industrielle de boulonnerie, visserie, quincaillerie et matériel électrique au Maroc.',
+    'Équipements Électriques • Éclairage Public • Solutions Domotiques au Maroc.',
   shortDescriptorAr:
-    'توزيع احترافي للبراغي ومستلزمات التثبيت والخردوات والمعدات الكهربائية في المغرب.',
+    'المعدات الكهربائية • الإنارة العمومية • الحلول الذكية (Domotique) في المغرب.',
   phone: '+212 6 61 85 59 18',
   whatsapp: '212661855918',
   email: 'contact@stesamgold.example',
@@ -10059,40 +10059,40 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'home',
     pageKey: 'home',
-    titleFr: 'STE SAM RISE – Boulonnerie, Visserie & Matériel Électrique Maroc',
-    titleAr: 'شركة STE SAM RISE – بيع البراغي والمعدات الكهربائية في المغرب',
+    titleFr: 'STE SAM RISE – Équipements Électriques • Éclairage Public • Solutions Domotiques',
+    titleAr: 'شركة STE SAM RISE – المعدات الكهربائية • الإنارة العمومية • الحلول الذكية',
     descriptionFr:
-      'Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et matériel électrique domestique au Maroc. Demandez votre devis.',
+      'Fournisseur professionnel au Maroc : Équipements Électriques, Éclairage Public et Solutions Domotiques. Demandez votre devis.',
     descriptionAr:
-      'مورد مهني للبراغي وأدوات التثبيت والمعدات الكهربائية المنزلية والصناعية والكابلات وإضاءة LED في المغرب.',
-    ogTitleFr: 'STE SAM RISE – Distribution Industrielle & Électrique Maroc',
-    ogTitleAr: 'شركة STE SAM RISE – التوزيع الصناعي والكهربائي في المغرب',
-    ogDescriptionFr: 'Boulonnerie, visserie, quincaillerie, matériel électrique et éclairage LED.',
-    ogDescriptionAr: 'براغي، خردوات، معدات كهربائية وإضاءة LED في المغرب.',
+      'مورد مهني في المغرب: المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique). اطلبوا عرض سعر.',
+    ogTitleFr: 'STE SAM RISE – Équipements Électriques • Éclairage Public • Solutions Domotiques',
+    ogTitleAr: 'شركة STE SAM RISE – المعدات الكهربائية • الإنارة العمومية • الحلول الذكية',
+    ogDescriptionFr: 'Équipements Électriques, Éclairage Public et Solutions Domotiques au Maroc.',
+    ogDescriptionAr: 'المعدات الكهربائية، الإنارة العمومية والحلول الذكية في المغرب.',
     ogImage: HERO_IMAGE,
   },
   {
     id: 'about',
     pageKey: 'about',
-    titleFr: 'À propos – STE SAM RISE | Quincaillerie & Électricité Maroc',
-    titleAr: 'من نحن – شركة STE SAM RISE | مستلزمات البناء والكهرباء',
+    titleFr: 'À propos – STE SAM RISE | Équipements Électriques & Éclairage Public',
+    titleAr: 'من نحن – شركة STE SAM RISE | المعدات الكهربائية والإنارة العمومية',
     descriptionFr:
-      'Découvrez notre entreprise, notre mission, nos valeurs et notre engagement envers les professionnels et particuliers au Maroc.',
-    descriptionAr: 'تعرفوا على رسالتنا ورؤيتنا وقيمنا والتزامنا تجاه المهنيين والأفراد في المغرب.',
+      'Découvrez notre entreprise, notre mission, nos valeurs et notre expertise en Équipements Électriques, Éclairage Public et Solutions Domotiques au Maroc.',
+    descriptionAr: 'تعرفوا على رسالتنا ورؤيتنا وخدماتنا في المعدات الكهربائية، الإنارة العمومية والحلول الذكية بالمغرب.',
     ogTitleFr: 'À propos de STE SAM RISE',
     ogTitleAr: 'من نحن — شركة STE SAM RISE',
-    ogDescriptionFr: 'Distributeur industriel et électrique au Maroc.',
-    ogDescriptionAr: 'موزع معتمد لمستلزمات التثبيت والمعدات الكهربائية بالمغرب.',
+    ogDescriptionFr: 'Spécialiste en Équipements Électriques, Éclairage Public et Solutions Domotiques au Maroc.',
+    ogDescriptionAr: 'متخصصون في المعدات الكهربائية، الإنارة العمومية والحلول الذكية بالمغرب.',
     ogImage: ABOUT_WAREHOUSE_IMAGE,
   },
   {
     id: 'products',
     pageKey: 'products',
-    titleFr: 'Catalogue Produits – STE SAM RISE | Boulonnerie & Électricité',
-    titleAr: 'كتالوج المنتجات – شركة STE SAM RISE | البراغي والمعدات الكهربائية',
+    titleFr: 'Catalogue Produits – STE SAM RISE | Équipements Électriques & Éclairage',
+    titleAr: 'كتالوج المنتجات – شركة STE SAM RISE | المعدات الكهربائية والإنارة',
     descriptionFr:
-      'Parcourez notre catalogue de boulons, vis, écrous, rondelles, câbles, disjoncteurs, prises et éclairage LED au Maroc.',
-    descriptionAr: 'تصفحوا كتالوج البراغي والمسامير والكابلات والقواطع والمفاتيح وإضاءة LED في المغرب واطلبوا عرض سعر.',
+      'Parcourez notre catalogue d’Équipements Électriques, Éclairage Public et Solutions Domotiques au Maroc.',
+    descriptionAr: 'تصفحوا كتالوج المعدات الكهربائية، الإنارة العمومية والحلول الذكية في المغرب واطلبوا عرض سعر.',
     ogTitleFr: 'Catalogue Produits STE SAM RISE',
     ogTitleAr: 'كتالوج منتجات STE SAM RISE',
     ogDescriptionFr: 'Catalogue complet avec prix en MAD et demande de devis en ligne.',
@@ -10102,11 +10102,11 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
   {
     id: 'categories',
     pageKey: 'categories',
-    titleFr: 'Catégories – STE SAM RISE | Fixations & Équipement Électrique',
-    titleAr: 'فئات المنتجات – شركة STE SAM RISE | أدوات التثبيت والكهرباء',
+    titleFr: 'Catégories – STE SAM RISE | Équipements Électriques & Domotique',
+    titleAr: 'فئات المنتجات – شركة STE SAM RISE | الكهرباء والإنارة والحلول الذكية',
     descriptionFr:
-      'Toutes nos gammes : boulonnerie, visserie, écrous, rondelles, fixations, câbles, interrupteurs, disjoncteurs et LED.',
-    descriptionAr: 'جميع الفئات: البراغي، الصواميل، الحلقات، مستلزمات التثبيت، الكابلات، القواطع، المفاتيح وإضاءة LED.',
+      'Toutes nos gammes : Équipements Électriques, Éclairage Public et Solutions Domotiques.',
+    descriptionAr: 'جميع الفئات: المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique).',
     ogTitleFr: 'Catégories STE SAM RISE',
     ogTitleAr: 'فئات STE SAM RISE',
     ogDescriptionFr: 'Explorez nos familles de produits techniques.',
@@ -10119,12 +10119,12 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
     titleFr: 'Marques Partenaires – STE SAM RISE Maroc',
     titleAr: 'العلامات التجارية والشركاء – شركة STE SAM RISE',
     descriptionFr:
-      'Découvrez nos espaces partenaires dédiés aux fabricants de fixations industrielles et matériel électrique.',
-    descriptionAr: 'مساحة مخصصة للعلامات التجارية الشريكة في مجال البراغي والمعدات الكهربائية.',
+      'Découvrez nos partenaires spécialisés en Équipements Électriques, Éclairage Public et Solutions Domotiques.',
+    descriptionAr: 'شركاؤنا في مجال المعدات الكهربائية، الإنارة العمومية والحلول الذكية.',
     ogTitleFr: 'Marques & Partenaires STE SAM RISE',
     ogTitleAr: 'العلامات التجارية STE SAM RISE',
-    ogDescriptionFr: 'Réseau de fabricants et partenaires industriels.',
-    ogDescriptionAr: 'شبكة الموردين والشركاء الصناعيين.',
+    ogDescriptionFr: 'Réseau de fabricants et partenaires spécialisés.',
+    ogDescriptionAr: 'شبكة الموردين والشركاء.',
     ogImage: DEFAULT_LOGO_URL,
   },
   {
@@ -10133,8 +10133,8 @@ export const SEED_SEO_SETTINGS: SeoSettingsRecord[] = [
     titleFr: 'Contact & Devis – STE SAM RISE Maroc',
     titleAr: 'اتصل بنا – طلب عرض سعر في المغرب | شركة STE SAM RISE',
     descriptionFr:
-      'Contactez notre équipe commerciale par formulaire, téléphone ou WhatsApp pour tout devis en boulonnerie et matériel électrique.',
-    descriptionAr: 'تواصلوا معنا عبر الهاتف أو واتساب أو نموذج الاتصال للحصول على عرض سعر في البراغي والمعدات الكهربائية.',
+      'Contactez notre équipe commerciale par formulaire, téléphone ou WhatsApp pour tout devis en Équipements Électriques, Éclairage Public et Solutions Domotiques.',
+    descriptionAr: 'تواصلوا معنا عبر الهاتف أو واتساب أو نموذج الاتصال للحصول على عرض سعر في المعدات الكهربائية، الإنارة العمومية والحلول الذكية.',
     ogTitleFr: 'Contact STE SAM RISE',
     ogTitleAr: 'تواصل مع شركة STE SAM RISE',
     ogDescriptionFr: 'Service commercial et technique au Maroc.',

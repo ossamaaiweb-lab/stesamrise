@@ -270,6 +270,16 @@ class ServerDatabase {
           ON CONFLICT (id) DO NOTHING
         `;
       }
+    } else {
+      for (let i = 0; i < SEED_HOMEPAGE_SECTIONS.length; i++) {
+        const sec = SEED_HOMEPAGE_SECTIONS[i];
+        await sql`
+          UPDATE homepage_sections
+          SET data = ${JSON.stringify(sec)}::jsonb
+          WHERE id = ${sec.id}
+            AND (data::text ~* 'boulonnerie|visserie|البراغي|التثبيت')
+        `;
+      }
     }
 
     const existingContent = await sql`SELECT COUNT(*)::int AS count FROM website_content`;
@@ -281,6 +291,15 @@ class ServerDatabase {
           ON CONFLICT (id) DO NOTHING
         `;
       }
+    } else {
+      for (const item of SEED_WEBSITE_CONTENT) {
+        await sql`
+          UPDATE website_content
+          SET data = ${JSON.stringify(item)}::jsonb
+          WHERE id = ${item.id}
+            AND (data::text ~* 'boulonnerie|visserie|البراغي|التثبيت')
+        `;
+      }
     }
 
     const existingSettings = await sql`SELECT COUNT(*)::int AS count FROM company_settings`;
@@ -289,6 +308,16 @@ class ServerDatabase {
         INSERT INTO company_settings (id, data)
         VALUES ('main', ${JSON.stringify(SEED_COMPANY_SETTINGS)}::jsonb)
         ON CONFLICT (id) DO NOTHING
+      `;
+    } else {
+      await sql`
+        UPDATE company_settings
+        SET data = jsonb_set(
+          jsonb_set(data, '{shortDescriptorFr}', ${JSON.stringify(SEED_COMPANY_SETTINGS.shortDescriptorFr)}::jsonb),
+          '{shortDescriptorAr}', ${JSON.stringify(SEED_COMPANY_SETTINGS.shortDescriptorAr)}::jsonb
+        )
+        WHERE id = 'main'
+          AND (data::text ~* 'boulonnerie|visserie|البراغي|التثبيت')
       `;
     }
 
@@ -299,6 +328,15 @@ class ServerDatabase {
           INSERT INTO seo_settings (id, data)
           VALUES (${seo.id}, ${JSON.stringify(seo)}::jsonb)
           ON CONFLICT (id) DO NOTHING
+        `;
+      }
+    } else {
+      for (const seo of SEED_SEO_SETTINGS) {
+        await sql`
+          UPDATE seo_settings
+          SET data = ${JSON.stringify(seo)}::jsonb
+          WHERE id = ${seo.id}
+            AND (data::text ~* 'boulonnerie|visserie|البراغي|التثبيت')
         `;
       }
     }

@@ -13,24 +13,24 @@ export const TRANSLATIONS = {
       closeMenu: 'Fermer le menu',
     },
     hero: {
-      kicker: 'Distribution Industrielle & Électrique · Maroc',
-      headline: 'Votre partenaire de confiance en Boulonnerie, Visserie et Matériel Électrique',
+      kicker: 'Équipements Électriques • Éclairage Public • Solutions Domotiques',
+      headline: 'Votre partenaire de confiance en Équipements Électriques, Éclairage Public et Solutions Domotiques',
       subtitle:
         'Découvrez une large gamme de produits de qualité pour répondre aux besoins des professionnels et des particuliers.',
       ctaPrimary: 'Découvrir nos produits',
       ctaSecondary: 'Voir le panier',
       highlights: [
-        { label: 'Boulonnerie & Fixations', detail: 'Chantiers, charpente et ateliers' },
-        { label: 'Câbles & Protection', detail: 'Tableaux, disjoncteurs et filerie' },
-        { label: 'Appareillage & LED', detail: 'Interrupteurs, prises et éclairage' },
+        { label: 'Équipements Électriques', detail: 'Distribution, câblage et protection' },
+        { label: 'Éclairage Public', detail: 'Projecteurs, mâts et luminaires LED' },
+        { label: 'Solutions Domotiques', detail: 'Appareillage connecté et gestion intelligente' },
         { label: 'Devis Rapide B2B & Particuliers', detail: 'Accompagnement technique dédié' },
       ],
     },
     home: {
       categoriesEyebrow: 'Gammes de produits',
-      categoriesTitle: 'Huit familles techniques pour vos projets',
+      categoriesTitle: 'Nos spécialités pour tous vos projets',
       categoriesSubtitle:
-        'De l’assemblage mécanique lourd à l’équipement électrique domestique et tertiaire, parcourez nos univers spécialisés.',
+        'Équipements Électriques, Éclairage Public et Solutions Domotiques pour bâtiments, chantiers et espaces résidentiels.',
       discoverMore: 'Découvrir la gamme',
       whyEyebrow: 'Engagements qualité',
       whyTitle: 'Pourquoi choisir notre entreprise ?',
@@ -38,12 +38,12 @@ export const TRANSLATIONS = {
         {
           title: 'Qualité des produits',
           description:
-            'Sélection rigoureuse de fixations mécaniques et composants électriques adaptés aux exigences des chantiers et bâtiments.',
+            'Sélection rigoureuse d’équipements électriques, d’éclairage public et de solutions domotiques conformes aux exigences des projets modernes.',
         },
         {
           title: 'Large choix de références',
           description:
-            'Des solutions complémentaires réunies au même endroit : boulonnerie, quincaillerie, câblage, protection et éclairage LED.',
+            'Des solutions complémentaires réunies au même endroit : Équipements Électriques, Éclairage Public et Solutions Domotiques.',
         },
         {
           title: 'Prix compétitifs',
@@ -64,7 +64,7 @@ export const TRANSLATIONS = {
       aboutEyebrow: 'À propos de nous',
       aboutTitle: 'Un partenaire fiable pour les professionnels et les particuliers au Maroc',
       aboutBody:
-        'Nous accompagnons les entreprises industrielles, installateurs électriciens, artisans et particuliers dans l’approvisionnement en boulonnerie, visserie, quincaillerie technique et matériel électrique domestique. Notre priorité repose sur la clarté de l’offre, la disponibilité des gammes essentielles et la réactivité sur chaque demande de devis.',
+        'Nous accompagnons les entreprises, installateurs électriciens, architectes et particuliers dans l’approvisionnement en Équipements Électriques, Éclairage Public et Solutions Domotiques. Notre priorité repose sur la clarté de l’offre, la disponibilité des gammes essentielles et la réactivité sur chaque demande de devis.',
       aboutCta: 'Découvrir notre entreprise',
       ctaBannerTitle: 'Besoin d’un produit ou d’un devis ? Contactez notre équipe dès aujourd’hui.',
       ctaBannerSubtitle:
@@ -74,7 +74,7 @@ export const TRANSLATIONS = {
     },
     products: {
       eyebrow: 'Catalogue complet',
-      title: 'Boulonnerie, Visserie & Matériel Électrique',
+      title: 'Équipements Électriques • Éclairage Public • Solutions Domotiques',
       subtitle:
         'Recherchez par référence ou filtrez par famille technique. Ajoutez vos articles à la liste de devis ou contactez-nous directement sur WhatsApp.',
       demoBanner:
@@ -113,7 +113,7 @@ export const TRANSLATIONS = {
       eyebrow: 'Architecture du catalogue',
       title: 'Toutes nos catégories de produits',
       subtitle:
-        'Explorez nos 8 univers principaux couvrant la boulonnerie, la visserie, les fixations industrielles, la quincaillerie et l’ensemble du matériel électrique.',
+        'Explorez nos univers spécialisés : Équipements Électriques, Éclairage Public et Solutions Domotiques.',
       exploreCategory: 'Explorer les références',
       subcategoriesLabel: 'Sous-familles couvertes',
     },
@@ -121,22 +121,22 @@ export const TRANSLATIONS = {
       eyebrow: 'Présentation corporative',
       title: 'À propos de STE SAM RISE',
       subtitle:
-        'Votre distributeur dédié aux solutions de fixation mécanique, quincaillerie technique et équipements électriques au Maroc.',
+        'Votre spécialiste au Maroc en Équipements Électriques, Éclairage Public et Solutions Domotiques.',
       sections: [
         {
           index: '01',
           title: 'Présentation de l’entreprise',
-          body: 'STE SAM RISE est structurée pour répondre aux besoins quotidiens d’approvisionnement en boulonnerie, visserie, fixations industrielles, câblage et appareillage électrique. Que vous gériez un chantier de construction, un atelier de maintenance ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
+          body: 'STE SAM RISE est structurée pour répondre aux besoins quotidiens d’approvisionnement en Équipements Électriques, Éclairage Public et Solutions Domotiques. Que vous gériez un chantier, un projet d’infrastructure ou des travaux résidentiels, nous centralisons les gammes essentielles dans un parcours clair et professionnel.',
         },
         {
           index: '02',
           title: 'Notre mission',
-          body: 'Simplifier l’accès à des fournitures industrielles et électriques fiables au Maroc, grâce à une information produit structurée, une écoute technique attentive et des devis établis avec transparence.',
+          body: 'Simplifier l’accès aux équipements électriques, à l’éclairage public et aux solutions domotiques fiables au Maroc, grâce à une information produit structurée, une écoute technique attentive et des devis établis avec transparence.',
         },
         {
           index: '03',
           title: 'Notre vision',
-          body: 'Devenir une référence de confiance pour l’approvisionnement B2B et particulier en réunissant sous une même enseigne l’exigence des standards industriels de fixation et la modernité des solutions électriques et LED.',
+          body: 'Devenir une référence de confiance pour l’approvisionnement B2B et particulier en réunissant sous une même enseigne Équipements Électriques, Éclairage Public et Solutions Domotiques.',
         },
       ],
       valuesTitle: 'Nos valeurs',
@@ -290,34 +290,34 @@ export const TRANSLATIONS = {
     },
     seo: {
       home: {
-        title: 'STE SAM RISE – Boulonnerie, Visserie & Matériel Électrique Maroc',
+        title: 'STE SAM RISE – Équipements Électriques • Éclairage Public • Solutions Domotiques',
         description:
-          'Fournisseur professionnel de boulonnerie, visserie, fixations industrielles et matériel électrique domestique au Maroc. Demandez votre devis.',
+          'Fournisseur professionnel au Maroc : Équipements Électriques, Éclairage Public et Solutions Domotiques. Demandez votre devis.',
       },
       about: {
-        title: 'À propos – STE SAM RISE | Quincaillerie & Électricité Maroc',
+        title: 'À propos – STE SAM RISE | Équipements Électriques & Éclairage Public',
         description:
-          'Découvrez notre entreprise, notre mission, nos valeurs et notre engagement envers les professionnels et particuliers au Maroc.',
+          'Découvrez notre entreprise, notre mission, nos valeurs et notre expertise en Équipements Électriques, Éclairage Public et Solutions Domotiques au Maroc.',
       },
       products: {
-        title: 'Catalogue Produits – STE SAM RISE | Boulonnerie & Électricité',
+        title: 'Catalogue Produits – STE SAM RISE | Équipements Électriques & Éclairage',
         description:
-          'Parcourez notre catalogue de boulons, vis, écrous, rondelles, câbles, disjoncteurs, prises et éclairage LED au Maroc.',
+          'Parcourez notre catalogue d’Équipements Électriques, Éclairage Public et Solutions Domotiques au Maroc.',
       },
       categories: {
-        title: 'Catégories – STE SAM RISE | Fixations & Équipement Électrique',
+        title: 'Catégories – STE SAM RISE | Équipements Électriques & Domotique',
         description:
-          'Toutes nos gammes : boulonnerie, visserie, écrous, rondelles, fixations, câbles, interrupteurs, disjoncteurs et LED.',
+          'Toutes nos gammes : Équipements Électriques, Éclairage Public et Solutions Domotiques.',
       },
       brands: {
         title: 'Marques Partenaires – STE SAM RISE Maroc',
         description:
-          'Découvrez nos espaces partenaires dédiés aux fabricants de fixations industrielles et matériel électrique.',
+          'Découvrez nos partenaires spécialisés en Équipements Électriques, Éclairage Public et Solutions Domotiques.',
       },
       contact: {
         title: 'Contact & Devis – STE SAM RISE Maroc',
         description:
-          'Contactez notre équipe commerciale par formulaire, téléphone ou WhatsApp pour tout devis en boulonnerie et matériel électrique.',
+          'Contactez notre équipe commerciale par formulaire, téléphone ou WhatsApp pour tout devis en Équipements Électriques, Éclairage Public et Solutions Domotiques.',
       },
       admin: {
         title: 'Administration Backend – STE SAM RISE',
@@ -339,23 +339,23 @@ export const TRANSLATIONS = {
       closeMenu: 'إغلاق القائمة',
     },
     hero: {
-      kicker: 'التوزيع الصناعي والكهربائي · المغرب',
-      headline: 'شريككم الموثوق في مجال البراغي ومستلزمات التثبيت والمعدات الكهربائية',
+      kicker: 'المعدات الكهربائية • الإنارة العمومية • الحلول الذكية',
+      headline: 'شريككم الموثوق في المعدات الكهربائية والإنارة العمومية والحلول الذكية (Domotique)',
       subtitle: 'اكتشفوا مجموعة واسعة من المنتجات عالية الجودة لتلبية احتياجات المهنيين والأفراد.',
       ctaPrimary: 'اكتشف منتجاتنا',
       ctaSecondary: 'عرض السلة',
       highlights: [
-        { label: 'البراغي ومستلزمات التثبيت', detail: 'لمشاريع البناء والورش الصناعية' },
-        { label: 'الكابلات وأجهزة الحماية', detail: 'لوحات التوزيع، القواطع والأسلاك' },
-        { label: 'المفاتيح وإضاءة LED', detail: 'مقابس ومفاتيح وحلول إنارة حديثة' },
+        { label: 'المعدات الكهربائية', detail: 'التوزيع، الكابلات وأجهزة الحماية' },
+        { label: 'الإنارة العمومية', detail: 'الكشافات، الأعمدة وحلول LED' },
+        { label: 'الحلول الذكية (Domotique)', detail: 'أنظمة التحكم الذكي والمفاتيح الحديثة' },
         { label: 'عروض أسعار سريعة', detail: 'مواكبة مهنية للشركات والأفراد' },
       ],
     },
     home: {
       categoriesEyebrow: 'تشكيلة المنتجات',
-      categoriesTitle: 'ثماني فئات متخصصة لجميع مشاريعكم',
+      categoriesTitle: 'تخصصاتنا لجميع مشاريعكم',
       categoriesSubtitle:
-        'من أدوات التثبيت الميكانيكي الثقيل إلى المعدات الكهربائية المنزلية والتجارية، تصفحوا أقسامنا المتخصصة.',
+        'المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique) للمشاريع والأوراش والمباني.',
       discoverMore: 'اكتشف الفئة',
       whyEyebrow: 'معايير الجودة',
       whyTitle: 'لماذا تختارون شركتنا؟',
@@ -363,12 +363,12 @@ export const TRANSLATIONS = {
         {
           title: 'جودة المنتجات',
           description:
-            'انتقاء دقيق لمستلزمات التثبيت والمكونات الكهربائية بما يلائم متطلبات الأوراش والمباني.',
+            'انتقاء دقيق للمعدات الكهربائية وحلول الإنارة العمومية والأنظمة الذكية بما يلائم متطلبات المشاريع الحديثة.',
         },
         {
           title: 'تنوع كبير في المنتجات',
           description:
-            'حلول متكاملة في مكان واحد: البراغي، الخردوات، الكابلات، القواطع، المفاتيح وإضاءة LED.',
+            'حلول متكاملة في مكان واحد: المعدات الكهربائية، الإنارة العمومية، والحلول الذكية (Domotique).',
         },
         {
           title: 'أسعار تنافسية',
@@ -387,9 +387,9 @@ export const TRANSLATIONS = {
         'محتوى تجريبي: المراجع والأبعاد والصور المعروضة أدناه تمثل بنية الكتالوج في انتظار إدراج منتجاتكم الفعلية.',
       viewAllProducts: 'عرض جميع المنتجات',
       aboutEyebrow: 'نبذة عنا',
-      aboutTitle: 'مورد مهني موثوق لمستلزمات التثبيت والمعدات الكهربائية في المغرب',
+      aboutTitle: 'مورد مهني موثوق للمعدات الكهربائية والإنارة العمومية والحلول الذكية في المغرب',
       aboutBody:
-        'نواكب الشركات الصناعية والمقاولات والكهربائيين والأفراد في التزود بالبراغي والمسامير والخردوات التقنية والمعدات الكهربائية المنزلية. نركز على وضوح المواصفات وتوفر الفئات الأساسية وسرعة الاستجابة لكل طلب عرض سعر.',
+        'نواكب الشركات والمقاولات والكهربائيين والأفراد في التزود بالمعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique). نركز على وضوح المواصفات وتوفر الفئات الأساسية وسرعة الاستجابة لكل طلب عرض سعر.',
       aboutCta: 'تعرفوا على شركتنا',
       ctaBannerTitle: 'هل تبحثون عن منتج معين أو ترغبون في الحصول على عرض سعر؟ تواصلوا معنا اليوم.',
       ctaBannerSubtitle:
@@ -399,7 +399,7 @@ export const TRANSLATIONS = {
     },
     products: {
       eyebrow: 'الكتالوج الكامل',
-      title: 'البراغي، مستلزمات التثبيت والمعدات الكهربائية',
+      title: 'المعدات الكهربائية • الإنارة العمومية • الحلول الذكية',
       subtitle:
         'ابحثوا بالاسم أو بالمرجع أو صفّوا النتائج حسب الفئة. أضيفوا المنتجات إلى قائمة عرض السعر أو استفسروا مباشرة عبر واتساب.',
       demoBanner:
@@ -438,7 +438,7 @@ export const TRANSLATIONS = {
       eyebrow: 'هيكلة الكتالوج',
       title: 'جميع فئات المنتجات',
       subtitle:
-        'استعرضوا فئاتنا الثماني التي تغطي البراغي، المسامير، الصواميل، الحلقات، أدوات التثبيت الصناعي، الخردوات والمعدات الكهربائية.',
+        'استعرضوا أقسامنا المتخصصة في المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique).',
       exploreCategory: 'استعراض المنتجات',
       subcategoriesLabel: 'الأقسام الفرعية المشمولة',
     },
@@ -446,22 +446,22 @@ export const TRANSLATIONS = {
       eyebrow: 'التعريف بالشركة',
       title: 'من نحن — شركة STE SAM RISE',
       subtitle:
-        'شريككم المتخصص في توزيع مستلزمات التثبيت الصناعي والخردوات والمعدات الكهربائية في المغرب.',
+        'شريككم المتخصص في المغرب للمعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique).',
       sections: [
         {
           index: '01',
           title: 'من نحن',
-          body: 'تأسست شركة STE SAM RISE لتلبية متطلبات التزود اليومي بالبراغي ومسامير التثبيت والخردوات المهنية والكابلات والأجهزة الكهربائية. سواء كنتم تديرون ورش بناء أو مصنعاً أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
+          body: 'تأسست شركة STE SAM RISE لتلبية متطلبات التزود اليومي بالمعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique). سواء كنتم تديرون مشروعاً عمومياً أو ورش بناء أو مشروعاً سكنياً، نوفر لكم تشكيلة منظمة ضمن واجهة احترافية واضحة.',
         },
         {
           index: '02',
           title: 'رسالتنا',
-          body: 'تيسير الحصول على مستلزمات التثبيت والمعدات الكهربائية الموثوقة في المغرب من خلال مواصفات تقنية دقيقة وخدمة مرافقة سريعة وعروض أسعار شفافة.',
+          body: 'تيسير الحصول على المعدات الكهربائية وحلول الإنارة العمومية والأنظمة الذكية الموثوقة في المغرب من خلال مواصفات تقنية دقيقة وخدمة مرافقة سريعة وعروض أسعار شفافة.',
         },
         {
           index: '03',
           title: 'رؤيتنا',
-          body: 'أن نكون المرجع الأول لثقة المهنيين والأفراد عبر الجمع بين صرامة معايير التثبيت الصناعي وحداثة حلول الكهرباء وإضاءة LED.',
+          body: 'أن نكون المرجع الأول لثقة المهنيين والأفراد عبر الجمع تحت سقف واحد بين المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique).',
         },
       ],
       valuesTitle: 'قيمنا',
@@ -615,34 +615,34 @@ export const TRANSLATIONS = {
     },
     seo: {
       home: {
-        title: 'شركة STE SAM RISE – بيع البراغي والمعدات الكهربائية في المغرب',
+        title: 'شركة STE SAM RISE – المعدات الكهربائية • الإنارة العمومية • الحلول الذكية',
         description:
-          'مورد مهني للبراغي وأدوات التثبيت والمعدات الكهربائية المنزلية والصناعية والكابلات وإضاءة LED في المغرب.',
+          'مورد مهني في المغرب: المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique). اطلبوا عرض سعر.',
       },
       about: {
-        title: 'من نحن – شركة STE SAM RISE | مستلزمات البناء والكهرباء',
+        title: 'من نحن – شركة STE SAM RISE | المعدات الكهربائية والإنارة العمومية',
         description:
-          'تعرفوا على رسالتنا ورؤيتنا وقيمنا والتزامنا تجاه المهنيين والأفراد في المغرب.',
+          'تعرفوا على رسالتنا ورؤيتنا وخدماتنا في المعدات الكهربائية، الإنارة العمومية والحلول الذكية بالمغرب.',
       },
       products: {
-        title: 'كتالوج المنتجات – شركة STE SAM RISE | البراغي والمعدات الكهربائية',
+        title: 'كتالوج المنتجات – شركة STE SAM RISE | المعدات الكهربائية والإنارة',
         description:
-          'تصفحوا كتالوج البراغي والمسامير والكابلات والقواطع والمفاتيح وإضاءة LED في المغرب واطلبوا عرض سعر.',
+          'تصفحوا كتالوج المعدات الكهربائية، الإنارة العمومية والحلول الذكية في المغرب واطلبوا عرض سعر.',
       },
       categories: {
-        title: 'فئات المنتجات – شركة STE SAM RISE | أدوات التثبيت والكهرباء',
+        title: 'فئات المنتجات – شركة STE SAM RISE | الكهرباء والإنارة والحلول الذكية',
         description:
-          'جميع الفئات: البراغي، الصواميل، الحلقات، مستلزمات التثبيت، الكابلات، القواطع، المفاتيح وإضاءة LED.',
+          'جميع الفئات: المعدات الكهربائية، الإنارة العمومية والحلول الذكية (Domotique).',
       },
       brands: {
         title: 'العلامات التجارية والشركاء – شركة STE SAM RISE',
         description:
-          'مساحة مخصصة للعلامات التجارية الشريكة في مجال البراغي والمعدات الكهربائية.',
+          'شركاؤنا في مجال المعدات الكهربائية، الإنارة العمومية والحلول الذكية.',
       },
       contact: {
         title: 'اتصل بنا – طلب عرض سعر في المغرب | شركة STE SAM RISE',
         description:
-          'تواصلوا معنا عبر الهاتف أو واتساب أو نموذج الاتصال للحصول على عرض سعر في البراغي والمعدات الكهربائية.',
+          'تواصلوا معنا عبر الهاتف أو واتساب أو نموذج الاتصال للحصول على عرض سعر في المعدات الكهربائية، الإنارة العمومية والحلول الذكية.',
       },
       admin: {
         title: 'لوحة الإدارة – شركة STE SAM RISE',

@@ -12,8 +12,8 @@ export const BRAND_CONFIG = {
     ar: 'شركة STE SAM RISE',
   } satisfies BilingualText,
   shortDescriptor: {
-    fr: 'Distribution industrielle de boulonnerie, visserie, quincaillerie et matériel électrique au Maroc.',
-    ar: 'توزيع احترافي للبراغي ومستلزمات التثبيت والخردوات والمعدات الكهربائية في المغرب.',
+    fr: 'Équipements Électriques • Éclairage Public • Solutions Domotiques au Maroc.',
+    ar: 'المعدات الكهربائية • الإنارة العمومية • الحلول الذكية (Domotique) في المغرب.',
   } satisfies BilingualText,
   /**
    * Configurable WhatsApp phone number in international format without '+' or spaces.
