@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { adminRouter } from './routes/adminRoutes.ts';
 import { mediaRouter } from './routes/mediaRoutes.ts';
-import { publicRouter } from './routes/publicRoutes.ts';
+import { publicRouter, renderProductShareHtml } from './routes/publicRoutes.ts';
 
 function createRateLimiter(windowMs: number, maxRequests: number) {
   const hits = new Map<string, { count: number; resetAt: number }>();
@@ -53,6 +53,15 @@ export function createApp() {
 
   app.use('/api/media', mediaRouter);
   app.use(express.json({ limit: '512kb' }));
+
+  // Handle social crawler Open Graph rewrites regardless of whether Vercel preserves original req.url
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    if (typeof req.query.shareSlug === 'string' && req.query.shareSlug.trim()) {
+      void renderProductShareHtml(req, res, req.query.shareSlug).catch(next);
+      return;
+    }
+    next();
+  });
 
   const uploadsDir = path.resolve(process.cwd(), 'public', 'uploads');
   if (fs.existsSync(uploadsDir)) {

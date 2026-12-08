@@ -12823,6 +12823,13 @@ function createApp() {
   });
   app2.use("/api/media", mediaRouter);
   app2.use(express2.json({ limit: "512kb" }));
+  app2.use((req, res, next) => {
+    if (typeof req.query.shareSlug === "string" && req.query.shareSlug.trim()) {
+      void renderProductShareHtml(req, res, req.query.shareSlug).catch(next);
+      return;
+    }
+    next();
+  });
   const uploadsDir = path3.resolve(process.cwd(), "public", "uploads");
   if (fs3.existsSync(uploadsDir)) {
     app2.use(

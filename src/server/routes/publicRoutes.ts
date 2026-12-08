@@ -282,7 +282,7 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
-async function renderProductShareHtml(req: Request, res: Response, rawSlug: unknown) {
+export async function renderProductShareHtml(req: Request, res: Response, rawSlug: unknown) {
   const slug = sanitizeString(rawSlug, 140);
   const product = slug ? await serverDb.getProductBySlug(slug) : undefined;
   const settings = await serverDb.getCompanySettings();
