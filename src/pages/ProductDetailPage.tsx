@@ -1,4 +1,17 @@
-import { ArrowLeft, ArrowRight, Check, MessageCircle, Minus, Plus, ShoppingCart } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Building2,
+  Check,
+  Headphones,
+  MessageCircle,
+  Minus,
+  Plus,
+  ShoppingCart,
+  Truck,
+  X,
+  ZoomIn,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImage, TechnicalSchematic } from '../components/ProductMedia';
@@ -25,16 +38,27 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   const [activeImage, setActiveImage] = useState<string>('');
   const [quantity, setQuantity] = useState<number>(1);
   const [added, setAdded] = useState(false);
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   useEffect(() => {
     setSelectedVariant(product?.variants[0] || '');
     setActiveImage(product?.image || product?.galleryImages?.[0] || '');
     setQuantity(1);
     setAdded(false);
+    setZoomOpen(false);
     if (product) {
       trackMetaViewContent(product);
     }
   }, [slug, product?.id]);
+
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomOpen]);
 
   const BackArrow = isRtl ? ArrowRight : ArrowLeft;
 
@@ -72,9 +96,15 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
 
   const category = categories.find((c) => c.id === product.categoryId);
   const brand = brands.find((b) => b.id === product.brandId);
-  const relatedProducts = products.filter(
-    (p) => p.published && product.relatedIds.includes(p.id)
+  const explicitRelated = products.filter(
+    (p) => p.published && p.id !== product.id && product.relatedIds.includes(p.id)
   );
+  const relatedProducts =
+    explicitRelated.length > 0
+      ? explicitRelated
+      : products
+          .filter((p) => p.published && p.id !== product.id && p.categoryId === product.categoryId)
+          .slice(0, 3);
   const activeVariant = selectedVariant || product.variants[0] || 'Standard';
   const gallery =
     product.galleryImages && product.galleryImages.length > 0
@@ -86,6 +116,10 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
 
   const currency = companySettings.currency || t.products.currency;
   const { activePrice: effectivePrice, crossedPrice } = resolveProductPriceDisplay(product);
+  const discountPercent =
+    crossedPrice !== null && crossedPrice > effectivePrice
+      ? Math.round(((crossedPrice - effectivePrice) / crossedPrice) * 100)
+      : null;
 
   const whatsappProductMsg =
     language === 'fr'
@@ -151,7 +185,10 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Product Gallery */}
           <div className="lg:col-span-6 space-y-3">
-            <div className="relative aspect-[4/3] bg-[#F4F6F8] border border-slate-200 rounded-xl overflow-hidden">
+            <div
+              onClick={() => mainImageUrl && setZoomOpen(true)}
+              className="group relative aspect-[4/3] bg-[#F4F6F8] border border-slate-200 rounded-xl overflow-hidden cursor-zoom-in"
+            >
               <ProductImage
                 src={mainImageUrl}
                 alt={product.name[language]}
@@ -161,6 +198,19 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
               <div className="absolute top-4 start-4 bg-white/95 border border-slate-200 rounded-lg p-2.5 text-[#10243A]">
                 <TechnicalSchematic type={product.schematic} className="w-7 h-7" />
               </div>
+              {mainImageUrl && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setZoomOpen(true);
+                  }}
+                  aria-label={language === 'fr' ? 'Agrandir l’image' : 'تكبير الصورة'}
+                  className="absolute bottom-4 end-4 bg-white/95 hover:bg-white border border-slate-200 rounded-lg p-2 text-[#10243A] shadow-xs transition-opacity opacity-90 group-hover:opacity-100 cursor-pointer"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
             {gallery.length > 1 && (
@@ -219,7 +269,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
               </h1>
 
               {companySettings.showPrices && (
-                <div className="flex flex-wrap items-baseline gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   {crossedPrice !== null && (
                     <span className="text-base line-through text-slate-400 tabular-nums" dir="ltr">
                       {crossedPrice.toFixed(2)} {currency}
@@ -228,6 +278,14 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   <span className="text-2xl font-bold text-[#10243A] tabular-nums" dir="ltr">
                     {effectivePrice.toFixed(2)} {currency}
                   </span>
+                  {discountPercent !== null && discountPercent > 0 && (
+                    <span
+                      className="px-2 py-0.5 text-xs font-bold text-white bg-[#F28C28] rounded-md tabular-nums"
+                      dir="ltr"
+                    >
+                      -{discountPercent}%
+                    </span>
+                  )}
                   <span className="text-sm text-slate-500">
                     / {product.priceUnit[language]} · {t.products.priceLabel}
                   </span>
@@ -354,6 +412,27 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                 <MessageCircle className="w-4 h-4" />
                 <span>{t.productDetail.whatsappBtn}</span>
               </a>
+
+              <div className="pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11px] font-medium text-slate-600">
+                <div className="flex items-center gap-2">
+                  <Truck className="w-4 h-4 text-[#1769AA] shrink-0" />
+                  <span>
+                    {language === 'fr' ? 'Livraison partout au Maroc' : 'التوصيل لجميع مدن المغرب'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Headphones className="w-4 h-4 text-[#1769AA] shrink-0" />
+                  <span>
+                    {language === 'fr' ? 'Support technique WhatsApp' : 'دعم تقني عبر واتساب'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Building2 className="w-4 h-4 text-[#1769AA] shrink-0" />
+                  <span>
+                    {language === 'fr' ? 'Offres spéciales B2B & Chantiers' : 'عروض خاصة للشركات والمقاولات'}
+                  </span>
+                </div>
+              </div>
             </div>
 
             {product.specs.length > 0 && (
@@ -399,6 +478,31 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
           </section>
         )}
       </div>
+
+      {zoomOpen && mainImageUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-[#10243A]/85 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setZoomOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={product.name[language]}
+        >
+          <button
+            type="button"
+            onClick={() => setZoomOpen(false)}
+            aria-label={language === 'fr' ? 'Fermer' : 'إغلاق'}
+            className="absolute top-4 end-4 p-2.5 rounded-full bg-white text-[#10243A] hover:bg-slate-100 shadow-lg cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <img
+            src={mainImageUrl}
+            alt={product.name[language]}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-full max-h-[88vh] object-contain rounded-xl bg-white shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }
