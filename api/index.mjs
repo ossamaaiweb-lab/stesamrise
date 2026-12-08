@@ -10726,6 +10726,27 @@ var ServerDatabase = class {
     this.persistLocal(state);
     return true;
   }
+  async replaceBrands(brands) {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`DELETE FROM brands`;
+      for (let i = 0; i < brands.length; i++) {
+        const b = brands[i];
+        await this.sql`
+          INSERT INTO brands (id, sort_order, data)
+          VALUES (${b.id}, ${b.displayOrder ?? i}, ${JSON.stringify(b)}::jsonb)
+          ON CONFLICT (id) DO UPDATE
+            SET sort_order = EXCLUDED.sort_order,
+                data = EXCLUDED.data
+        `;
+      }
+      return this.listBrands();
+    }
+    const state = this.getLocalState();
+    state.brands = brands;
+    this.persistLocal(state);
+    return state.brands;
+  }
   // --- Products ---
   async listProducts(filters) {
     let result;
@@ -11924,6 +11945,19 @@ adminRouter.delete(
       return;
     }
     res.json({ ok: true });
+  })
+);
+adminRouter.post(
+  "/brands/sync",
+  requireAdminAuth,
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    if (!Array.isArray(body.brands) || body.brands.length === 0) {
+      res.status(400).json({ error: "Brands array is required." });
+      return;
+    }
+    const saved = await serverDb.replaceBrands(body.brands);
+    res.json({ brands: saved });
   })
 );
 adminRouter.patch(

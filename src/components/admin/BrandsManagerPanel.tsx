@@ -1,6 +1,10 @@
-import { Edit3, Eye, EyeOff, Plus, Search, Trash2, X } from 'lucide-react';
+import { Edit3, Eye, EyeOff, Plus, RefreshCw, Search, Trash2, X } from 'lucide-react';
 import React, { useState } from 'react';
-import { deleteBrandRecord, saveBrandRecord } from '../../lib/firestoreService';
+import {
+  deleteBrandRecord,
+  saveBrandRecord,
+  syncBrandsFromFirestore,
+} from '../../lib/firestoreService';
 import { Language, MediaAssetRecord, PartnerBrand } from '../../shared/catalogTypes';
 import { ConfirmDialog, ImageUploaderField, SaveBanner } from './AdminSharedUI';
 
@@ -27,6 +31,24 @@ export function BrandsManagerPanel({
   const [toast, setToast] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PartnerBrand | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [syncingFs, setSyncingFs] = useState(false);
+
+  const handleSyncFirestore = async () => {
+    setSyncingFs(true);
+    try {
+      const count = await syncBrandsFromFirestore();
+      await onRefresh();
+      showToast(
+        language === 'fr'
+          ? `${count} marques restaurées depuis Firestore.`
+          : `تمت استعادة ${count} علامات من Firestore.`
+      );
+    } catch (err) {
+      showToast((err as Error).message || 'Erreur Firestore');
+    } finally {
+      setSyncingFs(false);
+    }
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -105,6 +127,15 @@ export function BrandsManagerPanel({
 
         <div className="flex items-center gap-3">
           <SaveBanner message={toast} />
+          <button
+            type="button"
+            onClick={handleSyncFirestore}
+            disabled={syncingFs}
+            className="inline-flex items-center gap-2 px-3 py-2.5 text-xs font-semibold text-[#10243A] bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw className={`w-4 h-4 ${syncingFs ? 'animate-spin' : ''}`} />
+            <span>{language === 'fr' ? 'Restaurer Firestore' : 'استعادة Firestore'}</span>
+          </button>
           <button
             type="button"
             onClick={openNew}

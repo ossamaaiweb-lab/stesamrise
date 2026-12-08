@@ -639,6 +639,28 @@ class ServerDatabase {
     return true;
   }
 
+  async replaceBrands(brands: PartnerBrand[]): Promise<PartnerBrand[]> {
+    if (this.databaseUrl) {
+      await this.ensureNeonReady();
+      await this.sql`DELETE FROM brands`;
+      for (let i = 0; i < brands.length; i++) {
+        const b = brands[i];
+        await this.sql`
+          INSERT INTO brands (id, sort_order, data)
+          VALUES (${b.id}, ${b.displayOrder ?? i}, ${JSON.stringify(b)}::jsonb)
+          ON CONFLICT (id) DO UPDATE
+            SET sort_order = EXCLUDED.sort_order,
+                data = EXCLUDED.data
+        `;
+      }
+      return this.listBrands();
+    }
+    const state = this.getLocalState();
+    state.brands = brands;
+    this.persistLocal(state);
+    return state.brands;
+  }
+
   // --- Products ---
   async listProducts(filters?: {
     category?: string;

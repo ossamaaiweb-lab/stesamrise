@@ -434,6 +434,81 @@ export async function deleteBrandRecord(brandId: string): Promise<void> {
   });
 }
 
+export async function syncBrandsFromFirestore(): Promise<number> {
+  const cfg = (await import('../../firebase-applet-config.json')).default;
+  const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents:runQuery`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'brands' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'published' },
+            op: 'EQUAL',
+            value: { booleanValue: true },
+          },
+        },
+      },
+    }),
+  });
+  if (!res.ok) {
+    throw new Error('Impossible de lire les marques depuis Firestore.');
+  }
+
+  const rows = (await res.json()) as Array<{
+    document?: {
+      name: string;
+      fields?: Record<string, {
+        stringValue?: string;
+        integerValue?: string;
+        booleanValue?: boolean;
+      }>;
+    };
+  }>;
+
+  const brands: PartnerBrand[] = [];
+  for (const row of rows) {
+    const doc = row.document;
+    if (!doc?.fields) continue;
+    const f = doc.fields;
+    const id = doc.name.split('/').pop() || '';
+    if (!id) continue;
+
+    brands.push({
+      id,
+      code: f.code?.stringValue || id.toUpperCase(),
+      name: {
+        fr: f.nameFr?.stringValue || id,
+        ar: f.nameAr?.stringValue || f.nameFr?.stringValue || id,
+      },
+      description: {
+        fr: f.descriptionFr?.stringValue || '',
+        ar: f.descriptionAr?.stringValue || '',
+      },
+      logoUrl: f.logoUrl?.stringValue || '',
+      sector: (f.sector?.stringValue || 'electrical') as PartnerBrand['sector'],
+      statusLabel: {
+        fr: f.statusLabelFr?.stringValue || 'Partenaire Officiel',
+        ar: f.statusLabelAr?.stringValue || 'شريك رسمي',
+      },
+      displayOrder: Number(f.displayOrder?.integerValue ?? 0),
+      published: f.published?.booleanValue !== false,
+    });
+  }
+
+  if (brands.length === 0) {
+    throw new Error('Aucune marque publiée trouvée dans Firestore.');
+  }
+
+  await apiJson('/api/admin/brands/sync', {
+    method: 'POST',
+    body: JSON.stringify({ brands }),
+  });
+  return brands.length;
+}
+
 export async function updateQuoteRecord(
   quoteId: string,
   patch: { status: QuoteStatus; adminNotes?: string }

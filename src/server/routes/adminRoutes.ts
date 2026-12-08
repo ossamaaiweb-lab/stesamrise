@@ -416,6 +416,20 @@ adminRouter.delete(
   })
 );
 
+adminRouter.post(
+  '/brands/sync',
+  requireAdminAuth,
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as { brands?: PartnerBrand[] };
+    if (!Array.isArray(body.brands) || body.brands.length === 0) {
+      res.status(400).json({ error: 'Brands array is required.' });
+      return;
+    }
+    const saved = await serverDb.replaceBrands(body.brands);
+    res.json({ brands: saved });
+  })
+);
+
 // --- Quotes & Inquiries ---
 adminRouter.patch(
   '/quotes/:ticketId',
