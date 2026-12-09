@@ -12528,6 +12528,21 @@ mediaRouter.delete(
 
 // src/server/routes/publicRoutes.ts
 import { Router as Router3 } from "express";
+
+// src/lib/priceDisplay.ts
+function resolveProductPriceDisplay(product) {
+  const base = Number.isFinite(product.priceMad) ? product.priceMad : 0;
+  const secondary = typeof product.discountPriceMad === "number" && Number.isFinite(product.discountPriceMad) && product.discountPriceMad > 0 ? product.discountPriceMad : null;
+  if (secondary !== null && secondary > base) {
+    return { activePrice: base, crossedPrice: secondary };
+  }
+  if (secondary !== null && secondary < base) {
+    return { activePrice: secondary, crossedPrice: base };
+  }
+  return { activePrice: base, crossedPrice: null };
+}
+
+// src/server/routes/publicRoutes.ts
 var publicRouter = Router3();
 publicRouter.get(
   "/health",
@@ -12746,9 +12761,11 @@ publicRouter.get(
       "product_type"
     ].join(",");
     const lines = products.map((p) => {
-      const hasDiscount = typeof p.discountPriceMad === "number" && p.discountPriceMad > 0 && p.discountPriceMad < p.priceMad;
+      const { activePrice, crossedPrice } = resolveProductPriceDisplay(p);
+      const regularPrice = crossedPrice ?? activePrice;
+      const salePrice = crossedPrice !== null ? activePrice : null;
       const availability = p.availabilityStatus === "out_of_stock" ? "out of stock" : p.availabilityStatus === "on_order" ? "available for order" : "in stock";
-      const rawImg = p.image || "/assets/ste-sam-rise-logo.jpg";
+      const rawImg = p.image && !p.image.startsWith("data:") ? p.image : "/assets/ste-sam-rise-logo.jpg";
       const imageLink = rawImg.startsWith("/") ? `${origin}${rawImg}` : rawImg;
       const productLink = `${origin}/products/${p.slug}`;
       const brandName = p.brandId && brandMap.get(p.brandId) || "STE SAM RISE";
@@ -12758,8 +12775,8 @@ publicRouter.get(
         escapeCsvCell((p.shortDescription.fr || p.name.fr).slice(0, 9999)),
         escapeCsvCell(availability),
         escapeCsvCell("new"),
-        escapeCsvCell(`${p.priceMad.toFixed(2)} ${currency}`),
-        escapeCsvCell(hasDiscount ? `${p.discountPriceMad.toFixed(2)} ${currency}` : ""),
+        escapeCsvCell(`${regularPrice.toFixed(2)} ${currency}`),
+        escapeCsvCell(salePrice !== null ? `${salePrice.toFixed(2)} ${currency}` : ""),
         escapeCsvCell(productLink),
         escapeCsvCell(imageLink),
         escapeCsvCell(brandName),
