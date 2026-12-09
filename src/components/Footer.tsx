@@ -195,7 +195,10 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            © {new Date().getFullYear()} {companyName}. {copyrightNote}
+            © {new Date().getFullYear()} SAM RISE SARL ({companyName}). {copyrightNote}
+          </p>
+          <p>
+            SAM RISE SARL · N° 37 Quartier Industriel Sidi Ghanem, Marrakech · RC : 174603 · ICE : 003853275000089
           </p>
           <p>{footerSubNote}</p>
         </div>
