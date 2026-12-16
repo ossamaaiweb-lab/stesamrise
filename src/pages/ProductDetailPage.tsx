@@ -574,44 +574,29 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                       </div>
                     )}
 
-                    <div className="flex flex-col sm:flex-row gap-2.5">
-                      <button
-                        type="button"
-                        disabled={isOutOfStock}
-                        onClick={handleAddToQuote}
-                        className={`w-full sm:flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-2 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
-                          isOutOfStock
-                            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-                            : 'text-[#0B1F3A] border-[#0B1F3A] bg-white hover:bg-[#0B1F3A]/5 cursor-pointer'
-                        }`}
-                      >
-                        {added ? (
-                          <Check className="w-4 h-4 text-[#0B1F3A]" />
-                        ) : (
-                          <Plus className="w-4 h-4" />
-                        )}
-                        <span>
-                          {added
-                            ? t.products.addedFeedback
-                            : language === 'fr'
-                            ? 'Ajouter au panier'
-                            : 'أضف إلى السلة'}
-                        </span>
-                      </button>
-
-                      <a
-                        href={buildWhatsAppUrl(whatsappProductMsg, companySettings.whatsapp)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackMetaContact('product_detail_whatsapp')}
-                        className="w-full sm:flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                      >
-                        <MessageCircle className="w-4 h-4" />
-                        <span>
-                          {language === 'fr' ? 'Commander par WhatsApp' : 'اطلب عبر واتساب'}
-                        </span>
-                      </a>
-                    </div>
+                    <button
+                      type="button"
+                      disabled={isOutOfStock}
+                      onClick={handleAddToQuote}
+                      className={`w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-2 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+                        isOutOfStock
+                          ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+                          : 'text-[#0B1F3A] border-[#0B1F3A] bg-white hover:bg-[#0B1F3A]/5 cursor-pointer'
+                      }`}
+                    >
+                      {added ? (
+                        <Check className="w-4 h-4 text-[#0B1F3A]" />
+                      ) : (
+                        <Plus className="w-4 h-4" />
+                      )}
+                      <span>
+                        {added
+                          ? t.products.addedFeedback
+                          : language === 'fr'
+                          ? 'Ajouter au panier'
+                          : 'أضف إلى السلة'}
+                      </span>
+                    </button>
                   </>
                 )}
 
