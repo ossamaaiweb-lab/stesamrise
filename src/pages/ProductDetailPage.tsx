@@ -137,12 +137,20 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   const explicitRelated = products.filter(
     (p) => p.published && p.id !== product.id && product.relatedIds.includes(p.id)
   );
+  const sameCategoryRelated = products.filter(
+    (p) =>
+      p.published &&
+      p.id !== product.id &&
+      p.categoryId === product.categoryId &&
+      !explicitRelated.some((e) => e.id === p.id)
+  );
+  const relatedCandidates = [...explicitRelated, ...sameCategoryRelated].slice(0, 4);
   const relatedProducts =
-    explicitRelated.length > 0
-      ? explicitRelated.slice(0, 3)
-      : products
-          .filter((p) => p.published && p.id !== product.id && p.categoryId === product.categoryId)
-          .slice(0, 3);
+    relatedCandidates.length >= 4
+      ? relatedCandidates.slice(0, 4)
+      : relatedCandidates.length >= 2
+      ? relatedCandidates.slice(0, 2)
+      : relatedCandidates;
 
   const activeVariant = selectedVariant || product.variants[0] || 'Standard';
   const gallery =
@@ -667,7 +675,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] mb-6">
               {t.productDetail.relatedTitle}
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
               {relatedProducts.map((rel) => (
                 <ProductCard
                   key={rel.id}
