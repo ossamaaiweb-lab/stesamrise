@@ -66,21 +66,13 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
   if (!isDrawerOpen) return null;
 
-  const handleWhatsAppSubmit = async (e: React.FormEvent) => {
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
     setErrorMsg('');
 
     if (fullName.trim().length < 2) {
       setErrorMsg(t.contactPage.errors.fullName);
-      return;
-    }
-    if (phone.replace(/\s+/g, '').length < 8) {
-      setErrorMsg(
-        language === 'fr'
-          ? 'Veuillez saisir un numéro de téléphone valide.'
-          : 'يرجى إدخال رقم هاتف صحيح.'
-      );
       return;
     }
     if (city.trim().length < 2) {
@@ -90,7 +82,6 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
     const orderPayload: WhatsAppOrder = {
       customerName: fullName.trim(),
-      phone: phone.trim(),
       address: city.trim(),
       items: items.map((item) => ({
         sku: item.reference,
@@ -103,35 +94,35 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
     const contentIds = items.map((i) => i.reference || i.productId);
     setSubmitting(true);
-    try {
-      await submitPublicQuoteRequest(
-        {
-          fullName: fullName.trim(),
-          email: '',
-          phone: phone.trim(),
-          city: city.trim(),
-          language,
-          items: items.map((item) => ({
-            productId: item.productId,
-            reference: item.reference,
-            productNameFr: item.name.fr,
-            productNameAr: item.name.ar,
-            variant: item.variant,
-            quantity: item.quantity,
-            unitPriceMad: resolveLiveUnitPrice(item),
-          })),
-        },
-        products
-      );
-    } catch {
-      // Non-fatal: still confirm and allow WhatsApp follow-up
-    } finally {
-      setSubmitting(false);
-    }
+
+    // Persist order to database in background so it appears in /admin
+    void submitPublicQuoteRequest(
+      {
+        fullName: fullName.trim(),
+        email: '',
+        phone: '',
+        city: city.trim(),
+        language,
+        items: items.map((item) => ({
+          productId: item.productId,
+          reference: item.reference,
+          productNameFr: item.name.fr,
+          productNameAr: item.name.ar,
+          variant: item.variant,
+          quantity: item.quantity,
+          unitPriceMad: resolveLiveUnitPrice(item),
+        })),
+      },
+      products
+    ).catch(() => {
+      // Non-fatal: WhatsApp opens directly regardless
+    });
 
     trackMetaLead(estimatedTotal, contentIds);
-    setConfirmedOrder(orderPayload);
+    openWhatsApp(orderPayload, companySettings.whatsapp);
+    setSubmitting(false);
     clearItems();
+    closeDrawer();
   };
 
   return (
@@ -374,45 +365,33 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
                   />
                   <input
-                    type="tel"
+                    type="text"
                     required
-                    value={phone}
+                    value={city}
                     onChange={(e) => {
-                      setPhone(e.target.value);
+                      setCity(e.target.value);
                       if (errorMsg) setErrorMsg('');
                     }}
                     placeholder={
-                      language === 'fr' ? 'Téléphone (06 / 07...) *' : 'رقم الهاتف (06 / 07...) *'
+                      language === 'fr'
+                        ? 'Ville et adresse *'
+                        : 'المدينة والعنوان *'
                     }
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
                   />
                 </div>
-                <input
-                  type="text"
-                  required
-                  value={city}
-                  onChange={(e) => {
-                    setCity(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
-                  placeholder={
-                    language === 'fr'
-                      ? 'Ville et adresse de livraison *'
-                      : 'المدينة وعنوان التوصيل *'
-                  }
-                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
-                />
 
                 <button
                   type="submit"
                   disabled={submitting}
                   className="w-full py-3.5 px-3 sm:px-4 text-xs sm:text-sm font-extrabold text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] rounded-xl inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer text-center disabled:opacity-60"
                 >
+                  <MessageCircle className="w-5 h-5 shrink-0" />
                   <span className="leading-snug">
                     {submitting
                       ? language === 'fr'
-                        ? 'Confirmation en cours...'
-                        : 'جاري تسجيل الطلب...'
+                        ? 'Ouverture de WhatsApp...'
+                        : 'جاري فتح واتساب...'
                       : language === 'fr'
                       ? `Confirmer la commande — ${estimatedTotal.toFixed(0)} ${currency}`
                       : `تأكيد الطلب الآن — ${estimatedTotal.toFixed(0)} ${currency}`}

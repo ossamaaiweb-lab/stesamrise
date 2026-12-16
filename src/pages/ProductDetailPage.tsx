@@ -188,22 +188,13 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     }
   };
 
-  const handleExpressCodSubmit = async (e: React.FormEvent) => {
+  const handleExpressCodSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isOutOfStock || codSubmitting) return;
     setCodError('');
 
     if (codName.trim().length < 2) {
       setCodError(language === 'fr' ? 'Veuillez saisir votre nom complet.' : 'يرجى إدخال الاسم الكامل.');
-      return;
-    }
-    const cleanPhone = codPhone.replace(/\s+/g, '');
-    if (cleanPhone.length < 8) {
-      setCodError(
-        language === 'fr'
-          ? 'Veuillez saisir un numéro de téléphone valide.'
-          : 'يرجى إدخال رقم هاتف صحيح.'
-      );
       return;
     }
     if (codCity.trim().length < 2) {
@@ -214,54 +205,52 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     }
 
     setCodSubmitting(true);
-    try {
-      const res = await submitPublicQuoteRequest(
-        {
-          fullName: codName.trim(),
-          email: '',
-          phone: codPhone.trim(),
-          city: codCity.trim(),
-          language,
-          items: [
-            {
-              productId: product.id,
-              reference: product.reference,
-              productNameFr: product.name.fr,
-              productNameAr: product.name.ar,
-              variant: activeVariant,
-              quantity,
-              unitPriceMad: effectivePrice,
-            },
-          ],
-        },
-        products
-      );
-      setCodTicketId(res.ticketId || 'OK');
-      trackMetaLead(codTotal, [product.reference || product.id]);
-    } catch {
-      // Fallback: still confirm via WhatsApp if API fails
-      trackMetaLead(codTotal, [product.reference || product.id]);
-      openWhatsApp(
-        {
-          customerName: codName.trim(),
-          phone: codPhone.trim(),
-          address: codCity.trim(),
-          items: [
-            {
-              sku: product.reference,
-              name: product.name[language],
-              dimensions: activeVariant,
-              quantity,
-              unitPrice: effectivePrice,
-            },
-          ],
-        },
-        companySettings.whatsapp
-      );
-      setCodTicketId('WA');
-    } finally {
-      setCodSubmitting(false);
-    }
+
+    // Persist order to database in background so it appears in /admin
+    void submitPublicQuoteRequest(
+      {
+        fullName: codName.trim(),
+        email: '',
+        phone: '',
+        city: codCity.trim(),
+        language,
+        items: [
+          {
+            productId: product.id,
+            reference: product.reference,
+            productNameFr: product.name.fr,
+            productNameAr: product.name.ar,
+            variant: activeVariant,
+            quantity,
+            unitPriceMad: effectivePrice,
+          },
+        ],
+      },
+      products
+    ).catch(() => {
+      // Non-fatal: WhatsApp opens directly regardless
+    });
+
+    trackMetaLead(codTotal, [product.reference || product.id]);
+    openWhatsApp(
+      {
+        customerName: codName.trim(),
+        address: codCity.trim(),
+        items: [
+          {
+            sku: product.reference,
+            name: product.name[language],
+            dimensions: activeVariant,
+            quantity,
+            unitPrice: effectivePrice,
+          },
+        ],
+      },
+      companySettings.whatsapp
+    );
+
+    setCodSubmitting(false);
+    setCodTicketId('WA');
   };
 
   const availabilityText =
@@ -510,53 +499,20 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                         </div>
 
                         {codTicketId ? (
-                          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
-                            <div className="flex items-start gap-2.5">
-                              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                              <div className="space-y-1">
-                                <p className="text-sm font-bold text-emerald-900">
-                                  {language === 'fr'
-                                    ? 'Commande confirmée avec succès !'
-                                    : 'تم تسجيل طلبك بنجاح!'}
-                                </p>
-                                <p className="text-xs text-emerald-800">
-                                  {language === 'fr'
-                                    ? 'Notre équipe vous contactera très rapidement par téléphone pour confirmer la livraison.'
-                                    : 'سيتواصل معك فريقنا قريباً عبر الهاتف لتأكيد التوصيل.'}
-                                </p>
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                trackMetaContact('cod_confirm_whatsapp');
-                                openWhatsApp(
-                                  {
-                                    customerName: codName.trim(),
-                                    phone: codPhone.trim(),
-                                    address: codCity.trim(),
-                                    items: [
-                                      {
-                                        sku: product.reference,
-                                        name: product.name[language],
-                                        dimensions: activeVariant,
-                                        quantity,
-                                        unitPrice: effectivePrice,
-                                      },
-                                    ],
-                                  },
-                                  companySettings.whatsapp
-                                );
-                              }}
-                              className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
-                            >
-                              <MessageCircle className="w-4 h-4" />
-                              <span>
+                          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5">
+                            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                            <div className="space-y-1">
+                              <p className="text-sm font-bold text-emerald-900">
                                 {language === 'fr'
-                                  ? 'Suivre ma commande sur WhatsApp'
-                                  : 'تتبع طلبي عبر واتساب'}
-                              </span>
-                            </button>
+                                  ? 'Redirection vers WhatsApp effectuée !'
+                                  : 'تم تحويلك إلى واتساب لتأكيد الطلب!'}
+                              </p>
+                              <p className="text-xs text-emerald-800">
+                                {language === 'fr'
+                                  ? 'Envoyez simplement le message pré-rempli sur WhatsApp pour finaliser la livraison.'
+                                  : 'أرسل الرسالة الجاهزة على واتساب لتأكيد التوصيل مباشرة.'}
+                              </p>
+                            </div>
                           </div>
                         ) : (
                           <form onSubmit={handleExpressCodSubmit} className="space-y-2.5">
@@ -580,48 +536,34 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                                 className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
                               />
                               <input
-                                type="tel"
+                                type="text"
                                 required
-                                value={codPhone}
+                                value={codCity}
                                 onFocus={handleCodFocus}
                                 onChange={(e) => {
-                                  setCodPhone(e.target.value);
+                                  setCodCity(e.target.value);
                                   if (codError) setCodError('');
                                 }}
                                 placeholder={
-                                  language === 'fr' ? 'Téléphone (06 / 07...) *' : 'رقم الهاتف (06 / 07...) *'
+                                  language === 'fr'
+                                    ? 'Ville et adresse *'
+                                    : 'المدينة والعنوان *'
                                 }
                                 className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
                               />
                             </div>
-                            <input
-                              type="text"
-                              required
-                              value={codCity}
-                              onFocus={handleCodFocus}
-                              onChange={(e) => {
-                                setCodCity(e.target.value);
-                                if (codError) setCodError('');
-                              }}
-                              placeholder={
-                                language === 'fr'
-                                  ? 'Ville et adresse de livraison *'
-                                  : 'المدينة وعنوان التوصيل *'
-                              }
-                              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
-                            />
 
                             <button
                               type="submit"
                               disabled={codSubmitting}
                               className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                             >
-                              <ShoppingCart className="w-4 h-4 shrink-0" />
+                              <MessageCircle className="w-4 h-4 shrink-0" />
                               <span>
                                 {codSubmitting
                                   ? language === 'fr'
-                                    ? 'Confirmation en cours...'
-                                    : 'جاري تسجيل الطلب...'
+                                    ? 'Ouverture de WhatsApp...'
+                                    : 'جاري فتح واتساب...'
                                   : language === 'fr'
                                   ? `Commander maintenant — ${codTotal.toFixed(0)} ${currency}`
                                   : `تأكيد الطلب الآن — ${codTotal.toFixed(0)} ${currency}`}
