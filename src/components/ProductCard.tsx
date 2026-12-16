@@ -56,13 +56,14 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
           e.preventDefault();
           onSelectProduct(product.slug);
         }}
-        className="relative aspect-[4/5] sm:aspect-square bg-[#F7F6F2] overflow-hidden block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B1F3A]"
+        className="relative aspect-[3/4] bg-[#F7F6F2] overflow-hidden block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0B1F3A]"
       >
         <ProductImage
           src={product.image}
           alt={product.name[language]}
           schematic={product.schematic}
           focusClass={product.imageFocus}
+          fit="contain"
           className="transition-transform duration-500 group-hover:scale-105"
         />
 

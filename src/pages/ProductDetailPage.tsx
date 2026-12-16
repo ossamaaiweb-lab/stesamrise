@@ -205,6 +205,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   alt={product.name[language]}
                   schematic={product.schematic}
                   focusClass={product.imageFocus}
+                  fit="contain"
                 />
               </button>
               <div className="absolute top-4 start-4 bg-white/95 border border-[#E2E6EC] rounded-xl p-2.5 text-[#0B1F3A] pointer-events-none">

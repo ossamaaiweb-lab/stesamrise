@@ -146,6 +146,7 @@ interface ProductImageProps {
   alt: string;
   schematic: SchematicType;
   focusClass?: string;
+  fit?: 'cover' | 'contain';
   className?: string;
 }
 
@@ -154,6 +155,7 @@ export function ProductImage({
   alt,
   schematic,
   focusClass = 'object-center',
+  fit = 'cover',
   className = '',
 }: ProductImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -180,7 +182,7 @@ export function ProductImage({
       referrerPolicy="no-referrer"
       loading="lazy"
       onError={() => setHasError(true)}
-      className={`w-full h-full object-cover ${focusClass} ${className}`}
+      className={`w-full h-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} ${focusClass} ${className}`}
     />
   );
 }
