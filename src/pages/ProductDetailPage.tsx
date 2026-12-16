@@ -306,10 +306,10 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
           <span className="font-tech font-medium text-[#0B1F3A]">{product.reference}</span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left: Product Gallery */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="group relative aspect-[4/3] bg-white border border-[#E2E6EC] rounded-[20px] overflow-hidden shadow-xs">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          {/* Left: Product Gallery + Specs Table on PC */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="group relative aspect-[3/4] sm:aspect-[4/3] bg-white border border-[#E2E6EC] rounded-[20px] overflow-hidden shadow-xs">
               <button
                 type="button"
                 onClick={() => mainImageUrl && setZoomOpen(true)}
@@ -324,9 +324,6 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   fit="contain"
                 />
               </button>
-              <div className="absolute top-4 start-4 bg-white/95 border border-[#E2E6EC] rounded-xl p-2.5 text-[#0B1F3A] pointer-events-none">
-                <TechnicalSchematic type={product.schematic} className="w-6 h-6" />
-              </div>
               {mainImageUrl && (
                 <button
                   type="button"
@@ -360,6 +357,29 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                     />
                   </button>
                 ))}
+              </div>
+            )}
+            {product.specs.length > 0 && (
+              <div className="hidden lg:block bg-white border border-[#E2E6EC] rounded-2xl p-6 space-y-3">
+                <h2 className="text-base font-bold text-[#0B1F3A]">
+                  {t.productDetail.specsTitle}
+                </h2>
+                <div className="border border-[#E2E6EC] rounded-2xl overflow-hidden">
+                  <table className="w-full text-sm text-start">
+                    <tbody className="divide-y divide-[#E2E6EC]">
+                      {product.specs.map((spec, idx) => (
+                        <tr key={`${spec.label.fr}-${idx}`} className="bg-white odd:bg-[#F5F6F8]">
+                          <th className="py-3 px-4 font-semibold text-[#0B1F3A] text-start w-2/5">
+                            {spec.label[language]}
+                          </th>
+                          <td className="py-3 px-4 text-[#334155] tabular-nums">
+                            {spec.value[language]}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>
@@ -643,32 +663,32 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                 </div>
               </div>
             </div>
-
-            {product.specs.length > 0 && (
-              <div className="bg-white border border-[#E2E6EC] rounded-2xl p-6 space-y-3">
-                <h2 className="text-base font-bold text-[#0B1F3A]">
-                  {t.productDetail.specsTitle}
-                </h2>
-                <div className="border border-[#E2E6EC] rounded-2xl overflow-hidden">
-                  <table className="w-full text-sm text-start">
-                    <tbody className="divide-y divide-[#E2E6EC]">
-                      {product.specs.map((spec, idx) => (
-                        <tr key={`${spec.label.fr}-${idx}`} className="bg-white odd:bg-[#F5F6F8]">
-                          <th className="py-3 px-4 font-semibold text-[#0B1F3A] text-start w-2/5">
-                            {spec.label[language]}
-                          </th>
-                          <td className="py-3 px-4 text-[#334155] tabular-nums">
-                            {spec.value[language]}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
           </div>
         </div>
+
+        {product.specs.length > 0 && (
+          <section className="lg:hidden mt-6 bg-white border border-[#E2E6EC] rounded-2xl p-5 space-y-3">
+            <h2 className="text-base font-bold text-[#0B1F3A]">
+              {t.productDetail.specsTitle}
+            </h2>
+            <div className="border border-[#E2E6EC] rounded-2xl overflow-hidden">
+              <table className="w-full text-sm text-start">
+                <tbody className="divide-y divide-[#E2E6EC]">
+                  {product.specs.map((spec, idx) => (
+                    <tr key={`${spec.label.fr}-${idx}`} className="bg-white odd:bg-[#F5F6F8]">
+                      <th className="py-3 px-4 font-semibold text-[#0B1F3A] text-start w-2/5">
+                        {spec.label[language]}
+                      </th>
+                      <td className="py-3 px-4 text-[#334155] tabular-nums">
+                        {spec.value[language]}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         {relatedProducts.length > 0 && (
           <section className="mt-16 pt-12 border-t border-[#E2E6EC]">
