@@ -14,7 +14,7 @@ import {
   X,
   ZoomIn,
 } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImage, TechnicalSchematic } from '../components/ProductMedia';
 import { useLanguage } from '../context/LanguageContext';
@@ -57,6 +57,19 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   const [codError, setCodError] = useState('');
   const [codTicketId, setCodTicketId] = useState<string | null>(null);
   const [codCheckoutTracked, setCodCheckoutTracked] = useState(false);
+  const codFormRef = useRef<HTMLDivElement | null>(null);
+  const codNameInputRef = useRef<HTMLInputElement | null>(null);
+
+  const scrollToCodForm = () => {
+    if (codFormRef.current) {
+      codFormRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        codNameInputRef.current?.focus({ preventScroll: true });
+      }, 450);
+    } else {
+      handleQuickQuote();
+    }
+  };
 
   useEffect(() => {
     setSelectedVariant(product?.variants[0] || '');
@@ -475,7 +488,11 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
 
                     {/* Express COD Order Form */}
                     {!isOutOfStock && (
-                      <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border-2 border-[#0B1F3A]/15 space-y-3.5">
+                      <div
+                        id="express-cod-form"
+                        ref={codFormRef}
+                        className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border-2 border-[#0B1F3A]/15 space-y-3.5 scroll-mt-24"
+                      >
                         <div className="flex items-center justify-between gap-2">
                           <div>
                             <h2 className="text-sm sm:text-base font-extrabold text-[#0B1F3A]">
@@ -550,6 +567,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                             )}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                               <input
+                                ref={codNameInputRef}
                                 type="text"
                                 required
                                 value={codName}
@@ -722,7 +740,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0B1F3A] mb-6">
               {t.productDetail.relatedTitle}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
               {relatedProducts.map((rel) => (
                 <ProductCard
                   key={rel.id}
@@ -735,36 +753,40 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
         )}
       </div>
 
-      {/* Mobile Sticky Bottom Action Bar */}
-      {companySettings.enableQuoteCart && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E2E6EC] px-4 py-3 shadow-lg flex items-center justify-between gap-3">
+      {/* Mobile Sticky Bottom COD Order Bar */}
+      {companySettings.enableQuoteCart && !codTicketId && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3.5 py-2.5 shadow-[0_-8px_24px_rgba(11,31,58,0.10)] flex items-center justify-between gap-3">
           {companySettings.showPrices && (
             <div className="min-w-0">
-              <p className="text-lg font-bold text-[#0B1F3A] tabular-nums leading-tight" dir="ltr">
-                {effectivePrice.toFixed(2)} {currency}
+              <p className="text-lg font-extrabold text-[#0B1F3A] tabular-nums leading-tight" dir="ltr">
+                {Number.isInteger(codTotal) ? codTotal : codTotal.toFixed(2)}{' '}
+                <span className="text-xs font-semibold text-slate-500">{currency}</span>
               </p>
-              <p className="text-[11px] text-[#475569] truncate">
-                {t.products.priceLabel}
+              <p className="text-[11px] font-semibold text-emerald-700 truncate flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span>{language === 'fr' ? 'Paiement à la livraison' : 'الدفع عند الاستلام'}</span>
               </p>
             </div>
           )}
           <button
             type="button"
             disabled={isOutOfStock}
-            onClick={handleQuickQuote}
-            className={`flex-1 max-w-[230px] h-[46px] inline-flex items-center justify-center gap-2 px-4 text-sm font-bold rounded-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+            onClick={scrollToCodForm}
+            className={`flex-1 max-w-[235px] min-h-[48px] inline-flex items-center justify-center gap-2 px-4 text-sm font-extrabold rounded-xl shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
               isOutOfStock
                 ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] cursor-pointer'
+                : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] active:scale-[0.99] cursor-pointer'
             }`}
           >
-            <ShoppingCart className="w-4 h-4" />
-            <span>
+            <ShoppingCart className="w-4 h-4 shrink-0" />
+            <span className="truncate">
               {isOutOfStock
                 ? language === 'fr'
                   ? 'Rupture de stock'
                   : 'نفد المخزون'
-                : t.productDetail.quickQuoteBtn}
+                : language === 'fr'
+                ? 'Commander maintenant'
+                : 'اطلب الآن'}
             </span>
           </button>
         </div>
