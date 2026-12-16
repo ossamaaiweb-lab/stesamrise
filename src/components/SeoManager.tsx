@@ -103,6 +103,26 @@ export function SeoManager({ route, product }: SeoManagerProps) {
     }
 
     const originUrl = window.location.origin + window.location.pathname;
+    const toAbsoluteUrl = (rawUrl?: string) => {
+      if (!rawUrl) return undefined;
+      if (/^https?:\/\//i.test(rawUrl)) return rawUrl;
+      return `${window.location.origin}${rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`}`;
+    };
+
+    // Keep canonical URL clean (without ?lang=, ?fbclid=, ?utm_*) to prevent duplicate indexing
+    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.rel = 'canonical';
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.href = originUrl;
+
+    const absoluteOgImage = toAbsoluteUrl(ogImage);
+    if (absoluteOgImage) {
+      updateMeta('meta[property="og:image"]', absoluteOgImage);
+    }
+
     const structuredData =
       route === 'productDetail' && product
         ? {
@@ -110,20 +130,27 @@ export function SeoManager({ route, product }: SeoManagerProps) {
             '@type': 'Product',
             name: product.name[language],
             sku: product.reference,
-            description: product.detailedDescription[language],
+            image: toAbsoluteUrl(product.image),
+            description: product.detailedDescription[language] || product.shortDescription[language],
             url: originUrl,
             brand: {
-              '@type': 'Organization',
+              '@type': 'Brand',
               name: companyName,
             },
             offers: {
               '@type': 'Offer',
+              url: originUrl,
               priceCurrency: companySettings.currency || 'MAD',
               price: (
                 product.discountPriceMad && product.discountPriceMad > 0
                   ? product.discountPriceMad
                   : product.priceMad
               ).toFixed(2),
+              availability:
+                product.availabilityStatus === 'out_of_stock'
+                  ? 'https://schema.org/OutOfStock'
+                  : 'https://schema.org/InStock',
+              itemCondition: 'https://schema.org/NewCondition',
             },
           }
         : {
@@ -131,8 +158,16 @@ export function SeoManager({ route, product }: SeoManagerProps) {
             '@type': 'HardwareStore',
             name: companyName,
             description: pageDescription,
-            url: originUrl,
+            url: window.location.origin,
+            image: toAbsoluteUrl(companySettings.logoUrl),
             telephone: companySettings.phone,
+            priceRange: 'MAD',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: companySettings.addressFr || 'N° 37 Q.I. Sidi Ghanem',
+              addressLocality: companySettings.cityFr || 'Marrakech',
+              addressCountry: 'MA',
+            },
             areaServed: 'MA',
             availableLanguage: ['French', 'Arabic'],
           };
