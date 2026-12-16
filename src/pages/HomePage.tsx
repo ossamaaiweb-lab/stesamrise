@@ -298,7 +298,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
               )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {loading && publishedProducts.length === 0
                   ? [1, 2, 3].map((n) => (
                       <div
