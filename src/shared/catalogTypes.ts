@@ -85,6 +85,8 @@ export interface Product {
   variants: string[];
   specs: ProductSpec[];
   relatedIds: string[];
+  /** Optional manual position in the public catalog; lower values appear first. */
+  displayOrder?: number;
   seoTitle?: BilingualText;
   seoDescription?: BilingualText;
   createdAt?: string;

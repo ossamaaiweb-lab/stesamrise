@@ -155,6 +155,7 @@ export async function quickPatchProduct(
     published: boolean;
     stockQuantity: number;
     availabilityStatus: Product['availabilityStatus'];
+    displayOrder: number;
   }>
 ): Promise<void> {
   await apiJson(`/api/admin/products/${encodeURIComponent(productId)}`, {

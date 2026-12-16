@@ -1,6 +1,8 @@
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
+  ArrowDown,
   Copy,
   Edit3,
   Eye,
@@ -114,7 +116,7 @@ export function ProductsManagerPanel({
   const [shareTarget, setShareTarget] = useState<Product | null>(null);
   const [filterBrand, setFilterBrand] = useState('all');
   const [filterPublished, setFilterPublished] = useState<'all' | 'published' | 'draft'>('all');
-  const [sortBy, setSortBy] = useState<'newest' | 'price_asc' | 'price_desc' | 'stock_asc' | 'name'>('newest');
+  const [sortBy, setSortBy] = useState<'newest' | 'display_order' | 'price_asc' | 'price_desc' | 'stock_asc' | 'name'>('display_order');
 
   const [editingDraft, setEditingDraft] = useState<
     (Omit<Product, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }) | null
@@ -248,6 +250,7 @@ export function ProductsManagerPanel({
       if (sortBy === 'price_desc') return b.priceMad - a.priceMad;
       if (sortBy === 'stock_asc') return a.stockQuantity - b.stockQuantity;
       if (sortBy === 'name') return a.name[language].localeCompare(b.name[language]);
+      if (sortBy === 'display_order') return (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER);
       return (b.createdAt || '').localeCompare(a.createdAt || '');
     });
   }, [products, search, filterCat, filterBrand, filterPublished, sortBy, language]);
@@ -385,6 +388,18 @@ export function ProductsManagerPanel({
     await quickPatchProduct(product.id, patch);
     await onRefresh();
     showToast(copy.savedMsg);
+  };
+
+  const moveProduct = async (product: Product, direction: -1 | 1) => {
+    const target = filteredProducts[filteredProducts.findIndex((item) => item.id === product.id) + direction];
+    if (!target) return;
+    const fromOrder = product.displayOrder ?? filteredProducts.findIndex((item) => item.id === product.id);
+    const toOrder = target.displayOrder ?? filteredProducts.findIndex((item) => item.id === target.id);
+    await Promise.all([
+      quickPatchProduct(product.id, { displayOrder: toOrder }),
+      quickPatchProduct(target.id, { displayOrder: fromOrder }),
+    ]);
+    await onRefresh();
   };
 
   const handleDuplicate = async (product: Product) => {
@@ -529,6 +544,7 @@ export function ProductsManagerPanel({
             className="flex-1 px-2.5 py-2 text-xs font-medium bg-[#F4F6F8] border border-slate-200 rounded-lg"
           >
             <option value="newest">{copy.sortNewest}</option>
+            <option value="display_order">{language === 'fr' ? 'Ordre du site' : 'ترتيب الموقع'}</option>
             <option value="price_asc">{copy.sortPriceAsc}</option>
             <option value="price_desc">{copy.sortPriceDesc}</option>
             <option value="stock_asc">{copy.sortStockAsc}</option>
@@ -553,7 +569,7 @@ export function ProductsManagerPanel({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {filteredProducts.map((p) => {
+              {filteredProducts.map((p, productIndex) => {
                 const cat = categories.find((c) => c.id === p.categoryId);
                 const brand = brands.find((b) => b.id === p.brandId);
                 return (
@@ -702,6 +718,20 @@ export function ProductsManagerPanel({
 
                     <td className="py-3 px-4">
                       <div className="flex items-center justify-end gap-1">
+                        <button
+                          type="button"
+                          disabled={productIndex === 0}
+                          onClick={() => void moveProduct(p, -1)}
+                          title={language === 'fr' ? 'Monter dans le catalogue' : 'تقديم في ترتيب المنتجات'}
+                          className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        ><ArrowUp className="w-4 h-4" /></button>
+                        <button
+                          type="button"
+                          disabled={productIndex === filteredProducts.length - 1}
+                          onClick={() => void moveProduct(p, 1)}
+                          title={language === 'fr' ? 'Descendre dans le catalogue' : 'تأخير في ترتيب المنتجات'}
+                          className="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100 disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        ><ArrowDown className="w-4 h-4" /></button>
                         <button
                           type="button"
                           onClick={() => {

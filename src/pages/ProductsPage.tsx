@@ -63,7 +63,9 @@ export function ProductsPage({ initialCategory = 'all', onNavigate }: ProductsPa
     if (sortBy === 'name') {
       return [...list].sort((a, b) => a.name[language].localeCompare(b.name[language]));
     }
-    return list;
+    return [...list].sort(
+      (a, b) => (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER)
+    );
   }, [products, selectedCategory, selectedBrand, application, searchQuery, sortBy, language]);
 
   const handleReset = () => {
@@ -219,7 +221,7 @@ export function ProductsPage({ initialCategory = 'all', onNavigate }: ProductsPa
         </div>
 
         {loading && products.length === 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
@@ -240,7 +242,7 @@ export function ProductsPage({ initialCategory = 'all', onNavigate }: ProductsPa
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
