@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { useLanguage } from '../context/LanguageContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { sortProductsForCatalog } from '../shared/productOrdering';
 
 interface ProductsPageProps {
   initialCategory?: string;
@@ -63,9 +64,7 @@ export function ProductsPage({ initialCategory = 'all', onNavigate }: ProductsPa
     if (sortBy === 'name') {
       return [...list].sort((a, b) => a.name[language].localeCompare(b.name[language]));
     }
-    return [...list].sort(
-      (a, b) => (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER)
-    );
+    return sortProductsForCatalog(list);
   }, [products, selectedCategory, selectedBrand, application, searchQuery, sortBy, language]);
 
   const handleReset = () => {

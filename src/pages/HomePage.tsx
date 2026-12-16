@@ -16,6 +16,7 @@ import { useSiteData } from '../context/SiteDataContext';
 import { BRAND_CONFIG, buildWhatsAppUrl } from '../shared/brandConfig';
 import { ABOUT_WAREHOUSE_IMAGE, HERO_IMAGE } from '../shared/catalogData';
 import { HomepageSectionConfig } from '../shared/catalogTypes';
+import { selectHomepageFeaturedProducts } from '../shared/productOrdering';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -266,13 +267,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       case 'featured_products': {
         const selectedProdIds = sec.featuredProductIds || [];
-        let featured =
-          selectedProdIds.length > 0
-            ? publishedProducts.filter((p) => selectedProdIds.includes(p.id))
-            : publishedProducts.filter((p) => p.featured);
-        if (featured.length === 0) {
-          featured = publishedProducts.slice(0, 6);
-        }
+        const featured = selectHomepageFeaturedProducts(publishedProducts, selectedProdIds, 6);
 
         return (
           <section key={sec.id} className="py-16 lg:py-20 bg-white">

@@ -29,6 +29,7 @@ import {
 } from '../../lib/firestoreService';
 import { uploadOptimizedImage } from '../../lib/mediaUpload';
 import { ProductDraft } from '../../lib/productExcelImport';
+import { sortProductsForCatalog } from '../../shared/productOrdering';
 import {
   AvailabilityStatus,
   Category,
@@ -245,12 +246,14 @@ export function ProductsManagerPanel({
       return true;
     });
 
+    if (sortBy === 'display_order') {
+      return sortProductsForCatalog(list);
+    }
     return [...list].sort((a, b) => {
       if (sortBy === 'price_asc') return a.priceMad - b.priceMad;
       if (sortBy === 'price_desc') return b.priceMad - a.priceMad;
       if (sortBy === 'stock_asc') return a.stockQuantity - b.stockQuantity;
       if (sortBy === 'name') return a.name[language].localeCompare(b.name[language]);
-      if (sortBy === 'display_order') return (a.displayOrder ?? Number.MAX_SAFE_INTEGER) - (b.displayOrder ?? Number.MAX_SAFE_INTEGER);
       return (b.createdAt || '').localeCompare(a.createdAt || '');
     });
   }, [products, search, filterCat, filterBrand, filterPublished, sortBy, language]);
