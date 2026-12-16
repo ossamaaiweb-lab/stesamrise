@@ -292,12 +292,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </button>
               </div>
 
-              {(subtitle || t.home.featuredNotice) && (
-                <div className="mb-8 px-4 py-3 bg-[#F4F6F8] border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-600">
-                  {subtitle || t.home.featuredNotice}
-                </div>
-              )}
-
               <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {loading && publishedProducts.length === 0
                   ? [1, 2, 3].map((n) => (

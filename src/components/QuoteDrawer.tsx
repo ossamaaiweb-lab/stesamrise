@@ -1,10 +1,10 @@
-import { MessageCircle, Minus, Plus, Trash2, X } from 'lucide-react';
-import React, { useState } from 'react';
+import { CheckCircle2, MessageCircle, Minus, Plus, ShieldCheck, Trash2, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
 import { submitPublicQuoteRequest } from '../lib/apiService';
-import { trackMetaLead } from '../lib/metaPixel';
+import { trackMetaContact, trackMetaInitiateCheckout, trackMetaLead } from '../lib/metaPixel';
 import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import {
   openWhatsApp,
@@ -25,8 +25,9 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-
-  if (!isDrawerOpen) return null;
+  const [submitting, setSubmitting] = useState(false);
+  const [confirmedOrder, setConfirmedOrder] = useState<WhatsAppOrder | null>(null);
+  const trackedCheckoutRef = useRef(false);
 
   const currency = companySettings.currency || t.products.currency;
 
@@ -52,12 +53,34 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
       .toFixed(2)
   );
 
+  useEffect(() => {
+    if (isDrawerOpen && items.length > 0 && !trackedCheckoutRef.current) {
+      trackedCheckoutRef.current = true;
+      trackMetaInitiateCheckout(estimatedTotal, items.length);
+    }
+    if (!isDrawerOpen) {
+      trackedCheckoutRef.current = false;
+      setConfirmedOrder(null);
+    }
+  }, [isDrawerOpen, items.length, estimatedTotal]);
+
+  if (!isDrawerOpen) return null;
+
   const handleWhatsAppSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setErrorMsg('');
 
     if (fullName.trim().length < 2) {
       setErrorMsg(t.contactPage.errors.fullName);
+      return;
+    }
+    if (phone.replace(/\s+/g, '').length < 8) {
+      setErrorMsg(
+        language === 'fr'
+          ? 'Veuillez saisir un numéro de téléphone valide.'
+          : 'يرجى إدخال رقم هاتف صحيح.'
+      );
       return;
     }
     if (city.trim().length < 2) {
@@ -67,7 +90,7 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
 
     const orderPayload: WhatsAppOrder = {
       customerName: fullName.trim(),
-      phone: phone.trim() || undefined,
+      phone: phone.trim(),
       address: city.trim(),
       items: items.map((item) => ({
         sku: item.reference,
@@ -78,33 +101,37 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
       })),
     };
 
-    // Persist quote request to Neon database so it appears in /admin
-    void submitPublicQuoteRequest(
-      {
-        fullName: fullName.trim(),
-        email: '',
-        phone: phone.trim(),
-        city: city.trim(),
-        language,
-        items: items.map((item) => ({
-          productId: item.productId,
-          reference: item.reference,
-          productNameFr: item.name.fr,
-          productNameAr: item.name.ar,
-          variant: item.variant,
-          quantity: item.quantity,
-          unitPriceMad: resolveLiveUnitPrice(item),
-        })),
-      },
-      products
-    ).catch(() => {
-      // Non-fatal: still open WhatsApp even if offline
-    });
+    const contentIds = items.map((i) => i.reference || i.productId);
+    setSubmitting(true);
+    try {
+      await submitPublicQuoteRequest(
+        {
+          fullName: fullName.trim(),
+          email: '',
+          phone: phone.trim(),
+          city: city.trim(),
+          language,
+          items: items.map((item) => ({
+            productId: item.productId,
+            reference: item.reference,
+            productNameFr: item.name.fr,
+            productNameAr: item.name.ar,
+            variant: item.variant,
+            quantity: item.quantity,
+            unitPriceMad: resolveLiveUnitPrice(item),
+          })),
+        },
+        products
+      );
+    } catch {
+      // Non-fatal: still confirm and allow WhatsApp follow-up
+    } finally {
+      setSubmitting(false);
+    }
 
-    trackMetaLead(estimatedTotal);
-    openWhatsApp(orderPayload, companySettings.whatsapp);
+    trackMetaLead(estimatedTotal, contentIds);
+    setConfirmedOrder(orderPayload);
     clearItems();
-    closeDrawer();
   };
 
   return (
@@ -134,7 +161,48 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
         </div>
 
         <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 space-y-5">
-          {items.length === 0 ? (
+          {confirmedOrder ? (
+            <div className="py-8 space-y-4 text-center">
+              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+              <h3 className="text-lg font-extrabold text-[#10243A]">
+                {language === 'fr' ? 'Commande enregistrée !' : 'تم تسجيل طلبك بنجاح!'}
+              </h3>
+              <p className="text-sm text-slate-600 max-w-sm mx-auto">
+                {language === 'fr'
+                  ? 'Merci ! Notre équipe va vous appeler très prochainement pour confirmer la livraison (paiement à la livraison).'
+                  : 'شكراً لك! سيتواصل معك فريقنا قريباً لتأكيد التوصيل (الدفع عند الاستلام).'}
+              </p>
+              <div className="pt-2 space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackMetaContact('drawer_confirm_whatsapp');
+                    openWhatsApp(confirmedOrder, companySettings.whatsapp);
+                  }}
+                  className="w-full py-3.5 px-4 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  <span>
+                    {language === 'fr'
+                      ? 'Envoyer aussi sur WhatsApp'
+                      : 'إرسال الطلب أيضاً عبر واتساب'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmedOrder(null);
+                    closeDrawer();
+                  }}
+                  className="w-full py-2.5 px-4 text-xs font-semibold text-slate-600 hover:text-[#10243A] cursor-pointer"
+                >
+                  {language === 'fr' ? 'Continuer mes achats' : 'متابعة التسوق'}
+                </button>
+              </div>
+            </div>
+          ) : items.length === 0 ? (
             <div className="text-center py-12 space-y-4">
               <p className="text-base font-semibold text-[#10243A]">{t.quoteDrawer.empty}</p>
               <p className="text-sm text-slate-500 max-w-xs mx-auto">
@@ -278,6 +346,15 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
               </div>
 
               <form onSubmit={handleWhatsAppSubmit} className="space-y-3 pt-2 border-t border-slate-200">
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+                  <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-600" />
+                  <span>
+                    {language === 'fr'
+                      ? 'Paiement à la livraison · Livraison partout au Maroc'
+                      : 'الدفع عند الاستلام · التوصيل لجميع مدن المغرب'}
+                  </span>
+                </div>
+
                 {errorMsg && (
                   <p className="p-3 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg">
                     {errorMsg}
@@ -297,34 +374,49 @@ export function QuoteDrawer({ onNavigate }: QuoteDrawerProps) {
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
                   />
                   <input
-                    type="text"
+                    type="tel"
                     required
-                    value={city}
+                    value={phone}
                     onChange={(e) => {
-                      setCity(e.target.value);
+                      setPhone(e.target.value);
                       if (errorMsg) setErrorMsg('');
                     }}
-                    placeholder={t.quoteDrawer.city}
+                    placeholder={
+                      language === 'fr' ? 'Téléphone (06 / 07...) *' : 'رقم الهاتف (06 / 07...) *'
+                    }
                     className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
                   />
                 </div>
                 <input
-                  type="tel"
-                  value={phone}
+                  type="text"
+                  required
+                  value={city}
                   onChange={(e) => {
-                    setPhone(e.target.value);
+                    setCity(e.target.value);
                     if (errorMsg) setErrorMsg('');
                   }}
-                  placeholder={language === 'fr' ? 'Téléphone (optionnel)' : 'رقم الهاتف (اختياري)'}
+                  placeholder={
+                    language === 'fr'
+                      ? 'Ville et adresse de livraison *'
+                      : 'المدينة وعنوان التوصيل *'
+                  }
                   className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1769AA]"
                 />
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-3 sm:px-4 text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer text-center"
+                  disabled={submitting}
+                  className="w-full py-3.5 px-3 sm:px-4 text-xs sm:text-sm font-extrabold text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] rounded-xl inline-flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer text-center disabled:opacity-60"
                 >
-                  <MessageCircle className="w-5 h-5 shrink-0" />
-                  <span className="leading-snug">{t.quoteDrawer.sendViaWhatsapp}</span>
+                  <span className="leading-snug">
+                    {submitting
+                      ? language === 'fr'
+                        ? 'Confirmation en cours...'
+                        : 'جاري تسجيل الطلب...'
+                      : language === 'fr'
+                      ? `Confirmer la commande — ${estimatedTotal.toFixed(0)} ${currency}`
+                      : `تأكيد الطلب الآن — ${estimatedTotal.toFixed(0)} ${currency}`}
+                  </span>
                 </button>
               </form>
             </>

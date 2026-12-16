@@ -3,24 +3,33 @@ import {
   ArrowRight,
   Building2,
   Check,
+  CheckCircle2,
   Headphones,
   MessageCircle,
   Minus,
   Plus,
+  ShieldCheck,
   ShoppingCart,
   Truck,
   X,
   ZoomIn,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImage, TechnicalSchematic } from '../components/ProductMedia';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
-import { trackMetaViewContent } from '../lib/metaPixel';
+import { submitPublicQuoteRequest } from '../lib/apiService';
+import {
+  trackMetaContact,
+  trackMetaInitiateCheckout,
+  trackMetaLead,
+  trackMetaViewContent,
+} from '../lib/metaPixel';
 import { resolveProductPriceDisplay } from '../lib/priceDisplay';
 import { buildWhatsAppUrl } from '../shared/brandConfig';
+import { openWhatsApp } from '../shared/whatsappOrder';
 
 interface ProductDetailPageProps {
   slug: string;
@@ -40,12 +49,24 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   const [added, setAdded] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
 
+  // Express COD order form state
+  const [codName, setCodName] = useState('');
+  const [codPhone, setCodPhone] = useState('');
+  const [codCity, setCodCity] = useState('');
+  const [codSubmitting, setCodSubmitting] = useState(false);
+  const [codError, setCodError] = useState('');
+  const [codTicketId, setCodTicketId] = useState<string | null>(null);
+  const [codCheckoutTracked, setCodCheckoutTracked] = useState(false);
+
   useEffect(() => {
     setSelectedVariant(product?.variants[0] || '');
     setActiveImage(product?.image || product?.galleryImages?.[0] || '');
     setQuantity(1);
     setAdded(false);
     setZoomOpen(false);
+    setCodError('');
+    setCodTicketId(null);
+    setCodCheckoutTracked(false);
     if (product) {
       trackMetaViewContent(product);
     }
@@ -143,6 +164,91 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     if (isOutOfStock) return;
     addItem({ ...product, priceMad: effectivePrice }, activeVariant, quantity);
     openDrawer();
+  };
+
+  const codTotal = Number((effectivePrice * quantity).toFixed(2));
+
+  const handleCodFocus = () => {
+    if (!codCheckoutTracked) {
+      setCodCheckoutTracked(true);
+      trackMetaInitiateCheckout(codTotal, quantity);
+    }
+  };
+
+  const handleExpressCodSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isOutOfStock || codSubmitting) return;
+    setCodError('');
+
+    if (codName.trim().length < 2) {
+      setCodError(language === 'fr' ? 'Veuillez saisir votre nom complet.' : 'يرجى إدخال الاسم الكامل.');
+      return;
+    }
+    const cleanPhone = codPhone.replace(/\s+/g, '');
+    if (cleanPhone.length < 8) {
+      setCodError(
+        language === 'fr'
+          ? 'Veuillez saisir un numéro de téléphone valide.'
+          : 'يرجى إدخال رقم هاتف صحيح.'
+      );
+      return;
+    }
+    if (codCity.trim().length < 2) {
+      setCodError(
+        language === 'fr' ? 'Veuillez saisir votre ville / adresse.' : 'يرجى إدخال المدينة / العنوان.'
+      );
+      return;
+    }
+
+    setCodSubmitting(true);
+    try {
+      const res = await submitPublicQuoteRequest(
+        {
+          fullName: codName.trim(),
+          email: '',
+          phone: codPhone.trim(),
+          city: codCity.trim(),
+          language,
+          items: [
+            {
+              productId: product.id,
+              reference: product.reference,
+              productNameFr: product.name.fr,
+              productNameAr: product.name.ar,
+              variant: activeVariant,
+              quantity,
+              unitPriceMad: effectivePrice,
+            },
+          ],
+        },
+        products
+      );
+      setCodTicketId(res.ticketId || 'OK');
+      trackMetaLead(codTotal, [product.reference || product.id]);
+    } catch {
+      // Fallback: still confirm via WhatsApp if API fails
+      trackMetaLead(codTotal, [product.reference || product.id]);
+      openWhatsApp(
+        {
+          customerName: codName.trim(),
+          phone: codPhone.trim(),
+          address: codCity.trim(),
+          items: [
+            {
+              sku: product.reference,
+              name: product.name[language],
+              dimensions: activeVariant,
+              quantity,
+              unitPrice: effectivePrice,
+            },
+          ],
+        },
+        companySettings.whatsapp
+      );
+      setCodTicketId('WA');
+    } finally {
+      setCodSubmitting(false);
+    }
   };
 
   const availabilityText =
@@ -367,32 +473,153 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                       </div>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <button
-                        type="button"
-                        disabled={isOutOfStock}
-                        onClick={handleQuickQuote}
-                        className={`w-full sm:w-auto sm:flex-[1.35] min-h-[54px] inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
-                          isOutOfStock
-                            ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                            : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] cursor-pointer shadow-xs'
-                        }`}
-                      >
-                        <ShoppingCart className="w-4 h-4" />
-                        <span>
-                          {isOutOfStock
-                            ? language === 'fr'
-                              ? 'Rupture de stock'
-                              : 'نفد المخزون'
-                            : t.productDetail.quickQuoteBtn}
-                        </span>
-                      </button>
+                    {/* Express COD Order Form */}
+                    {!isOutOfStock && (
+                      <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border-2 border-[#0B1F3A]/15 space-y-3.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <h2 className="text-sm sm:text-base font-extrabold text-[#0B1F3A]">
+                              {language === 'fr'
+                                ? 'Commande rapide — Paiement à la livraison'
+                                : 'طلب سريع — الدفع عند الاستلام'}
+                            </h2>
+                            <p className="text-xs text-slate-600">
+                              {language === 'fr'
+                                ? 'Remplissez vos coordonnées pour commander en 10 secondes'
+                                : 'أدخل معلوماتك لتأكيد الطلب في 10 ثوانٍ'}
+                            </p>
+                          </div>
+                          <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+                        </div>
 
+                        {codTicketId ? (
+                          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+                            <div className="flex items-start gap-2.5">
+                              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                              <div className="space-y-1">
+                                <p className="text-sm font-bold text-emerald-900">
+                                  {language === 'fr'
+                                    ? 'Commande confirmée avec succès !'
+                                    : 'تم تسجيل طلبك بنجاح!'}
+                                </p>
+                                <p className="text-xs text-emerald-800">
+                                  {language === 'fr'
+                                    ? 'Notre équipe vous contactera très rapidement par téléphone pour confirmer la livraison.'
+                                    : 'سيتواصل معك فريقنا قريباً عبر الهاتف لتأكيد التوصيل.'}
+                                </p>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                trackMetaContact('cod_confirm_whatsapp');
+                                openWhatsApp(
+                                  {
+                                    customerName: codName.trim(),
+                                    phone: codPhone.trim(),
+                                    address: codCity.trim(),
+                                    items: [
+                                      {
+                                        sku: product.reference,
+                                        name: product.name[language],
+                                        dimensions: activeVariant,
+                                        quantity,
+                                        unitPrice: effectivePrice,
+                                      },
+                                    ],
+                                  },
+                                  companySettings.whatsapp
+                                );
+                              }}
+                              className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                            >
+                              <MessageCircle className="w-4 h-4" />
+                              <span>
+                                {language === 'fr'
+                                  ? 'Suivre ma commande sur WhatsApp'
+                                  : 'تتبع طلبي عبر واتساب'}
+                              </span>
+                            </button>
+                          </div>
+                        ) : (
+                          <form onSubmit={handleExpressCodSubmit} className="space-y-2.5">
+                            {codError && (
+                              <p className="p-2.5 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg">
+                                {codError}
+                              </p>
+                            )}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                              <input
+                                type="text"
+                                required
+                                value={codName}
+                                onFocus={handleCodFocus}
+                                onChange={(e) => {
+                                  setCodName(e.target.value);
+                                  if (codError) setCodError('');
+                                }}
+                                placeholder={language === 'fr' ? 'Nom complet *' : 'الاسم الكامل *'}
+                                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
+                              />
+                              <input
+                                type="tel"
+                                required
+                                value={codPhone}
+                                onFocus={handleCodFocus}
+                                onChange={(e) => {
+                                  setCodPhone(e.target.value);
+                                  if (codError) setCodError('');
+                                }}
+                                placeholder={
+                                  language === 'fr' ? 'Téléphone (06 / 07...) *' : 'رقم الهاتف (06 / 07...) *'
+                                }
+                                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
+                              />
+                            </div>
+                            <input
+                              type="text"
+                              required
+                              value={codCity}
+                              onFocus={handleCodFocus}
+                              onChange={(e) => {
+                                setCodCity(e.target.value);
+                                if (codError) setCodError('');
+                              }}
+                              placeholder={
+                                language === 'fr'
+                                  ? 'Ville et adresse de livraison *'
+                                  : 'المدينة وعنوان التوصيل *'
+                              }
+                              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
+                            />
+
+                            <button
+                              type="submit"
+                              disabled={codSubmitting}
+                              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                            >
+                              <ShoppingCart className="w-4 h-4 shrink-0" />
+                              <span>
+                                {codSubmitting
+                                  ? language === 'fr'
+                                    ? 'Confirmation en cours...'
+                                    : 'جاري تسجيل الطلب...'
+                                  : language === 'fr'
+                                  ? `Commander maintenant — ${codTotal.toFixed(0)} ${currency}`
+                                  : `تأكيد الطلب الآن — ${codTotal.toFixed(0)} ${currency}`}
+                              </span>
+                            </button>
+                          </form>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="flex flex-col sm:flex-row gap-2.5">
                       <button
                         type="button"
                         disabled={isOutOfStock}
                         onClick={handleAddToQuote}
-                        className={`w-full sm:w-auto sm:flex-1 min-h-[54px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold border-2 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
+                        className={`w-full sm:flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-2 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
                           isOutOfStock
                             ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
                             : 'text-[#0B1F3A] border-[#0B1F3A] bg-white hover:bg-[#0B1F3A]/5 cursor-pointer'
@@ -404,22 +631,42 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                           <Plus className="w-4 h-4" />
                         )}
                         <span>
-                          {added ? t.products.addedFeedback : t.productDetail.addToQuoteBtn}
+                          {added
+                            ? t.products.addedFeedback
+                            : language === 'fr'
+                            ? 'Ajouter au panier'
+                            : 'أضف إلى السلة'}
                         </span>
                       </button>
+
+                      <a
+                        href={buildWhatsAppUrl(whatsappProductMsg, companySettings.whatsapp)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackMetaContact('product_detail_whatsapp')}
+                        className="w-full sm:flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>
+                          {language === 'fr' ? 'Commander par WhatsApp' : 'اطلب عبر واتساب'}
+                        </span>
+                      </a>
                     </div>
                   </>
                 )}
 
-                <a
-                  href={buildWhatsAppUrl(whatsappProductMsg, companySettings.whatsapp)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B1F3A] hover:bg-[#132f54] rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
-                >
-                  <MessageCircle className="w-4 h-4 text-[#D4A017]" />
-                  <span>{t.productDetail.whatsappBtn}</span>
-                </a>
+                {!companySettings.enableQuoteCart && (
+                  <a
+                    href={buildWhatsAppUrl(whatsappProductMsg, companySettings.whatsapp)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackMetaContact('product_detail_whatsapp')}
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B1F3A] hover:bg-[#132f54] rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#D4A017]" />
+                    <span>{t.productDetail.whatsappBtn}</span>
+                  </a>
+                )}
 
                 <div className="pt-3 border-t border-[#E2E6EC] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-[#334155]">
                   <div className="flex items-center gap-2">

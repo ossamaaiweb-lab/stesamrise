@@ -45,6 +45,7 @@ export function ProductCard({ product, onSelectProduct }: ProductCardProps) {
       1
     );
     setJustAdded(true);
+    openDrawer();
     setTimeout(() => setJustAdded(false), 2400);
   };
 

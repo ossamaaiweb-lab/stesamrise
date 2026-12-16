@@ -90,9 +90,20 @@ export function ProductsPage({ initialCategory = 'all', onNavigate }: ProductsPa
         </div>
       </section>
 
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-        <div className="px-4 py-3 bg-[#F4F6F8] border border-slate-200 rounded-lg text-xs sm:text-sm text-slate-700">
-          {t.products.demoBanner}
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6 sm:space-y-8">
+        <div className="px-4 py-3 bg-[#F8FAFC] border border-slate-200 rounded-xl flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-[#0B1F3A]">
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            {language === 'fr' ? 'Paiement à la livraison (COD)' : 'الدفع عند الاستلام'}
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#D4A017]" />
+            {language === 'fr' ? 'Livraison rapide partout au Maroc' : 'توصيل سريع لجميع مدن المغرب'}
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#0B1F3A]" />
+            {language === 'fr' ? 'Commande directe sans inscription' : 'طلب مباشر بدون تسجيل'}
+          </span>
         </div>
 
         {/* Search & Filter Toolbar */}
