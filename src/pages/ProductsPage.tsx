@@ -231,8 +231,8 @@ export function ProductsPage({ initialCategory = 'all', onNavigate }: ProductsPa
         </div>
 
         {loading && products.length === 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
               <div
                 key={n}
                 className="h-96 bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse"
@@ -252,7 +252,7 @@ export function ProductsPage({ initialCategory = 'all', onNavigate }: ProductsPa
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}

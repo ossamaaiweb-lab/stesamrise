@@ -267,7 +267,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       case 'featured_products': {
         const selectedProdIds = sec.featuredProductIds || [];
-        const featured = selectHomepageFeaturedProducts(publishedProducts, selectedProdIds, 6);
+        const featured = selectHomepageFeaturedProducts(publishedProducts, selectedProdIds, 8);
 
         return (
           <section key={sec.id} className="py-16 lg:py-20 bg-white">
@@ -292,9 +292,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
                 {loading && publishedProducts.length === 0
-                  ? [1, 2, 3].map((n) => (
+                  ? [1, 2, 3, 4].map((n) => (
                       <div
                         key={n}
                         className="h-96 bg-[#F4F6F8] border border-slate-200 rounded-xl animate-pulse"
