@@ -18,10 +18,25 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = (params.get('lang') || '').trim().toLowerCase();
+      if (urlLang === 'ar' || urlLang === 'fr') {
+        return urlLang;
+      }
+    } catch {
+      // Ignore URL parsing issues
+    }
+    try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === 'ar' || saved === 'fr') return saved;
     } catch {
       // Ignore storage failures in restricted contexts
+    }
+    try {
+      const browserLang = (window.navigator.language || '').toLowerCase();
+      if (browserLang.startsWith('ar')) return 'ar';
+    } catch {
+      // Ignore navigator errors
     }
     return 'fr';
   });
