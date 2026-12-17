@@ -7,6 +7,7 @@ import { BRAND_CONFIG, buildWhatsAppUrl } from '../shared/brandConfig';
 
 export type NavPath =
   | '/'
+  | '/home'
   | '/about'
   | '/products'
   | '/categories'
@@ -83,12 +84,12 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   };
 
   const navItems: Array<{ label: string; path: NavPath; match: (p: string) => boolean }> = [
-    { label: navLabelFor('home', t.nav.home), path: '/', match: (p) => p === '/' },
+    { label: navLabelFor('home', t.nav.home), path: '/home', match: (p) => p === '/home' },
     { label: navLabelFor('about', t.nav.about), path: '/about', match: (p) => p === '/about' },
     {
       label: navLabelFor('products', t.nav.products),
       path: '/products',
-      match: (p) => p === '/products' || p.startsWith('/products/'),
+      match: (p) => p === '/' || p === '/products' || p.startsWith('/products/'),
     },
     {
       label: navLabelFor('categories', t.nav.categories),

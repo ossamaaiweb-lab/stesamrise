@@ -105,7 +105,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
               {[
-                { label: navLabelFor('home', t.nav.home), path: '/' },
+                { label: navLabelFor('home', t.nav.home), path: '/home' },
                 { label: navLabelFor('about', t.nav.about), path: '/about' },
                 { label: navLabelFor('products', t.nav.products), path: '/products' },
                 { label: navLabelFor('categories', t.nav.categories), path: '/categories' },
