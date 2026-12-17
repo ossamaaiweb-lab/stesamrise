@@ -50,11 +50,12 @@ function AppShell() {
   const pathname = url.pathname;
   const categoryQuery = url.searchParams.get('category') || 'all';
 
-  let routeKey: AppRouteKey = 'home';
+  let routeKey: AppRouteKey = 'products';
   let activeSlug = '';
 
-  if (pathname === '/about') routeKey = 'about';
-  else if (pathname === '/products') routeKey = 'products';
+  if (pathname === '/home') routeKey = 'home';
+  else if (pathname === '/about') routeKey = 'about';
+  else if (pathname === '/products' || pathname === '/') routeKey = 'products';
   else if (pathname.startsWith('/products/')) {
     routeKey = 'productDetail';
     activeSlug = pathname.replace('/products/', '').trim();
