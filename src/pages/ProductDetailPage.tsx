@@ -3,24 +3,21 @@ import {
   ArrowRight,
   Building2,
   Check,
-  CheckCircle2,
   Headphones,
   MessageCircle,
   Minus,
   Plus,
-  ShieldCheck,
   ShoppingCart,
   Truck,
   X,
   ZoomIn,
 } from 'lucide-react';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImage, TechnicalSchematic } from '../components/ProductMedia';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
-import { submitPublicQuoteRequest } from '../lib/apiService';
 import {
   trackMetaContact,
   trackMetaInitiateCheckout,
@@ -38,7 +35,7 @@ interface ProductDetailPageProps {
 
 export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) {
   const { language, isRtl, t } = useLanguage();
-  const { addItem, openDrawer } = useQuote();
+  const { addItem } = useQuote();
   const { products, categories, brands, companySettings, loading } = useSiteData();
 
   const product = products.find((p) => p.slug === slug && p.published);
@@ -49,27 +46,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   const [added, setAdded] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
 
-  // Express COD order form state
-  const [codName, setCodName] = useState('');
-  const [codPhone, setCodPhone] = useState('');
-  const [codCity, setCodCity] = useState('');
-  const [codSubmitting, setCodSubmitting] = useState(false);
-  const [codError, setCodError] = useState('');
-  const [codTicketId, setCodTicketId] = useState<string | null>(null);
   const [codCheckoutTracked, setCodCheckoutTracked] = useState(false);
-  const codFormRef = useRef<HTMLDivElement | null>(null);
-  const codNameInputRef = useRef<HTMLInputElement | null>(null);
-
-  const scrollToCodForm = () => {
-    if (codFormRef.current) {
-      codFormRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => {
-        codNameInputRef.current?.focus({ preventScroll: true });
-      }, 450);
-    } else {
-      handleQuickQuote();
-    }
-  };
 
   useEffect(() => {
     setSelectedVariant(product?.variants[0] || '');
@@ -77,8 +54,6 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     setQuantity(1);
     setAdded(false);
     setZoomOpen(false);
-    setCodError('');
-    setCodTicketId(null);
     setCodCheckoutTracked(false);
     if (product) {
       trackMetaViewContent(product);
@@ -181,69 +156,17 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     setTimeout(() => setAdded(false), 1800);
   };
 
-  const handleQuickQuote = () => {
-    if (isOutOfStock) return;
-    addItem({ ...product, priceMad: effectivePrice }, activeVariant, quantity);
-    openDrawer();
-  };
-
   const codTotal = Number((effectivePrice * quantity).toFixed(2));
 
-  const handleCodFocus = () => {
+  const handleCodOrder = () => {
+    if (isOutOfStock) return;
     if (!codCheckoutTracked) {
       setCodCheckoutTracked(true);
       trackMetaInitiateCheckout(codTotal, quantity);
     }
-  };
-
-  const handleExpressCodSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (isOutOfStock || codSubmitting) return;
-    setCodError('');
-
-    if (codName.trim().length < 2) {
-      setCodError(language === 'fr' ? 'Veuillez saisir votre nom complet.' : 'يرجى إدخال الاسم الكامل.');
-      return;
-    }
-    if (codCity.trim().length < 2) {
-      setCodError(
-        language === 'fr' ? 'Veuillez saisir votre ville / adresse.' : 'يرجى إدخال المدينة / العنوان.'
-      );
-      return;
-    }
-
-    setCodSubmitting(true);
-
-    // Persist order to database in background so it appears in /admin
-    void submitPublicQuoteRequest(
-      {
-        fullName: codName.trim(),
-        email: '',
-        phone: '',
-        city: codCity.trim(),
-        language,
-        items: [
-          {
-            productId: product.id,
-            reference: product.reference,
-            productNameFr: product.name.fr,
-            productNameAr: product.name.ar,
-            variant: activeVariant,
-            quantity,
-            unitPriceMad: effectivePrice,
-          },
-        ],
-      },
-      products
-    ).catch(() => {
-      // Non-fatal: WhatsApp opens directly regardless
-    });
-
     trackMetaLead(codTotal, [product.reference || product.id]);
     openWhatsApp(
       {
-        customerName: codName.trim(),
-        address: codCity.trim(),
         items: [
           {
             sku: product.reference,
@@ -256,11 +179,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
       },
       companySettings.whatsapp
     );
-
-    setCodSubmitting(false);
-    setCodTicketId('WA');
   };
-
   const availabilityText =
     product.availabilityStatus === 'in_stock'
       ? language === 'fr'
@@ -437,6 +356,16 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                 </div>
               )}
 
+              <button
+                type="button"
+                onClick={handleCodOrder}
+                disabled={isOutOfStock}
+                className={`w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold rounded-xl shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${isOutOfStock ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] cursor-pointer'}`}
+              >
+                <ShoppingCart className="w-4 h-4 shrink-0" />
+                <span>{language === 'fr' ? 'Commander maintenant' : 'اطلب الآن'}</span>
+              </button>
+
               <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
                 {product.detailedDescription[language]}
               </p>
@@ -502,106 +431,6 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                         </button>
                       </div>
                     </div>
-
-                    {/* Express COD Order Form */}
-                    {!isOutOfStock && (
-                      <div
-                        id="express-cod-form"
-                        ref={codFormRef}
-                        className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border-2 border-[#0B1F3A]/15 space-y-3.5 scroll-mt-24"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <div>
-                            <h2 className="text-sm sm:text-base font-extrabold text-[#0B1F3A]">
-                              {language === 'fr'
-                                ? 'Commande rapide — Paiement à la livraison'
-                                : 'طلب سريع — الدفع عند الاستلام'}
-                            </h2>
-                            <p className="text-xs text-slate-600">
-                              {language === 'fr'
-                                ? 'Remplissez vos coordonnées pour commander en 10 secondes'
-                                : 'أدخل معلوماتك لتأكيد الطلب في 10 ثوانٍ'}
-                            </p>
-                          </div>
-                          <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-                        </div>
-
-                        {codTicketId ? (
-                          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-2.5">
-                            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                            <div className="space-y-1">
-                              <p className="text-sm font-bold text-emerald-900">
-                                {language === 'fr'
-                                  ? 'Redirection vers WhatsApp effectuée !'
-                                  : 'تم تحويلك إلى واتساب لتأكيد الطلب!'}
-                              </p>
-                              <p className="text-xs text-emerald-800">
-                                {language === 'fr'
-                                  ? 'Envoyez simplement le message pré-rempli sur WhatsApp pour finaliser la livraison.'
-                                  : 'أرسل الرسالة الجاهزة على واتساب لتأكيد التوصيل مباشرة.'}
-                              </p>
-                            </div>
-                          </div>
-                        ) : (
-                          <form onSubmit={handleExpressCodSubmit} className="space-y-2.5">
-                            {codError && (
-                              <p className="p-2.5 text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg">
-                                {codError}
-                              </p>
-                            )}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                              <input
-                                ref={codNameInputRef}
-                                type="text"
-                                required
-                                value={codName}
-                                onFocus={handleCodFocus}
-                                onChange={(e) => {
-                                  setCodName(e.target.value);
-                                  if (codError) setCodError('');
-                                }}
-                                placeholder={language === 'fr' ? 'Nom complet *' : 'الاسم الكامل *'}
-                                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
-                              />
-                              <input
-                                type="text"
-                                required
-                                value={codCity}
-                                onFocus={handleCodFocus}
-                                onChange={(e) => {
-                                  setCodCity(e.target.value);
-                                  if (codError) setCodError('');
-                                }}
-                                placeholder={
-                                  language === 'fr'
-                                    ? 'Ville et adresse *'
-                                    : 'المدينة والعنوان *'
-                                }
-                                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#0B1F3A]"
-                              />
-                            </div>
-
-                            <button
-                              type="submit"
-                              disabled={codSubmitting}
-                              className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] rounded-xl shadow-sm transition-colors cursor-pointer disabled:opacity-60"
-                            >
-                              <MessageCircle className="w-4 h-4 shrink-0" />
-                              <span>
-                                {codSubmitting
-                                  ? language === 'fr'
-                                    ? 'Ouverture de WhatsApp...'
-                                    : 'جاري فتح واتساب...'
-                                  : language === 'fr'
-                                  ? `Commander maintenant — ${codTotal.toFixed(0)} ${currency}`
-                                  : `تأكيد الطلب الآن — ${codTotal.toFixed(0)} ${currency}`}
-                              </span>
-                            </button>
-                          </form>
-                        )}
-                      </div>
-                    )}
-
                     <button
                       type="button"
                       disabled={isOutOfStock}
@@ -628,8 +457,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                   </>
                 )}
 
-                {!companySettings.enableQuoteCart && (
-                  <a
+                <a
                     href={buildWhatsAppUrl(whatsappProductMsg, companySettings.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -637,9 +465,8 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
                     className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B1F3A] hover:bg-[#132f54] rounded-[12px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A017]"
                   >
                     <MessageCircle className="w-4 h-4 text-[#D4A017]" />
-                    <span>{t.productDetail.whatsappBtn}</span>
-                  </a>
-                )}
+                    <span>{language === 'fr' ? 'Besoin d’un conseil ? WhatsApp' : 'بغيتي نصيحة؟ واتساب'}</span>
+                </a>
 
                 <div className="pt-3 border-t border-[#E2E6EC] grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-[#334155]">
                   <div className="flex items-center gap-2">
@@ -708,45 +535,20 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
         )}
       </div>
 
-      {/* Mobile Sticky Bottom COD Order Bar */}
-      {companySettings.enableQuoteCart && !codTicketId && (
-        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3.5 py-2.5 shadow-[0_-8px_24px_rgba(11,31,58,0.10)] flex items-center justify-between gap-3">
-          {companySettings.showPrices && (
-            <div className="min-w-0">
-              <p className="text-lg font-extrabold text-[#0B1F3A] tabular-nums leading-tight" dir="ltr">
-                {Number.isInteger(codTotal) ? codTotal : codTotal.toFixed(2)}{' '}
-                <span className="text-xs font-semibold text-slate-500">{currency}</span>
-              </p>
-              <p className="text-[11px] font-semibold text-emerald-700 truncate flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-                <span>{language === 'fr' ? 'Paiement à la livraison' : 'الدفع عند الاستلام'}</span>
-              </p>
-            </div>
-          )}
-          <button
-            type="button"
-            disabled={isOutOfStock}
-            onClick={scrollToCodForm}
-            className={`flex-1 max-w-[235px] min-h-[48px] inline-flex items-center justify-center gap-2 px-4 text-sm font-extrabold rounded-xl shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${
-              isOutOfStock
-                ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] active:scale-[0.99] cursor-pointer'
-            }`}
-          >
-            <ShoppingCart className="w-4 h-4 shrink-0" />
-            <span className="truncate">
-              {isOutOfStock
-                ? language === 'fr'
-                  ? 'Rupture de stock'
-                  : 'نفد المخزون'
-                : language === 'fr'
-                ? 'Commander maintenant'
-                : 'اطلب الآن'}
-            </span>
+      {/* Mobile sticky quantity and add-to-cart bar */}
+      {companySettings.enableQuoteCart && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2 shadow-[0_-8px_24px_rgba(11,31,58,0.10)] flex items-center gap-2">
+          <div className="flex shrink-0 items-center rounded-lg border border-[#E2E6EC] bg-[#F5F6F8]">
+            <button type="button" onClick={() => setQuantity((prev) => Math.max(1, prev - 1))} aria-label={language === 'fr' ? 'Diminuer la quantité' : 'إنقاص الكمية'} className="min-w-10 min-h-11 inline-flex items-center justify-center text-[#0B1F3A]"><Minus className="w-4 h-4" /></button>
+            <span className="min-w-8 text-center text-sm font-bold tabular-nums">{quantity}</span>
+            <button type="button" onClick={() => setQuantity((prev) => Math.min(10000, prev + 1))} aria-label={language === 'fr' ? 'Augmenter la quantité' : 'زيادة الكمية'} className="min-w-10 min-h-11 inline-flex items-center justify-center text-[#0B1F3A]"><Plus className="w-4 h-4" /></button>
+          </div>
+          <button type="button" disabled={isOutOfStock} onClick={handleAddToQuote} className="flex-1 min-h-11 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-3 text-xs sm:text-sm font-bold text-white disabled:opacity-50">
+            {added ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+            <span>{added ? t.products.addedFeedback : language === 'fr' ? 'Ajouter au panier' : 'أضف إلى السلة'}</span>
           </button>
         </div>
       )}
-
       {zoomOpen && mainImageUrl && (
         <div
           className="fixed inset-0 z-50 bg-[#0B1F3A]/85 backdrop-blur-xs flex items-center justify-center p-4"
