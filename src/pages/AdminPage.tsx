@@ -1,5 +1,6 @@
 import {
   Award,
+  BookOpen,
   Building2,
   ClipboardList,
   ExternalLink,
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { BrandsManagerPanel } from '../components/admin/BrandsManagerPanel';
+import { CatalogManagerPanel } from '../components/admin/CatalogManagerPanel';
 import { CategoriesManagerPanel } from '../components/admin/CategoriesManagerPanel';
 import { DashboardOverviewPanel } from '../components/admin/DashboardOverviewPanel';
 import { HomepageManagerPanel } from '../components/admin/HomepageManagerPanel';
@@ -43,6 +45,7 @@ import { MediaAssetRecord } from '../shared/catalogTypes';
 type AdminSectionKey =
   | 'dashboard'
   | 'products'
+  | 'catalog'
   | 'categories'
   | 'brands'
   | 'media'
@@ -140,6 +143,7 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
       icon: Package,
       badge: adminData?.products.length,
     },
+    { key: 'catalog', fr: 'Catalogue PDF', ar: 'كتالوج PDF', icon: BookOpen },
     {
       key: 'categories',
       fr: 'Catégories',
@@ -364,6 +368,15 @@ export function AdminPage({ onNavigate }: AdminPageProps) {
                     mediaAssets={adminData.mediaAssets}
                     onRefresh={loadDashboard}
                     onMediaAdded={handleMediaAdded}
+                  />
+                )}
+
+                {activeSection === 'catalog' && (
+                  <CatalogManagerPanel
+                    language={language}
+                    products={adminData.products}
+                    categories={adminData.categories}
+                    companySettings={adminData.companySettings}
                   />
                 )}
 
