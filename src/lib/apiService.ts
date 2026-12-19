@@ -81,6 +81,19 @@ export async function submitPublicQuoteRequest(
   });
 }
 
+export async function submitWhatsAppOrder(payload: {
+  productId: string;
+  reference: string;
+  variant: string;
+  quantity: number;
+  language: 'fr' | 'ar';
+}): Promise<{ ticketId: string; estimatedTotalMad: number }> {
+  return apiJson('/api/whatsapp-orders', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
 export async function submitPublicInquiry(
   payload: InquiryPayload
 ): Promise<{ ticketId: string }> {

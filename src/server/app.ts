@@ -98,6 +98,7 @@ export function createApp() {
   app.use('/api/admin/bootstrap', authLimiter);
   app.use('/api/inquiries', submitLimiter);
   app.use('/api/quotes', submitLimiter);
+  app.use('/api/whatsapp-orders', submitLimiter);
 
   app.use('/api', publicRouter);
   app.use('/api/admin', adminRouter);

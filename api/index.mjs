@@ -12667,6 +12667,50 @@ publicRouter.post(
   })
 );
 publicRouter.post(
+  "/whatsapp-orders",
+  asyncHandler(async (req, res) => {
+    const body = req.body ?? {};
+    const productId = sanitizeString(body.productId, 64);
+    const reference = sanitizeString(body.reference, 64);
+    const variant = sanitizeString(body.variant, 100);
+    const quantity = Number(body.quantity);
+    const language = isValidLanguage(body.language) ? body.language : "fr";
+    if (!productId || !reference || !variant || !Number.isInteger(quantity) || quantity < 1 || quantity > 1e4) {
+      res.status(400).json({ error: "A valid product, variant, and quantity are required." });
+      return;
+    }
+    const products = await serverDb.listProducts({ publishedOnly: true });
+    const product = products.find((candidate) => candidate.id === productId && candidate.reference === reference);
+    if (!product || product.availabilityStatus === "out_of_stock") {
+      res.status(400).json({ error: "This product cannot be ordered at the moment." });
+      return;
+    }
+    const saved = await serverDb.saveQuote({
+      fullName: "Commande WhatsApp",
+      email: "",
+      phone: "",
+      language,
+      notes: "Commande directe via WhatsApp; aucune coordonn\xE9e client fournie.",
+      items: [
+        {
+          productId: product.id,
+          reference: product.reference,
+          productNameFr: product.name.fr,
+          productNameAr: product.name.ar,
+          variant,
+          quantity,
+          unitPriceMad: resolveProductPriceDisplay(product).activePrice
+        }
+      ]
+    });
+    res.status(201).json({
+      ticketId: saved.ticketId,
+      createdAt: saved.createdAt,
+      estimatedTotalMad: saved.estimatedTotalMad
+    });
+  })
+);
+publicRouter.post(
   "/quotes",
   asyncHandler(async (req, res) => {
     const body = req.body ?? {};
@@ -13001,6 +13045,7 @@ function createApp() {
   app2.use("/api/admin/bootstrap", authLimiter);
   app2.use("/api/inquiries", submitLimiter);
   app2.use("/api/quotes", submitLimiter);
+  app2.use("/api/whatsapp-orders", submitLimiter);
   app2.use("/api", publicRouter);
   app2.use("/api/admin", adminRouter);
   app2.use("/api", (_req, res) => {

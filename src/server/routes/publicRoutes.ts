@@ -141,6 +141,55 @@ publicRouter.post(
 );
 
 publicRouter.post(
+  '/whatsapp-orders',
+  asyncHandler(async (req: Request, res: Response) => {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const productId = sanitizeString(body.productId, 64);
+    const reference = sanitizeString(body.reference, 64);
+    const variant = sanitizeString(body.variant, 100);
+    const quantity = Number(body.quantity);
+    const language: Language = isValidLanguage(body.language) ? body.language : 'fr';
+
+    if (!productId || !reference || !variant || !Number.isInteger(quantity) || quantity < 1 || quantity > 10000) {
+      res.status(400).json({ error: 'A valid product, variant, and quantity are required.' });
+      return;
+    }
+
+    const products = await serverDb.listProducts({ publishedOnly: true });
+    const product = products.find((candidate) => candidate.id === productId && candidate.reference === reference);
+    if (!product || product.availabilityStatus === 'out_of_stock') {
+      res.status(400).json({ error: 'This product cannot be ordered at the moment.' });
+      return;
+    }
+
+    const saved = await serverDb.saveQuote({
+      fullName: 'Commande WhatsApp',
+      email: '',
+      phone: '',
+      language,
+      notes: 'Commande directe via WhatsApp; aucune coordonnée client fournie.',
+      items: [
+        {
+          productId: product.id,
+          reference: product.reference,
+          productNameFr: product.name.fr,
+          productNameAr: product.name.ar,
+          variant,
+          quantity,
+          unitPriceMad: resolveProductPriceDisplay(product).activePrice,
+        },
+      ],
+    });
+
+    res.status(201).json({
+      ticketId: saved.ticketId,
+      createdAt: saved.createdAt,
+      estimatedTotalMad: saved.estimatedTotalMad,
+    });
+  })
+);
+
+publicRouter.post(
   '/quotes',
   asyncHandler(async (req: Request, res: Response) => {
     const body = (req.body ?? {}) as Record<string, unknown>;

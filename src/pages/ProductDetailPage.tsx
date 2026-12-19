@@ -18,6 +18,7 @@ import { ProductImage, TechnicalSchematic } from '../components/ProductMedia';
 import { useLanguage } from '../context/LanguageContext';
 import { useQuote } from '../context/QuoteContext';
 import { useSiteData } from '../context/SiteDataContext';
+import { submitWhatsAppOrder } from '../lib/apiService';
 import {
   trackMetaContact,
   trackMetaInitiateCheckout,
@@ -47,6 +48,8 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
   const [zoomOpen, setZoomOpen] = useState(false);
 
   const [codCheckoutTracked, setCodCheckoutTracked] = useState(false);
+  const [codOrderSaving, setCodOrderSaving] = useState(false);
+  const [codOrderError, setCodOrderError] = useState('');
 
   useEffect(() => {
     setSelectedVariant(product?.variants[0] || '');
@@ -55,6 +58,8 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
     setAdded(false);
     setZoomOpen(false);
     setCodCheckoutTracked(false);
+    setCodOrderSaving(false);
+    setCodOrderError('');
     if (product) {
       trackMetaViewContent(product);
     }
@@ -158,8 +163,29 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
 
   const codTotal = Number((effectivePrice * quantity).toFixed(2));
 
-  const handleCodOrder = () => {
-    if (isOutOfStock) return;
+  const handleCodOrder = async () => {
+    if (isOutOfStock || codOrderSaving) return;
+    setCodOrderSaving(true);
+    setCodOrderError('');
+    try {
+      await submitWhatsAppOrder({
+        productId: product.id,
+        reference: product.reference,
+        variant: activeVariant,
+        quantity,
+        language,
+      });
+    } catch (error) {
+      console.error('Failed to save WhatsApp order:', error);
+      setCodOrderError(
+        language === 'fr'
+          ? 'La commande n’a pas pu être enregistrée. Réessayez dans un instant.'
+          : 'ما تسجلاتش الطلب. عاود المحاولة من بعد.'
+      );
+      setCodOrderSaving(false);
+      return;
+    }
+
     if (!codCheckoutTracked) {
       setCodCheckoutTracked(true);
       trackMetaInitiateCheckout(codTotal, quantity);
@@ -179,6 +205,7 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
       },
       companySettings.whatsapp
     );
+    setCodOrderSaving(false);
   };
   const availabilityText =
     product.availabilityStatus === 'in_stock'
@@ -359,12 +386,25 @@ export function ProductDetailPage({ slug, onNavigate }: ProductDetailPageProps) 
               <button
                 type="button"
                 onClick={handleCodOrder}
-                disabled={isOutOfStock}
+                disabled={isOutOfStock || codOrderSaving}
                 className={`w-full min-h-[52px] inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold rounded-xl shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] ${isOutOfStock ? 'bg-slate-200 text-slate-500 cursor-not-allowed' : 'text-[#0B1F3A] bg-[#D4A017] hover:bg-[#be8e12] cursor-pointer'}`}
               >
                 <ShoppingCart className="w-4 h-4 shrink-0" />
-                <span>{language === 'fr' ? 'Commander maintenant' : 'اطلب الآن'}</span>
+                <span>
+                  {codOrderSaving
+                    ? language === 'fr'
+                      ? 'Enregistrement…'
+                      : 'كيتسجل الطلب…'
+                    : language === 'fr'
+                    ? 'Commander maintenant'
+                    : 'اطلب الآن'}
+                </span>
               </button>
+              {codOrderError && (
+                <p role="alert" className="-mt-2 text-sm font-medium text-red-700">
+                  {codOrderError}
+                </p>
+              )}
 
               <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
                 {product.detailedDescription[language]}
