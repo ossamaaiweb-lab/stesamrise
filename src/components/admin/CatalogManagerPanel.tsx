@@ -94,8 +94,8 @@ export function CatalogManagerPanel({ language, products, categories, companySet
       .products{padding:0;display:flex;flex-direction:column;background:#F3F5F9}.cat-header{background:#0B1F3F;border-bottom:4px solid #E0A800;padding:26px 40px;color:#fff;flex:none}.cat-top{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E0A800;margin-bottom:8px}.cat-main{display:flex;align-items:center;justify-content:space-between;gap:16px}.cat-title-wrap{display:flex;align-items:center;gap:14px;min-width:0}.cat-num{font-size:54px;line-height:.95;font-weight:800;color:#E0A800}.cat-main h2{font-size:32px;line-height:1.1;font-weight:800;margin:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cat-pill{border:1.5px solid #E0A800;border-radius:999px;padding:6px 14px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap}
       .grid{flex:1;padding:20px 40px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;min-height:0}
       .card{background:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(11,31,63,.07);overflow:hidden;display:flex;flex-direction:column;height:100%}
-      .photo{height:200px;flex:none;background:radial-gradient(circle,#FFFFFF 0%,#E9EDF4 100%);position:relative;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
-      .photo img{max-width:100%;max-height:100%;object-fit:contain}
+      .photo{height:200px;flex:none;background:radial-gradient(circle,#FFFFFF 0%,#E9EDF4 100%);position:relative;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}
+      .photo img{width:100%;height:100%;object-fit:cover;display:block}
       .photo>span{font-size:11px;color:#64748B}
       .discount{position:absolute;top:0;left:12px;background:#E0A800;color:#0B1F3F;padding:5px 10px 6px;border-radius:0 0 8px 8px;font-size:11px;font-weight:800;line-height:1}
       .product-info{padding:12px 14px 10px;display:flex;flex-direction:column;flex:1;min-height:0}
