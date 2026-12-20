@@ -288,6 +288,34 @@ export const SEED_CATEGORIES: Category[] = [
       { fr: 'Colliers & supports', ar: 'مشابك وحوامل' },
     ],
   },
+  {
+    "id": "plafonniers-led",
+    "slug": "plafonniers-led",
+    "name": {
+      "fr": "Plafonniers LED & Cristal",
+      "ar": "مصابيح سقفية LED وكريستال"
+    },
+    "description": {
+      "fr": "Plafonniers LED encastrés ou apparents en cristal et acrylique avec télécommande et variation d’éclairage.",
+      "ar": "مصابيح سقفية عصرية من الكريستال والأكريليك بتقنية LED مع جهاز تحكم عن بعد وتغيير ألوان الإضاءة."
+    },
+    "image": "/assets/products/img_109.jpg",
+    "imageFocus": "object-center",
+    "icon": "sun",
+    "schematic": "led",
+    "displayOrder": 15,
+    "published": true,
+    "subcategories": [
+      {
+        "fr": "Plafonniers cristal LED",
+        "ar": "مصابيح سقفية كريستال LED"
+      },
+      {
+        "fr": "Plafonniers avec télécommande",
+        "ar": "مصابيح سقفية بجهاز تحكم عن بعد"
+      }
+    ]
+  },
 ];
 
 export const SEED_BRANDS: PartnerBrand[] = [
@@ -9766,6 +9794,814 @@ export const SEED_PRODUCTS: Product[] = [
     "seoDescription": {
       "fr": "Applique murale moderne Best Mark MX-5066 blanche IP65 6000K pour intérieur et extérieur.",
       "ar": "مصباح جداري عصري من Best Mark موديل MX-5066 أبيض IP65 6000K للداخل والخارج."
+    }
+  },
+  {
+    "id": "prod-sidoti-9980",
+    "slug": "plafonnier-led-cristal-rond-telecommande-9980",
+    "reference": "9980-400 / 9980-500",
+    "categoryId": "plafonniers-led",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "residential",
+    "name": {
+      "fr": "Plafonnier LED Cristal Rond avec Télécommande SIDOTI 9980",
+      "ar": "مصباح سقفي LED كريستال دائري مع جهاز تحكم عن بعد 9980"
+    },
+    "shortDescription": {
+      "fr": "Plafonnier LED rond à couronne en cristal taillé, diffuseur central texturé et télécommande incluse.",
+      "ar": "مصباح سقفي دائري بإطار من الكريستال المزخرف وإضاءة LED مركزية مع جهاز تحكم عن بعد."
+    },
+    "detailedDescription": {
+      "fr": "Plafonnier LED décoratif SIDOTI série 9980 doté d’un anneau périphérique en blocs de cristal transparent et d’un centre lumineux à effet givré. Livré avec télécommande permettant de régler l’intensité et la température de couleur (3000K / 4000K / 6000K) pour salon, chambre ou hall d’entrée.",
+      "ar": "مصباح سقفي عصري من علامة SIDOTI موديل 9980 يتميز بإطار دائري من قطع الكريستال الشفاف مع قرص إضاءة وسطي بتصميم أنيق. يأتي مع جهاز تحكم عن بعد لتغيير شدة ولون الإضاءة (أبيض دافئ، محايد، بارد) ومثالي للصالونات وغرف النوم والمداخل."
+    },
+    "image": "/assets/products/img_109.jpg",
+    "galleryImages": [
+      "/assets/products/img_109.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 290,
+    "discountPriceMad": 350,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 20,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "9980-400 (Ø 400 mm) — 290 MAD",
+      "9980-500 (Ø 500 mm) — 360 MAD"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Références",
+          "ar": "المراجع"
+        },
+        "value": {
+          "fr": "9980-400 (Ø 400 mm) / 9980-500 (Ø 500 mm)",
+          "ar": "9980-400 (400 مم) / 9980-500 (500 مم)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "العلامة"
+        },
+        "value": {
+          "fr": "SIDOTI",
+          "ar": "SIDOTI"
+        }
+      },
+      {
+        "label": {
+          "fr": "Matériau",
+          "ar": "المادة"
+        },
+        "value": {
+          "fr": "Cristal taillé & Aluminium noir",
+          "ar": "كريستال وألمنيوم أسود"
+        }
+      },
+      {
+        "label": {
+          "fr": "Contrôle",
+          "ar": "التحكم"
+        },
+        "value": {
+          "fr": "Télécommande incluse (3 couleurs + variateur)",
+          "ar": "جهاز تحكم عن بعد (3 ألوان + تعديل الشدة)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-7710",
+      "prod-sidoti-9119"
+    ],
+    "seoTitle": {
+      "fr": "Plafonnier LED Cristal Rond Télécommande SIDOTI 9980",
+      "ar": "مصباح سقفي LED كريستال مع تيليكوموند SIDOTI 9980"
+    },
+    "seoDescription": {
+      "fr": "Plafonnier LED cristal SIDOTI 9980 disponible en Ø 400 mm et Ø 500 mm avec télécommande pour salon et chambre.",
+      "ar": "مصباح سقفي كريستال LED موديل 9980 متوفر بمقاس 400 و500 مم مع جهاز تحكم عن بعد."
+    }
+  },
+  {
+    "id": "prod-sidoti-9119",
+    "slug": "suspension-led-petale-cristal-telecommande-9119",
+    "reference": "9119-400 / 9119-500",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "residential",
+    "name": {
+      "fr": "Suspension LED Pétale Cristal & Acrylique avec Télécommande SIDOTI 9119",
+      "ar": "ثريا معلقة LED بتصميم بتلات الكريستال مع تيليكوموند 9119"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED design à pétales en acrylique effet cristal étoilé et câble réglable avec télécommande.",
+      "ar": "ثريا معلقة عصرية بتصميم بتلات مزخرفة بتأثير الكريستال المضيء مع جهاز تحكم عن بعد."
+    },
+    "detailedDescription": {
+      "fr": "Suspension luminaire SIDOTI 9119 alliant un dôme central lumineux et des pétales translucides micro-texturés qui diffusent la lumière avec élégance. Fournie avec télécommande pour ajuster l’ambiance lumineuse dans les salons, salles à manger ou suites.",
+      "ar": "ثريا معلقة فاخرة من SIDOTI موديل 9119 تجمع بين وحدة إضاءة وسطية وبتلات شفافة مزخرفة بنقاط مضيئة تمنح توزيعاً ناعماً وراقياً للضوء. مزودة بجهاز تحكم عن بعد وأسلاك تعليق قابلة للتعديل."
+    },
+    "image": "/assets/products/img_110.jpg",
+    "galleryImages": [
+      "/assets/products/img_110.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "pendant",
+    "priceMad": 520,
+    "discountPriceMad": 620,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 15,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "9119-400 (Ø 400 mm) — 520 MAD",
+      "9119-500 (Ø 500 mm) — 690 MAD"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Références",
+          "ar": "المراجع"
+        },
+        "value": {
+          "fr": "9119-400 (Ø 400 mm) / 9119-500 (Ø 500 mm)",
+          "ar": "9119-400 (400 مم) / 9119-500 (500 مم)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "العلامة"
+        },
+        "value": {
+          "fr": "SIDOTI",
+          "ar": "SIDOTI"
+        }
+      },
+      {
+        "label": {
+          "fr": "Matériau",
+          "ar": "المادة"
+        },
+        "value": {
+          "fr": "Acrylique cristal étoilé & Métal gris",
+          "ar": "أكريليك كريستالي ومعدن رمادي"
+        }
+      },
+      {
+        "label": {
+          "fr": "Contrôle",
+          "ar": "التحكم"
+        },
+        "value": {
+          "fr": "Télécommande incluse (3 couleurs + variateur)",
+          "ar": "جهاز تحكم عن بعد (3 ألوان + تعديل الشدة)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-9980",
+      "prod-sidoti-5002"
+    ],
+    "seoTitle": {
+      "fr": "Suspension LED Pétale Cristal SIDOTI 9119 avec Télécommande",
+      "ar": "ثريا معلقة LED بتلات كريستال SIDOTI 9119"
+    },
+    "seoDescription": {
+      "fr": "Suspension moderne SIDOTI 9119 effet cristal étoilé avec télécommande, formats Ø 400 mm et Ø 500 mm.",
+      "ar": "ثريا معلقة عصرية SIDOTI 9119 بتصميم بتلات الكريستال وجهاز تحكم عن بعد."
+    }
+  },
+  {
+    "id": "prod-sidoti-5002",
+    "slug": "suspension-led-anneau-cannele-blanc-5002",
+    "reference": "5002-400 / 5002-500",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Anneau Cannelé Blanc Mat 3 Couleurs SIDOTI 5002",
+      "ar": "ثريا معلقة LED دائرية بيضاء بتصميم مضلع (3 ألوان إضاءة) 5002"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED circulaire blanche à finition cannelée et éclairage intérieur 3 températures (3000K / 4000K / 6000K).",
+      "ar": "ثريا دائرية معلقة باللون الأبيض المضلع مع إضاءة داخلية بـ 3 درجات ألوان."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu architectural SIDOTI 5002 en anneau cannelé blanc mat. Son diffuseur interne offre trois températures de lumière (blanc chaud, blanc neutre et blanc froid) adaptées aux salons contemporains, salles à manger et bureaux.",
+      "ar": "ثريا معلقة بتصميم معماري حديث من SIDOTI موديل 5002 باللون الأبيض المطفي ذي الحواف المضلعة. توفر 3 درجات إضاءة (دافئة، محايدة، وباردة) مع أسلاك تعليق قابلة للتعديل للصالونات والمكاتب."
+    },
+    "image": "/assets/products/img_111.jpg",
+    "galleryImages": [
+      "/assets/products/img_111.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "pendant",
+    "priceMad": 330,
+    "discountPriceMad": 390,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "5002-400 (Ø 400 mm) — 330 MAD",
+      "5002-500 (Ø 500 mm) — 420 MAD"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Références",
+          "ar": "المراجع"
+        },
+        "value": {
+          "fr": "5002-400 (Ø 400 mm) / 5002-500 (Ø 500 mm)",
+          "ar": "5002-400 (400 مم) / 5002-500 (500 مم)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "اللون"
+        },
+        "value": {
+          "fr": "Blanc mat cannelé",
+          "ar": "أبيض مطفي مضلع"
+        }
+      },
+      {
+        "label": {
+          "fr": "Température couleur",
+          "ar": "درجات الإضاءة"
+        },
+        "value": {
+          "fr": "3000K / 4000K / 6000K (3 couleurs)",
+          "ar": "3000K / 4000K / 6000K (3 ألوان)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-5001",
+      "prod-sidoti-5003"
+    ],
+    "seoTitle": {
+      "fr": "Suspension LED Anneau Cannelé Blanc SIDOTI 5002",
+      "ar": "ثريا معلقة LED بيضاء دائرية SIDOTI 5002"
+    },
+    "seoDescription": {
+      "fr": "Suspension anneau cannelé blanc SIDOTI 5002 avec 3 températures de couleur, disponible en 400 et 500 mm.",
+      "ar": "ثريا معلقة دائرية بيضاء مضلعة SIDOTI 5002 بثلاثة ألوان إضاءة."
+    }
+  },
+  {
+    "id": "prod-sidoti-9006-1",
+    "slug": "suspension-led-anneau-bois-fonce-noir-9006-500-1",
+    "reference": "9006-500-1",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Anneau Bois Foncé & Noir 3 Couleurs SIDOTI 9006-500-1",
+      "ar": "ثريا معلقة LED دائرية خشب داكن وأسود (3 ألوان إضاءة) 9006-500-1"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED circulaire ø 500 mm finition bois noyer foncé et fixations noir mat à 3 températures d’éclairage.",
+      "ar": "ثريا دائرية عصرية قطر 500 مم من الخشب الداكن والأسود المطفي بثلاثة ألوان إضاءة."
+    },
+    "detailedDescription": {
+      "fr": "Suspension design SIDOTI 9006-500-1 associant des lames cintrées effet bois foncé à une structure centrale noir mat. Diffuseur acrylique haute luminosité avec 3 modes d’éclairage (chaud, neutre, froid) idéal pour séjours, restaurants et bureaux.",
+      "ar": "ثريا معلقة فاخرة موديل 9006-500-1 بتصميم دائري يجمع بين الخشب الداكن والهيكل المعدني الأسود. مزودة بإضاءة LED عالية الجودة بثلاث درجات ألوان، مثالية للصالونات والمكاتب والمطاعم."
+    },
+    "image": "/assets/products/img_112.jpg",
+    "galleryImages": [
+      "/assets/products/img_112.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "pendant",
+    "priceMad": 590,
+    "discountPriceMad": 690,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 15,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Ø 500 mm — 3000K / 4000K / 6000K"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Référence",
+          "ar": "المرجع"
+        },
+        "value": {
+          "fr": "9006-500-1",
+          "ar": "9006-500-1"
+        }
+      },
+      {
+        "label": {
+          "fr": "Diamètre",
+          "ar": "القطر"
+        },
+        "value": {
+          "fr": "Ø 500 mm",
+          "ar": "500 مم"
+        }
+      },
+      {
+        "label": {
+          "fr": "Finitions",
+          "ar": "التشطيب"
+        },
+        "value": {
+          "fr": "Bois foncé & Métal noir mat",
+          "ar": "خشب داكن ومعدن أسود مطفي"
+        }
+      },
+      {
+        "label": {
+          "fr": "Température couleur",
+          "ar": "درجات الإضاءة"
+        },
+        "value": {
+          "fr": "3000K / 4000K / 6000K",
+          "ar": "3000K / 4000K / 6000K"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-9006-2",
+      "prod-sidoti-5003"
+    ],
+    "seoTitle": {
+      "fr": "Suspension LED Anneau Bois Foncé SIDOTI 9006-500-1",
+      "ar": "ثريا معلقة LED خشب داكن SIDOTI 9006-500-1"
+    },
+    "seoDescription": {
+      "fr": "Suspension circulaire Ø 500 mm en bois foncé et noir mat SIDOTI 9006-500-1 avec 3 températures de lumière.",
+      "ar": "ثريا دائرية 500 مم من الخشب الداكن والأسود SIDOTI 9006-500-1 بـ 3 ألوان إضاءة."
+    }
+  },
+  {
+    "id": "prod-sidoti-5001",
+    "slug": "suspension-led-anneau-cannele-noir-5001",
+    "reference": "5001-400 / 5001-500",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Anneau Cannelé Noir Mat 3 Couleurs SIDOTI 5001",
+      "ar": "ثريا معلقة LED دائرية سوداء بتصميم مضلع (3 ألوان إضاءة) 5001"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED circulaire noir mat à structure cannelée et éclairage intérieur 3 températures de couleur.",
+      "ar": "ثريا دائرية معلقة باللون الأسود المطفي المضلع مع إضاءة داخلية بـ 3 درجات ألوان."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu SIDOTI 5001 en finition noir mat cannelé, parfait pour un intérieur moderne ou industriel chic. Offre 3 ambiances lumineuses (3000K, 4000K, 6000K) et un câble de suspension ajustable.",
+      "ar": "ثريا معلقة عصرية موديل 5001 باللون الأسود المطفي ذي الحواف المضلعة، تمنح لمسة فخامة للصالونات والمطابخ والمكاتب مع 3 خيارات لإضاءة LED (دافئ، محايد، بارد)."
+    },
+    "image": "/assets/products/img_113.jpg",
+    "galleryImages": [
+      "/assets/products/img_113.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "pendant",
+    "priceMad": 330,
+    "discountPriceMad": 390,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 25,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "5001-400 (Ø 400 mm) — 330 MAD",
+      "5001-500 (Ø 500 mm) — 420 MAD"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Références",
+          "ar": "المراجع"
+        },
+        "value": {
+          "fr": "5001-400 (Ø 400 mm) / 5001-500 (Ø 500 mm)",
+          "ar": "5001-400 (400 مم) / 5001-500 (500 مم)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "اللون"
+        },
+        "value": {
+          "fr": "Noir mat cannelé",
+          "ar": "أسود مطفي مضلع"
+        }
+      },
+      {
+        "label": {
+          "fr": "Température couleur",
+          "ar": "درجات الإضاءة"
+        },
+        "value": {
+          "fr": "3000K / 4000K / 6000K (3 couleurs)",
+          "ar": "3000K / 4000K / 6000K (3 ألوان)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-5002",
+      "prod-sidoti-5003"
+    ],
+    "seoTitle": {
+      "fr": "Suspension LED Anneau Cannelé Noir SIDOTI 5001",
+      "ar": "ثريا معلقة LED سوداء دائرية SIDOTI 5001"
+    },
+    "seoDescription": {
+      "fr": "Suspension anneau cannelé noir mat SIDOTI 5001 avec 3 températures de couleur, disponible en 400 et 500 mm.",
+      "ar": "ثريا معلقة دائرية سوداء مضلعة SIDOTI 5001 بثلاثة ألوان إضاءة."
+    }
+  },
+  {
+    "id": "prod-sidoti-5003",
+    "slug": "suspension-led-anneau-cannele-marron-5003",
+    "reference": "5003-400 / 5003-500",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": false,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Anneau Cannelé Marron Noyer 3 Couleurs SIDOTI 5003",
+      "ar": "ثريا معلقة LED دائرية بلون الخشب البني المضلع (3 ألوان إضاءة) 5003"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED circulaire finition marron noyer cannelé avec rosace noire et 3 températures d’éclairage.",
+      "ar": "ثريا دائرية معلقة باللون البني الخشبي المضلع مع قاعدة سوداء و3 درجات إضاءة."
+    },
+    "detailedDescription": {
+      "fr": "Luminaire suspendu SIDOTI 5003 combinant une teinte marron chaleureuse effet bois cannelé et une rosace de plafond noire. Éclairage LED intégré commutable en 3000K, 4000K et 6000K.",
+      "ar": "ثريا معلقة أنيقة موديل 5003 بتشطيب بني خشبي مضلع دافئ وقاعدة تثبيت سوداء، مزودة بإضاءة LED بـ 3 درجات ألوان تناسب غرف المعيشة والمطاعم والمكاتب."
+    },
+    "image": "/assets/products/img_114.jpg",
+    "galleryImages": [
+      "/assets/products/img_114.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "pendant",
+    "priceMad": 330,
+    "discountPriceMad": 390,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 20,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "5003-400 (Ø 400 mm) — 330 MAD",
+      "5003-500 (Ø 500 mm) — 420 MAD"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Références",
+          "ar": "المراجع"
+        },
+        "value": {
+          "fr": "5003-400 (Ø 400 mm) / 5003-500 (Ø 500 mm)",
+          "ar": "5003-400 (400 مم) / 5003-500 (500 مم)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Couleur",
+          "ar": "اللون"
+        },
+        "value": {
+          "fr": "Marron noyer cannelé",
+          "ar": "بني خشبي مضلع"
+        }
+      },
+      {
+        "label": {
+          "fr": "Température couleur",
+          "ar": "درجات الإضاءة"
+        },
+        "value": {
+          "fr": "3000K / 4000K / 6000K (3 couleurs)",
+          "ar": "3000K / 4000K / 6000K (3 ألوان)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-5001",
+      "prod-sidoti-5002"
+    ],
+    "seoTitle": {
+      "fr": "Suspension LED Anneau Cannelé Marron SIDOTI 5003",
+      "ar": "ثريا معلقة LED بنية دائرية SIDOTI 5003"
+    },
+    "seoDescription": {
+      "fr": "Suspension anneau cannelé marron noyer SIDOTI 5003 avec 3 températures de couleur, disponible en 400 et 500 mm.",
+      "ar": "ثريا معلقة دائرية بنية مضلعة SIDOTI 5003 بثلاثة ألوان إضاءة."
+    }
+  },
+  {
+    "id": "prod-sidoti-9006-2",
+    "slug": "suspension-led-anneau-bois-clair-blanc-9006-500-2",
+    "reference": "9006-500-2",
+    "categoryId": "suspensions-modernes",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "both",
+    "name": {
+      "fr": "Suspension LED Anneau Bois Clair & Blanc 3 Couleurs SIDOTI 9006-500-2",
+      "ar": "ثريا معلقة LED دائرية خشب فاتح وأبيض (3 ألوان إضاءة) 9006-500-2"
+    },
+    "shortDescription": {
+      "fr": "Suspension LED circulaire Ø 500 mm finition chêne clair naturel avec touches noires et rosace blanche, 3 couleurs d’éclairage.",
+      "ar": "ثريا دائرية عصرية قطر 500 مم من الخشب الفاتح والقاعدة البيضاء بثلاثة ألوان إضاءة."
+    },
+    "detailedDescription": {
+      "fr": "Suspension scandinave moderne SIDOTI 9006-500-2 mariant des arcs en bois clair naturel, une armature blanche et des attaches noires contrastées. Éclairage LED doux et puissant à 3 températures (3000K / 4000K / 6000K).",
+      "ar": "ثريا معلقة بتصميم إسكندنافي عصري موديل 9006-500-2 تجمع بين الخشب الطبيعي الفاتح والهيكل الأبيض مع لمسات تثبيت سوداء، وتوفر إضاءة LED بثلاث درجات ألوان للصالونات وغرف الطعام."
+    },
+    "image": "/assets/products/img_115.jpg",
+    "galleryImages": [
+      "/assets/products/img_115.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "pendant",
+    "priceMad": 590,
+    "discountPriceMad": 690,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 15,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "Ø 500 mm — 3000K / 4000K / 6000K"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Référence",
+          "ar": "المرجع"
+        },
+        "value": {
+          "fr": "9006-500-2",
+          "ar": "9006-500-2"
+        }
+      },
+      {
+        "label": {
+          "fr": "Diamètre",
+          "ar": "القطر"
+        },
+        "value": {
+          "fr": "Ø 500 mm",
+          "ar": "500 مم"
+        }
+      },
+      {
+        "label": {
+          "fr": "Finitions",
+          "ar": "التشطيب"
+        },
+        "value": {
+          "fr": "Bois chêne clair & Blanc",
+          "ar": "خشب طبيعي فاتح وأبيض"
+        }
+      },
+      {
+        "label": {
+          "fr": "Température couleur",
+          "ar": "درجات الإضاءة"
+        },
+        "value": {
+          "fr": "3000K / 4000K / 6000K",
+          "ar": "3000K / 4000K / 6000K"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-9006-1",
+      "prod-sidoti-5002"
+    ],
+    "seoTitle": {
+      "fr": "Suspension LED Anneau Bois Clair SIDOTI 9006-500-2",
+      "ar": "ثريا معلقة LED خشب فاتح SIDOTI 9006-500-2"
+    },
+    "seoDescription": {
+      "fr": "Suspension circulaire Ø 500 mm en bois clair naturel et blanc SIDOTI 9006-500-2 avec 3 températures de lumière.",
+      "ar": "ثريا دائرية 500 مم من الخشب الفاتح والأبيض SIDOTI 9006-500-2 بـ 3 ألوان إضاءة."
+    }
+  },
+  {
+    "id": "prod-sidoti-7710",
+    "slug": "plafonnier-led-cristal-paille-or-telecommande-7710",
+    "reference": "7710-400 / 7710-500",
+    "categoryId": "plafonniers-led",
+    "brandId": "",
+    "featured": true,
+    "published": true,
+    "isDemo": false,
+    "application": "residential",
+    "name": {
+      "fr": "Plafonnier LED Cristal Sculpté Effet Or avec Télécommande SIDOTI 7710",
+      "ar": "مصباح سقفي LED كريستال مزخرف بلمسة ذهبية مع تيليكوموند 7710"
+    },
+    "shortDescription": {
+      "fr": "Plafonnier LED rond à contour cristal sculpté et centre étoilé pailleté doré, livré avec télécommande.",
+      "ar": "مصباح سقفي دائري بإطار كريستال منحوت وقرص وسطي بلمسة ذهبية مضيئة مع جهاز تحكم عن بعد."
+    },
+    "detailedDescription": {
+      "fr": "Plafonnier LED SIDOTI 7710 offrant un rebord épais en cristal moulé brillant et un diffuseur central parsemé de paillettes dorées pour un rendu lumineux chaleureux et raffiné. Télécommande incluse pour varier l’intensité et la couleur.",
+      "ar": "مصباح سقفي فاخر من SIDOTI موديل 7710 يتميز بحافة سميكة من الكريستال المنحوت ومركز مضيء مزين بحبيبات ذهبية لامعة. يأتي مع جهاز تحكم عن بعد لتعديل شدة ولون الإضاءة بكل سهولة."
+    },
+    "image": "/assets/products/img_116.jpg",
+    "galleryImages": [
+      "/assets/products/img_116.jpg"
+    ],
+    "imageFocus": "object-center",
+    "schematic": "led",
+    "priceMad": 290,
+    "discountPriceMad": 340,
+    "priceUnit": {
+      "fr": "pièce",
+      "ar": "قطعة"
+    },
+    "stockQuantity": 20,
+    "availabilityStatus": "in_stock",
+    "variants": [
+      "7710-400 (Ø 400 mm) — 290 MAD",
+      "7710-500 (Ø 500 mm) — 330 MAD"
+    ],
+    "specs": [
+      {
+        "label": {
+          "fr": "Références",
+          "ar": "المراجع"
+        },
+        "value": {
+          "fr": "7710-400 (Ø 400 mm) / 7710-500 (Ø 500 mm)",
+          "ar": "7710-400 (400 مم) / 7710-500 (500 مم)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Marque",
+          "ar": "العلامة"
+        },
+        "value": {
+          "fr": "SIDOTI",
+          "ar": "SIDOTI"
+        }
+      },
+      {
+        "label": {
+          "fr": "Matériau",
+          "ar": "المادة"
+        },
+        "value": {
+          "fr": "Cristal sculpté & Diffuseur pailleté or",
+          "ar": "كريستال منحوت وقرص بلمسة ذهبية"
+        }
+      },
+      {
+        "label": {
+          "fr": "Contrôle",
+          "ar": "التحكم"
+        },
+        "value": {
+          "fr": "Télécommande incluse (3 couleurs + variateur)",
+          "ar": "جهاز تحكم عن بعد (3 ألوان + تعديل الشدة)"
+        }
+      },
+      {
+        "label": {
+          "fr": "Colisage carton",
+          "ar": "تعبئة الكرتون"
+        },
+        "value": {
+          "fr": "5 pièces",
+          "ar": "5 قطع"
+        }
+      }
+    ],
+    "relatedIds": [
+      "prod-sidoti-9980",
+      "prod-sidoti-9119"
+    ],
+    "seoTitle": {
+      "fr": "Plafonnier LED Cristal Effet Or SIDOTI 7710",
+      "ar": "مصباح سقفي LED كريستال ذهبي SIDOTI 7710"
+    },
+    "seoDescription": {
+      "fr": "Plafonnier LED cristal sculpté et pailleté or SIDOTI 7710 avec télécommande, disponible en Ø 400 et Ø 500 mm.",
+      "ar": "مصباح سقفي كريستال LED بلمسة ذهبية SIDOTI 7710 مع جهاز تحكم عن بعد."
     }
   },
 ];
